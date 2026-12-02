@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TO BE или DO / DOES — тренажёр для начинающих</title>
+<style>
+:root{
+  --ink:#243247;--muted:#637185;--blue:#456c9b;--blue-light:#edf4fb;
+  --mint:#eaf5ee;--green:#28734b;--rose:#fff0ef;--red:#a63d37;
+  --paper:#ffffff;--line:#dce4ed;--cream:#fff8e9;--shadow:0 10px 28px rgba(37,58,84,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+.hero{background:linear-gradient(135deg,#eaf2fb,#f9fbfe 65%,#eef7f1);border:1px solid var(--line);border-radius:24px;padding:30px 32px;margin-bottom:22px;box-shadow:var(--shadow)}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.12;margin:8px 0 12px;color:#213b5b}
+.hero p{max-width:760px;margin:0;color:#4f6075}
+.hero-note{background:rgba(255,255,255,.72);padding:13px 15px;border-radius:14px;margin-top:18px;font-weight:600}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 24px}
+.summary-card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.summary-card strong{display:block;color:#26496e;margin-bottom:5px;font-size:17px}
+.summary-card p{margin:0;color:#536276;font-size:14px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:14px 17px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.progress-text{font-weight:700}
+.progress-track{height:9px;background:#e8edf3;border-radius:99px;overflow:hidden;margin-top:7px;min-width:170px}
+.progress-fill{height:100%;width:0;background:#5e9b77;border-radius:99px;transition:width .25s ease}
+.exercise{background:var(--paper);border:1px solid var(--line);border-radius:20px;margin:16px 0;padding:22px 23px;box-shadow:var(--shadow)}
+.exercise-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
+.num{flex:0 0 36px;height:36px;border-radius:12px;background:var(--blue-light);color:var(--blue);font-weight:800;display:grid;place-items:center}
+h2{font-size:20px;line-height:1.25;margin:1px 0 5px;color:#263f5e}
+.instruction{font-size:14px;color:var(--muted);margin:0}
+.task{padding:13px 0;border-top:1px solid #edf1f5}
+.task:first-child{border-top:0}
+.prompt{font-weight:700;margin-bottom:8px}
+.options{display:grid;gap:7px}
+.option{display:flex;gap:9px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:11px;cursor:pointer;background:#fff;transition:.15s}
+.option:hover{border-color:#9bb4d1;background:#f8fbff}
+.option input{margin-top:4px;accent-color:var(--blue)}
+select,input[type=text]{font:inherit;border:1px solid #bdcad8;border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+select{min-width:150px}
+.answer-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.text-answer{width:min(100%,520px)}
+.feedback{margin-top:8px;padding:9px 11px;border-radius:10px;font-size:13px;display:none}
+.feedback.good{display:block;background:var(--mint);color:var(--green)}
+.feedback.bad{display:block;background:var(--rose);color:var(--red)}
+.explanation{display:block;color:#4e5e70;margin-top:3px}
+.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:11px;padding:11px 17px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .12s,background .12s}
+button:active{transform:translateY(1px)}
+.check{background:#315f91;color:white}
+.check:hover{background:#264d79}
+.secondary{background:#edf1f6;color:#41536a}
+.secondary:hover{background:#e2e8f0}
+.result{font-size:14px;font-weight:700;color:#41536a}
+.final{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:24px;box-shadow:var(--shadow)}
+.final h2{margin-top:0}
+.final p{margin:6px 0;color:#536276}
+.hidden{display:none!important}
+.footer{text-align:center;color:#8390a0;font-size:12px;margin:28px 0 0}
+@media(max-width:650px){
+ .wrap{padding:16px 11px 36px}.hero{padding:23px 19px;border-radius:18px}
+ .summary{grid-template-columns:1fr}.exercise{padding:17px 15px}
+ .toolbar{align-items:flex-start;flex-direction:column}.progress-track{min-width:0;width:100%}
+ .exercise-head{gap:10px}h2{font-size:18px}
+}
+@media print{
+ body{background:#fff}.wrap{max-width:none;padding:0}.hero,.exercise,.final{box-shadow:none;break-inside:avoid}
+ .check,.secondary,.toolbar{display:none}.feedback{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Starter · A0–A1</div>
+    <h1>TO BE или DO / DOES?</h1>
+    <p>Тренажёр для тех, кто только начинает разбираться в английских предложениях. Здесь мы потренируем, когда использовать <b>am / is / are</b>, а когда — обычный глагол и помощников <b>do / does</b>.</p>
+    <div class="hero-note">Главное правило: сначала пойми, что ты хочешь сказать — кто человек, какой он, где он или что он делает.</div>
+  </header>
+
+  <section class="summary">
+    <div class="summary-card">
+      <strong>TO BE — am / is / are</strong>
+      <p>Кто? Какой? Где? В каком состоянии?<br><b>I am tired.</b> · <b>She is at home.</b></p>
+    </div>
+    <div class="summary-card">
+      <strong>DO / DOES + обычный глагол</strong>
+      <p>Действие, привычка, предпочтение. Вопросы и отрицания.<br><b>Do you work?</b> · <b>He doesn't drive.</b></p>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div>
+      <div class="progress-text" id="progressText">Проверено упражнений: 0 из 8</div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <button class="secondary" id="resetAll" type="button">Начать заново</button>
+  </div>
+
+  <main id="exercises"></main>
+
+  <section class="final">
+    <h2>Перед тем как закончить</h2>
+    <p><b>1.</b> Состояние, профессия, описание или местоположение → <b>am / is / are</b>.</p>
+    <p><b>2.</b> Действие или привычка → обычный глагол: <b>work, live, like, speak</b>.</p>
+    <p><b>3.</b> В вопросах с обычным глаголом → <b>Do / Does + человек + глагол без -s?</b></p>
+    <p><b>4.</b> После <b>does / doesn't</b> основной глагол всегда без окончания <b>-s</b>.</p>
+    <p id="overallResult" class="hidden"></p>
+  </section>
+  <div class="footer">Small steps. Real progress. · TO BE / DO / DOES</div>
+</div>
+
+<script>
+const exercises = [
+{
+ title:"Выбери правильное предложение",
+ instruction:"Определи, где нужен TO BE, а где — обычный глагол. Выбери один вариант.",
+ type:"radio",
+ items:[
+  {q:"1. Я дома.",o:["I am at home.","I at home.","I do at home."],a:0,e:"Местоположение — используем TO BE: I am at home."},
+  {q:"2. Она любит чай.",o:["She is like tea.","She likes tea.","She like tea."],a:1,e:"Like — обычный глагол. С she в утверждении добавляем -s: likes."},
+  {q:"3. Они устали.",o:["They tired.","They do tired.","They are tired."],a:2,e:"Tired описывает состояние. Нужен TO BE: they are."},
+  {q:"4. Он работает каждый день.",o:["He works every day.","He is work every day.","He work every day."],a:0,e:"Work — действие. С he в Present Simple добавляем -s: works."},
+  {q:"5. Мы готовы.",o:["We do ready.","We are ready.","We ready."],a:1,e:"Ready — характеристика / состояние. Используем are."},
+  {q:"6. Моя мама живёт в Хельсинки.",o:["My mum is live in Helsinki.","My mum live in Helsinki.","My mum lives in Helsinki."],a:2,e:"Live — действие. С my mum (= she) добавляем -s: lives."},
+  {q:"7. Ты студент.",o:["You are a student.","You do a student.","You a student."],a:0,e:"Профессия или роль — используем TO BE: you are."},
+  {q:"8. Анна говорит по-английски.",o:["Anna is speak English.","Anna speaks English.","Anna speak English."],a:1,e:"Speak — действие. С Anna (= she) добавляем -s: speaks."}
+ ]
+},
+{
+ title:"Выбери правильную форму AM, IS или ARE",
+ instruction:"В каждом предложении пропущен глагол TO BE. Выбери подходящую форму.",
+ type:"select", options:["am","is","are"],
+ items:[
+  {q:"1. I ___ happy.",a:"am",e:"С I используем am."},
+  {q:"2. He ___ at work.",a:"is",e:"С he используем is."},
+  {q:"3. We ___ friends.",a:"are",e:"С we используем are."},
+  {q:"4. The dog ___ small.",a:"is",e:"The dog = it, поэтому is."},
+  {q:"5. You ___ late.",a:"are",e:"С you используем are."},
+  {q:"6. My parents ___ at home.",a:"are",e:"My parents = they, поэтому are."},
+  {q:"7. It ___ cold today.",a:"is",e:"С it используем is."},
+  {q:"8. Anna and Kate ___ busy.",a:"are",e:"Два человека = they, поэтому are."}
+ ]
+},
+{
+ title:"DO или DOES?",
+ instruction:"Выбери помощника для вопроса. Вспомни: I / you / we / they → DO; he / she / it → DOES.",
+ type:"select", options:["Do","Does"],
+ items:[
+  {q:"1. ___ you live here?",a:"Do",e:"С you используем Do."},
+  {q:"2. ___ he work on Mondays?",a:"Does",e:"С he используем Does."},
+  {q:"3. ___ they like pizza?",a:"Do",e:"С they используем Do."},
+  {q:"4. ___ your mother speak English?",a:"Does",e:"Your mother = she, поэтому Does."},
+  {q:"5. ___ we need a ticket?",a:"Do",e:"С we используем Do."},
+  {q:"6. ___ it look good?",a:"Does",e:"С it используем Does."},
+  {q:"7. ___ your friends play tennis?",a:"Do",e:"Your friends = they, поэтому Do."},
+  {q:"8. ___ Anna study every day?",a:"Does",e:"Anna = she, поэтому Does."}
+ ]
+},
+{
+ title:"Выбери правильно построенный вопрос",
+ instruction:"В английском TO BE сам перемещается в начало вопроса. С обычным глаголом нужен DO или DOES.",
+ type:"radio",
+ items:[
+  {q:"1. Ты дома?",o:["Do you are at home?","Are you at home?","You are at home?"],a:1,e:"At home — местоположение. Ставим are перед you."},
+  {q:"2. Она работает здесь?",o:["Does she work here?","Is she work here?","Does she works here?"],a:0,e:"Work — обычный глагол. Нужен Does + she + work без -s."},
+  {q:"3. Он счастлив?",o:["Does he happy?","He is happy?","Is he happy?"],a:2,e:"Happy — характеристика. Вопрос строим с Is."},
+  {q:"4. Они живут в Лондоне?",o:["Are they live in London?","Do they live in London?","Does they live in London?"],a:1,e:"Live — обычный глагол; с they используем Do."},
+  {q:"5. Твой папа врач?",o:["Is your dad a doctor?","Does your dad a doctor?","Are your dad a doctor?"],a:0,e:"Профессия — используем Is. Your dad = he."},
+  {q:"6. Ты любишь кофе?",o:["Are you like coffee?","Does you like coffee?","Do you like coffee?"],a:2,e:"Like — обычный глагол; с you используем Do."},
+  {q:"7. Кейт на работе?",o:["Does Kate at work?","Is Kate at work?","Are Kate at work?"],a:1,e:"Местоположение — TO BE. Kate = she, поэтому Is."},
+  {q:"8. Нам нужна помощь?",o:["Are we need help?","Does we need help?","Do we need help?"],a:2,e:"Need — обычный глагол; с we используем Do."}
+ ]
+},
+{
+ title:"Собери отрицание",
+ instruction:"Выбери правильную форму. С TO BE добавляем NOT; с обычным глаголом используем DON'T или DOESN'T.",
+ type:"select",
+ options:["am not","isn't","aren't","don't","doesn't"],
+ items:[
+  {q:"1. I ___ tired.",a:"am not",e:"I am not tired. С I — am not."},
+  {q:"2. She ___ like milk.",a:"doesn't",e:"Like — обычный глагол. С she используем doesn't."},
+  {q:"3. They ___ at home.",a:"aren't",e:"At home — местоположение. They are not / aren't."},
+  {q:"4. He ___ work on Sundays.",a:"doesn't",e:"Work — действие. С he используем doesn't + work."},
+  {q:"5. We ___ ready.",a:"aren't",e:"Ready — характеристика. We are not / aren't."},
+  {q:"6. I ___ understand.",a:"don't",e:"Understand — обычный глагол. С I используем don't."},
+  {q:"7. My brother ___ a teacher.",a:"isn't",e:"Профессия — TO BE. My brother = he, поэтому isn't."},
+  {q:"8. You ___ need a car.",a:"don't",e:"Need — обычный глагол. С you используем don't."}
+ ]
+},
+{
+ title:"Исправь ошибку",
+ instruction:"В каждом предложении есть одна грамматическая ошибка. Напиши всё предложение правильно. Точку в конце можно не ставить.",
+ type:"text",
+ items:[
+  {q:"1. I am work in a cafe.",a:["I work in a cafe"],e:"Work — действие. Убираем am: I work in a cafe."},
+  {q:"2. She are happy.",a:["She is happy"],e:"С she нужна форма is: She is happy."},
+  {q:"3. Do he live here?",a:["Does he live here"],e:"С he в вопросе используем Does: Does he live here?"},
+  {q:"4. Does Anna likes coffee?",a:["Does Anna like coffee"],e:"После Does глагол без -s: Does Anna like coffee?"},
+  {q:"5. They is at home.",a:["They are at home"],e:"С they нужна форма are: They are at home."},
+  {q:"6. He don't speak English.",a:["He doesn't speak English"],e:"С he используем doesn't: He doesn't speak English."},
+  {q:"7. Are you like music?",a:["Do you like music"],e:"Like — обычный глагол. Вопрос: Do you like music?"},
+  {q:"8. My sister not tired.",a:["My sister isn't tired","My sister is not tired"],e:"Tired — состояние. Нужен TO BE: My sister isn't / is not tired."}
+ ]
+},
+{
+ title:"Выбери правильный перевод",
+ instruction:"Прочитай русское предложение и выбери его правильный английский вариант.",
+ type:"radio",
+ items:[
+  {q:"1. Я на работе.",o:["I am at work.","I do at work.","I at work."],a:0,e:"Местоположение — I am at work."},
+  {q:"2. Ты работаешь здесь?",o:["Are you work here?","Do you work here?","Does you work here?"],a:1,e:"Work — обычный глагол. С you используем Do."},
+  {q:"3. Она не устала.",o:["She doesn't tired.","She not is tired.","She isn't tired."],a:2,e:"Tired — состояние. Отрицание: is not / isn't."},
+  {q:"4. Он любит музыку.",o:["He likes music.","He is like music.","He like music."],a:0,e:"Like — обычный глагол. С he добавляем -s."},
+  {q:"5. Они не живут здесь.",o:["They aren't live here.","They don't live here.","They doesn't live here."],a:1,e:"Live — действие. С they используем don't + live."},
+  {q:"6. Это дорого?",o:["Does it expensive?","Are it expensive?","Is it expensive?"],a:2,e:"Expensive — характеристика. С it используем Is."},
+  {q:"7. Моя сестра не работает по воскресеньям.",o:["My sister doesn't work on Sundays.","My sister isn't work on Sundays.","My sister don't work on Sundays."],a:0,e:"Work — действие. My sister = she, поэтому doesn't work."},
+  {q:"8. Мы дома?",o:["Do we at home?","Are we at home?","Is we at home?"],a:1,e:"At home — местоположение. С we используем Are."}
+ ]
+},
+{
+ title:"Смешанная практика: выбери нужное слово",
+ instruction:"Здесь встретятся TO BE, DO и DOES, а также короткие ответы. Внимательно смотри на смысл предложения.",
+ type:"select",
+ options:["am","is","are","Do","Does","do","don't","doesn't"],
+ items:[
+  {q:"1. I ___ Lisa.",a:"am",e:"С I используем am."},
+  {q:"2. I ___ from Spain.",a:"am",e:"Страна происхождения — информация о человеке: I am from Spain."},
+  {q:"3. ___ you work in Helsinki?",a:"Do",e:"Вопрос о действии work: Do you...?" },
+  {q:"4. Yes, I ___.",a:"do",e:"Короткий ответ на Do you...? — Yes, I do."},
+  {q:"5. My husband ___ at home.",a:"is",e:"Местоположение: my husband = he, поэтому is."},
+  {q:"6. He ___ work on Sundays.",a:"doesn't",e:"Отрицание с обычным глаголом: he doesn't work."},
+  {q:"7. ___ your friends live near you?",a:"Do",e:"Your friends = they. Вопрос: Do your friends live...?" },
+  {q:"8. No, they ___.",a:"don't",e:"Короткий отрицательный ответ на Do they...? — No, they don't."}
+ ]
+}
+];
+
+const root=document.getElementById("exercises");
+const checkedExercises=new Set();
+
+function makeEl(tag,cls,text){
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
+function render(){
+ exercises.forEach((ex,ei)=>{
+  const card=makeEl("section","exercise");card.id="ex"+ei;
+  const head=makeEl("div","exercise-head");
+  head.append(makeEl("div","num",String(ei+1)));
+  const titleWrap=makeEl("div","");
+  titleWrap.append(makeEl("h2","",ex.title),makeEl("p","instruction",ex.instruction));
+  head.append(titleWrap);card.append(head);
+  const fields=[];
+  ex.items.forEach((item,ii)=>{
+   const task=makeEl("div","task");
+   task.append(makeEl("div","prompt",item.q));
+   let field;
+   if(ex.type==="radio"){
+    const opts=makeEl("div","options");
+    item.o.forEach((opt,oi)=>{
+     const label=makeEl("label","option");
+     const radio=document.createElement("input");radio.type="radio";radio.name=`q${ei}_${ii}`;radio.value=String(oi);
+     label.append(radio,makeEl("span","",opt));opts.append(label);
+    });
+    task.append(opts);field=opts;
+   } else if(ex.type==="select"){
+    const wrap=makeEl("div","answer-line");
+    const sel=document.createElement("select");sel.setAttribute("aria-label",item.q);
+    const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Выбери ответ";sel.append(placeholder);
+    ex.options.forEach(opt=>{const o=document.createElement("option");o.value=opt;o.textContent=opt;sel.append(o)});
+    wrap.append(sel);task.append(wrap);field=sel;
+   } else {
+    const wrap=makeEl("div","answer-line");
+    const inp=document.createElement("input");inp.type="text";inp.className="text-answer";inp.placeholder="Напиши правильное предложение";inp.autocomplete="off";
+    wrap.append(inp);task.append(wrap);field=inp;
+   }
+   const feedback=makeEl("div","feedback");
+   task.append(feedback);card.append(task);
+   fields.push({field,feedback,item});
+  });
+  const controls=makeEl("div","controls");
+  const check=makeEl("button","check","Проверить упражнение");check.type="button";
+  const result=makeEl("span","result","");
+  controls.append(check,result);card.append(controls);root.append(card);
+
+  check.addEventListener("click",()=>{
+   let score=0,answered=0;
+   fields.forEach(({field,feedback,item})=>{
+    let correct=false,answerText="";
+    if(ex.type==="radio"){
+     const chosen=field.querySelector("input:checked");
+     if(chosen){answered++;correct=Number(chosen.value)===item.a;answerText=item.o[item.a];}
+    }else if(ex.type==="select"){
+     if(field.value){answered++;correct=field.value===item.a;answerText=item.a;}
+    }else{
+     const val=normalize(field.value);
+     if(val){answered++;correct=item.a.map(normalize).includes(val);answerText=item.a[0]+"."; }
+    }
+    feedback.className="feedback "+(correct?"good":"bad");
+    feedback.replaceChildren();
+    const status=makeEl("strong","",correct?"Верно!":"Посмотри ещё раз.");
+    feedback.append(status);
+    if(!correct){
+     const ans=makeEl("span","explanation",ex.type==="text"?"Возможный правильный вариант: "+answerText:"Правильный ответ: "+answerText);
+     feedback.append(ans);
+    }
+    feedback.append(makeEl("span","explanation",item.e));
+    if(correct)score++;
+   });
+   result.textContent=`Результат: ${score} из ${ex.items.length} · отвечено: ${answered} из ${ex.items.length}`;
+   checkedExercises.add(ei);updateProgress();
+   if(answered<ex.items.length)result.textContent+= " · заполни оставшиеся пункты и проверь ещё раз";
+  });
+ });
+}
+function normalize(s){
+ return (s||"").toLowerCase().trim().replace(/[’‘`]/g,"'").replace(/[.!?]/g,"").replace(/\s+/g,"");
+}
+function updateProgress(){
+ const n=checkedExercises.size;
+ document.getElementById("progressText").textContent=`Проверено упражнений: ${n} из ${exercises.length}`;
+ document.getElementById("progressFill").style.width=(n/exercises.length*100)+"%";
+ if(n===exercises.length){
+  const para=document.getElementById("overallResult");
+  para.classList.remove("hidden");
+  para.textContent="Ты проверил(а) все 8 упражнений. Посмотри на задания с ошибками, прочитай пояснения и попробуй выполнить их ещё раз.";
+ }
+}
+document.getElementById("resetAll").addEventListener("click",()=>{
+ checkedExercises.clear();
+ root.innerHTML="";
+ document.getElementById("progressText").textContent=`Проверено упражнений: 0 из ${exercises.length}`;
+ document.getElementById("progressFill").style.width="0";
+ document.getElementById("overallResult").classList.add("hidden");
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+render();
+</script>
+</body>
+</html>
