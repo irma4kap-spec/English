@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revision Homework</title>
+<style>
+:root{--ink:#263447;--blue:#456f99;--line:#d8e1e9;--green:#23734d;--red:#b33e3e}
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:var(--ink);font:16px/1.55 Arial,sans-serif}.wrap{max-width:920px;margin:auto;padding:22px 15px 55px}
+header,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin:17px 0}.kicker{color:var(--blue);font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.12;margin:8px 0;color:#20364f}h2{font-size:21px;margin:0;color:#20364f}h3{font-size:16px;margin:15px 0 5px;color:#315d83}
+.sub,.muted{color:#667587}.intro,.rule{background:#edf3f8;border-radius:10px;padding:12px 14px;margin-top:12px}.rule{background:#f8f3e8}
+.head{display:flex;gap:12px;margin-bottom:12px}.num{flex:0 0 35px;height:35px;background:var(--blue);color:white;border-radius:9px;display:grid;place-items:center;font-weight:bold}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.word{padding:9px 11px;border:1px solid var(--line);border-radius:9px}.word b{display:block}.word span{font-size:14px;color:#667587}
+.group{background:#f7f9fb;border-left:4px solid var(--blue);padding:10px 13px;margin:10px 0;border-radius:0 9px 9px 0}.group h3{margin:0 0 5px}
+.q{padding:11px 0;border-top:1px solid #edf0f3}.q:first-child{border-top:0}.qt{font-weight:600;margin-bottom:7px}
+select,input{font:inherit;border:1px solid #bac7d3;border-radius:8px;padding:8px 10px;max-width:100%;background:white;color:var(--ink)}select{min-width:220px}input{width:min(100%,520px)}
+button{border:0;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.check{background:var(--blue);color:white}.reset{background:#edf1f4;color:var(--ink);margin-left:5px}
+.fb{font-size:14px;font-weight:bold;margin-top:5px}.ok{color:var(--green)}.no{color:var(--red)}.result{display:none;background:#e8f3ed;padding:12px;border-radius:9px;margin-top:12px;font-weight:bold}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols>div{border:1px solid var(--line);border-radius:10px;padding:12px}.example{background:#fff;border-radius:8px;padding:9px;margin:7px 0}
+footer{text-align:center;color:#667587;font-size:13px;margin-top:25px}@media(max-width:620px){.words,.cols{grid-template-columns:1fr}.card,header{padding:15px}select{width:100%}}
+</style></head><body><main class="wrap">
+<header><div class="kicker">English upgrade · Revision homework</div><h1>Habits, Encouragement &amp; Future Plans</h1><p class="sub">Vocabulary revision · Business English · Will vs Be going to</p><div class="intro"><b>How to work:</b> Revise the expressions first. Complete each task and click <b>Check answers</b>. Read the feedback, correct mistakes and check again.</div></header>
+
+<section class="card"><div class="head"><div class="num">A</div><div><h2>Vocabulary reminder — Everyday habits</h2><p class="muted">Lesson 1, Part 2. Read and revise these expressions before Task 1.</p></div></div>
+<div class="words">
+<div class="word"><b>be a creature of habit</b><span>быть человеком привычки</span></div>
+<div class="word"><b>stick to a routine</b><span>придерживаться распорядка</span></div>
+<div class="word"><b>get things done</b><span>успевать / выполнять дела</span></div>
+<div class="word"><b>put things off</b><span>откладывать дела на потом</span></div>
+<div class="word"><b>run errands</b><span>заниматься мелкими делами и поручениями</span></div>
+<div class="word"><b>catch up on something</b><span>наверстывать упущенное</span></div>
+<div class="word"><b>have a lie-in</b><span>поспать подольше</span></div>
+<div class="word"><b>wind down</b><span>расслабиться после дня</span></div>
+<div class="word"><b>scroll through social media</b><span>листать социальные сети</span></div>
+<div class="word"><b>spend quality time</b><span>полноценно проводить время</span></div>
+<div class="word"><b>make time for something</b><span>находить время для чего-либо</span></div>
+<div class="word"><b>lose track of time</b><span>терять счёт времени</span></div></div>
+<p><b>Extra reactions:</b> That's so me! — Это прямо про меня! · I'm guilty of that. — За мной такое водится. · Don't even get me started! — Даже не начинай! · I know exactly what you mean. — Я прекрасно понимаю, о чём ты. · I'm the complete opposite. — Я полная противоположность. · It happens more often than I'd like to admit. — Это случается чаще, чем хотелось бы признать.</p></section>
+
+<section class="card" id="vocab"><div class="head"><div class="num">1</div><div><h2>Vocabulary — Complete the sentences</h2><p class="muted">Choose the best expression for each sentence.</p></div></div><div id="vocabQs"></div><button class="check" onclick="checkS('vocab',D.vocab)">Check answers</button><button class="reset" onclick="resetT('vocab')">Reset</button><div class="result" id="vocabR"></div></section>
+
+<section class="card"><div class="head"><div class="num">B</div><div><h2>Business English reminder — Encouragement</h2><p class="muted">Lesson 3, Part 5. Revise the phrases and their Russian meanings.</p></div></div>
+<div class="group"><h3>1. When someone lacks confidence — когда человеку не хватает уверенности</h3>
+<p><b>You've got this!</b> — Ты справишься!<br><b>Believe in yourself.</b> — Верь в себя.<br><b>You're doing great.</b> — У тебя отлично получается.<br><b>Don't underestimate yourself.</b> — Не недооценивай себя.<br><b>Give it a shot!</b> — Попробуй! Дай этому шанс!</p></div>
+<div class="group"><h3>2. When someone makes a mistake — когда человек ошибся</h3>
+<p><b>It happens.</b> — Такое случается.<br><b>Don't be too hard on yourself.</b> — Не будь к себе слишком строг(а).<br><b>We all make mistakes.</b> — Все мы ошибаемся.<br><b>It's not the end of the world.</b> — Это не конец света.<br><b>You'll get the hang of it.</b> — Ты освоишься / наловчишься.</p></div>
+<div class="group"><h3>3. When someone is overwhelmed — когда человек перегружен</h3>
+<p><b>Take it one step at a time.</b> — Делай всё постепенно, шаг за шагом.<br><b>Don't let it get to you.</b> — Не позволяй этому выбить тебя из колеи.<br><b>Let's see what we can do.</b> — Давай посмотрим, что можно сделать.<br><b>Is there anything I can help with?</b> — Я могу чем-нибудь помочь?<br><b>You don't have to do everything at once.</b> — Необязательно делать всё сразу.</p></div>
+<div class="group"><h3>4. When someone achieves something — когда у человека успех</h3>
+<p><b>Well done!</b> — Молодец! Отличная работа!<br><b>You nailed it!</b> — Ты отлично справился / сделал на пять с плюсом!<br><b>That's a huge achievement!</b> — Это большое достижение!<br><b>You should be proud of yourself.</b> — Ты можешь собой гордиться.<br><b>I knew you could do it!</b> — Я знал(а), что ты сможешь!</p></div>
+<div class="rule"><b>More professional alternatives:</b> <i>I'm confident you'll do well.</i> — Я уверен(а), что у вас всё получится. <i>Excellent work on this.</i> — Вы отлично справились. Эти варианты нейтральнее и подходят для более формальной рабочей ситуации.</div></section>
+
+<section class="card" id="enc1"><div class="head"><div class="num">2</div><div><h2>Encouragement — Choose the best response</h2><p class="muted">Choose the most suitable response to each workplace situation.</p></div></div><div id="enc1Qs"></div><button class="check" onclick="checkS('enc1',D.enc1)">Check answers</button><button class="reset" onclick="resetT('enc1')">Reset</button><div class="result" id="enc1R"></div></section>
+<section class="card" id="enc2"><div class="head"><div class="num">3</div><div><h2>Encouragement — Complete the phrases</h2><p class="muted">Type the missing word or words.</p></div></div><div id="enc2Qs"></div><button class="check" onclick="checkT('enc2',D.enc2)">Check answers</button><button class="reset" onclick="resetT('enc2')">Reset</button><div class="result" id="enc2R"></div></section>
+<section class="card" id="enc3"><div class="head"><div class="num">4</div><div><h2>Encouragement — Match the need to the response</h2><p class="muted">Choose the best response. Think: confidence, empathy, practical help or congratulations.</p></div></div><div id="enc3Qs"></div><button class="check" onclick="checkS('enc3',D.enc3)">Check answers</button><button class="reset" onclick="resetT('enc3')">Reset</button><div class="result" id="enc3R"></div></section>
+
+<section class="card"><div class="head"><div class="num">C</div><div><h2>Grammar reminder — WILL vs BE GOING TO</h2><p class="muted">Объяснение на русском: как говорить о будущем и планах.</p></div></div>
+<div class="rule"><h3>1. BE GOING TO — намерение или план, который уже сформировался</h3>Используем, когда решение было принято <b>до момента разговора</b>. План уже существует, даже если все детали ещё не организованы.
+<div class="example"><b>I'm going to learn Spanish next year.</b><br>Я собираюсь учить испанский в следующем году. (Я уже решила.)</div><div class="example"><b>We're going to have a team meeting on Friday.</b><br>Мы собираемся провести командную встречу в пятницу. (Это уже наш план.)</div></div>
+<div class="rule"><h3>2. WILL — решение в момент разговора, обещание или предложение</h3>Если решение принимается прямо сейчас, в ответ на ситуацию, обычно используем <b>will</b>. Также используем will для обещаний и предложений помощи.
+<div class="example"><b>The phone is ringing. I'll answer it.</b><br>Телефон звонит. Я отвечу. (Решила прямо сейчас.)</div><div class="example"><b>I'll help you with the report.</b><br>Я помогу тебе с отчётом. (Предложение помощи.)</div></div>
+<div class="rule"><h3>3. WILL — прогноз или мнение о будущем</h3>Используем, когда говорим, что, по нашему мнению, произойдёт. Часто с <i>I think, probably, I'm sure, I hope</i>.
+<div class="example"><b>I think you'll enjoy the course.</b><br>Думаю, тебе понравится курс. (Моё мнение / прогноз.)</div></div>
+<div class="cols"><div><b>BE GOING TO</b><p>I've decided to change jobs. I'm going to look for a new position.</p><span class="muted">Решение уже принято.</span></div><div><b>WILL</b><p>You've got too much work. I'll help you.</p><span class="muted">Предложение помощи сейчас.</span></div></div>
+<p><b>Формы:</b> I am going to work / She is going to work / They are going to work.<br><b>Will:</b> I will work / She will work / They will work. После <i>will</i> глагол всегда в начальной форме без <i>to</i>.</p>
+<p><b>Отрицание:</b> I'm not going to… / I won't… &nbsp; <b>Вопрос:</b> Are you going to…? / Will you…?</p>
+<p class="muted"><b>Важно:</b> это базовое различие для данного урока. В реальной речи возможны пересечения, но сначала научись отличать уже принятое намерение от решения, принятого прямо сейчас.</p></section>
+
+<section class="card" id="future1"><div class="head"><div class="num">5</div><div><h2>Will or be going to?</h2><p class="muted">Choose the correct option according to the situation.</p></div></div><div id="future1Qs"></div><button class="check" onclick="checkS('future1',D.future1)">Check answers</button><button class="reset" onclick="resetT('future1')">Reset</button><div class="result" id="future1R"></div></section>
+<section class="card" id="future2"><div class="head"><div class="num">6</div><div><h2>Complete the sentences</h2><p class="muted">Type the correct form using will or be going to. Use the verb in brackets.</p></div></div><div id="future2Qs"></div><button class="check" onclick="checkT('future2',D.future2)">Check answers</button><button class="reset" onclick="resetT('future2')">Reset</button><div class="result" id="future2R"></div></section>
+<section class="card" id="future3"><div class="head"><div class="num">7</div><div><h2>Mini-dialogues — What would you say?</h2><p class="muted">Type the missing future phrase. Use will or be going to.</p></div></div><div id="future3Qs"></div><button class="check" onclick="checkT('future3',D.future3)">Check answers</button><button class="reset" onclick="resetT('future3')">Reset</button><div class="result" id="future3R"></div></section>
+<footer>Revision tip: Don't just memorise the phrases — use them to talk about your own life and work.</footer></main>
+<script>
+const D={
+vocab:[
+["I always have breakfast, check my emails and go for a walk at the same time. I'm a ________.",["creature of habit","stick to a routine","get things done"],0],
+["I try to ________ even when I'm on holiday because it helps me feel organised.",["put things off","stick to a routine","run errands"],1],
+["I make a list every morning so I can ________ and avoid wasting time.",["get things done","lose track of time","have a lie-in"],0],
+["I know I should call the dentist, but I keep ________ it ________.",["catching up / on","putting / off","making / time"],1],
+["I need to go to the bank, pick up a parcel and buy groceries. I have to ________.",["wind down","run errands","have a lie-in"],1],
+["I missed two lessons, so this weekend I need to ________ my English homework.",["catch up on","scroll through","spend quality time"],0],
+["I don't have to get up early tomorrow, so I'm going to ________.",["get things done","have a lie-in","run errands"],1],
+["After a stressful day, I listen to music to ________.",["wind down","put things off","lose track of time"],0],
+["I opened Instagram for five minutes, but spent an hour ________.",["sticking to a routine","scrolling through social media","running errands"],1],
+["On Sundays, I try to ________ with my family and leave my phone in another room.",["spend quality time","catch up on","put things off"],0],
+["I want to learn to play the piano, but I need to ________ it.",["lose track of","make time for","get things done"],1],
+["I started watching a series and ________ — suddenly it was 2 a.m.!",["lost track of time","stuck to a routine","ran errands"],0]
+],
+enc1:[
+["Your colleague says: “I'm not sure I can lead tomorrow's meeting.”",["Don't underestimate yourself. You've prepared well.","It's not the end of the world.","That's a huge achievement!"],0],
+["A teammate has made a small mistake in a report and feels terrible.",["You nailed it!","We all make mistakes. Let's correct it.","Give it a shot!"],1],
+["Your colleague has six urgent tasks and feels stressed.",["I knew you could do it!","Take it one step at a time. Is there anything I can help with?","Believe in yourself."],1],
+["Your colleague has completed a difficult project successfully.",["That's a huge achievement! You should be proud of yourself.","Don't let it get to you.","You'll get the hang of it."],0],
+["A new employee is nervous about trying a task for the first time.",["Give it a shot! I'll be here if you need help.","It's not the end of the world.","You don't have to do everything at once."],0],
+["Your teammate is upset because a client rejected their idea.",["I knew you could do it!","Don't be too hard on yourself. It happens.","Well, that's boring."],1],
+["Your colleague says they can't manage everything today.",["You don't have to do everything at once. Let's look at the priorities.","You nailed it!","Believe in yourself and do it all now."],0],
+["Your assistant has done an excellent job organising an event.",["Don't underestimate yourself.","Excellent work on this. You nailed it!","Take it one step at a time."],1],
+["Your colleague is worried about making a presentation in English.",["I'm confident you'll do well. You've practised a lot.","It's not the end of the world.","I knew you could do it yesterday."],0],
+["A teammate is struggling with a new computer system.",["You'll get the hang of it. Let me show you one more time.","That's a huge achievement!","Don't let it get to you."],0]
+],
+enc2:[
+["You've prepared really well. ________!","you've got this"],
+["Everyone makes mistakes. Don't be too ________ on yourself.","hard"],
+["We all make ________. Let's see how we can fix this.","mistakes"],
+["Let's take it one step at a ________.","time"],
+["Don't let this problem get to ________.","you"],
+["Is there anything I can ________ with?","help"],
+["You don't have to do everything at ________.","once"],
+["You should be ________ of yourself.","proud"],
+["You really ________ it! Excellent presentation.","nailed"],
+["You'll get the ________ of it after a little practice.","hang"]
+],
+enc3:[
+["A colleague is anxious before their first presentation.",["Confidence: “You've got this! You've prepared really well.”","Congratulations: “That's a huge achievement!”","Practical help: “Let's correct the report.”"],0],
+["A teammate has made a mistake and is blaming themselves.",["Confidence: “Give it a shot!”","Empathy: “Don't be too hard on yourself. We all make mistakes.”","Congratulations: “Well done!”"],1],
+["Your colleague has too many deadlines and feels overwhelmed.",["Practical support: “Let's prioritise the tasks. Is there anything I can help with?”","Praise: “You nailed it!”","Confidence: “Believe in yourself.”"],0],
+["A colleague has successfully completed a challenging project.",["Empathy: “It happens.”","Praise: “That's a huge achievement. You should be proud of yourself.”","Advice: “Take it one step at a time.”"],1],
+["A new team member is afraid to try unfamiliar software.",["Encouragement: “Give it a shot. You'll get the hang of it.”","Praise: “You should be proud of yourself.”","Sympathy: “I'm sorry to hear that.”"],0],
+["A colleague is upset and doesn't want advice yet.",["Listening: “Do you want to talk about it?”","Instruction: “Just work harder.”","Celebration: “I knew you could do it!”"],0],
+["Your colleague has lost confidence after receiving feedback.",["Encourage: “Don't underestimate yourself. Feedback can help you improve.”","Dismiss: “It's not important.”","Congratulate: “Well done!”"],0],
+["Your team has finished a difficult week and met every deadline.",["Recognise success: “Excellent work, everyone!”","Correct a mistake: “We all make mistakes.”","Offer help: “Can I help with that?”"],0],
+["A colleague is trying to do five things at once.",["Help them slow down: “You don't have to do everything at once.”","Praise: “You nailed it!”","Tell them to give up."],0],
+["A teammate is nervous about taking on a new responsibility.",["Build confidence: “I'm confident you'll do well.”","Say: “That's the end of the world.”","Ignore the concern."],0]
+],
+future1:[
+["You've already decided to take an English course next month. You ________ an English course next month.",["will take","are going to take"],1],
+["The phone is ringing. “I ________ it!”",["will answer","am going to answer"],0],
+["Your colleague looks overloaded. “I ________ you with the presentation.” (You decide now.)",["will help","am going to help"],0],
+["You've booked the restaurant. You ________ the client there on Friday.",["will meet","are going to meet"],1],
+["I think our team ________ the project on time.",["will finish","is going to finish"],0],
+["She has made a decision. She ________ for a new job.",["will look","is going to look"],1],
+["“I forgot to send the email.” “That's OK, I ________ it now.”",["will send","am going to send"],0],
+["They've planned everything. They ________ a new product in June.",["will launch","are going to launch"],1],
+["I'm sure you ________ the new team. They're lovely.",["will like","are going to like"],0],
+["We've decided to spend the weekend in Tallinn. We ________ there on Saturday.",["will go","are going to go"],1]
+],
+future2:[
+["I've decided to learn Spanish. I ________ (start) lessons next month.","am going to start"],
+["The printer isn't working. “Don't worry, I ________ (call) IT.”","will call"],
+["We've already booked the tickets. We ________ (fly) to London on 14 May.","are going to fly"],
+["I think she ________ (enjoy) the new job.","will enjoy"],
+["He has made up his mind. He ________ (apply) for the manager's position.","is going to apply"],
+["“I can't carry all these boxes.” “I ________ (help) you.”","will help"],
+["They've planned a team-building event. They ________ (organise) it in July.","are going to organise"],
+["I promise I ________ (not / forget) to send you the details.","won't forget"],
+["Look at those dark clouds! It ________ (rain).","is going to rain"],
+["We haven't made any plans yet. Maybe we ________ (stay) at home.","will stay"]
+],
+future3:[
+["A: “What are your plans for the weekend?” B: “We ________ visit my parents. We've already arranged it.”","are going to"],
+["A: “I don't understand this task.” B: “I ________ explain it to you.”","will"],
+["A: “Have you made a decision about the course?” B: “Yes, I ________ sign up tomorrow.”","am going to"],
+["A: “Someone's at the door.” B: “I ________ get it!”","will"],
+["A: “Why have you bought all those vegetables?” B: “I ________ make a big dinner for my friends.”","am going to"],
+["A: “Do you think the meeting ________ be useful?” B: “Yes, I think so.”","will"],
+["A: “We need someone to take notes.” B: “I ________ do it.”","will"],
+["A: “What are you doing with your old laptop?” B: “I ________ give it to my sister. We've talked about it.”","am going to"],
+["A: “I have a job interview tomorrow.” B: “I'm sure you ________ do really well.”","will"],
+["A: “Why are you learning presentation skills?” B: “I ________ apply for a team-leader role.”","am going to"]
+]};
+function renderS(id,arr){document.getElementById(id+"Qs").innerHTML=arr.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${q[0]}</div><select id="${id}_${i}"><option value="">— Choose an answer —</option>${q[1].map((x,j)=>`<option value="${j}">${x}</option>`).join("")}</select><div class="fb" id="${id}_${i}f"></div></div>`).join("")}
+function renderT(id,arr){document.getElementById(id+"Qs").innerHTML=arr.map((q,i)=>`<div class="q"><div class="qt">${i+1}. ${q[0]}</div><input id="${id}_${i}" type="text" autocomplete="off" placeholder="Type your answer"><div class="fb" id="${id}_${i}f"></div></div>`).join("")}
+function norm(s){return s.trim().toLowerCase().replace(/[.!?]/g,"").replace(/\s+/g," ")}
+function mark(id,i,ok,msg){let e=document.getElementById(id+"_"+i+"f");e.className="fb "+(ok?"ok":"no");e.textContent=msg}
+function score(id,n,s){let e=document.getElementById(id+"R");e.style.display="block";e.textContent=`Your score: ${s} / ${n}. `+(s===n?"Excellent work!":"Read the corrections, change your answers and check again.")}
+function checkS(id,arr){let s=0;arr.forEach((q,i)=>{let v=document.getElementById(id+"_"+i).value,ok=v!==""&&+v===q[2];if(ok)s++;mark(id,i,ok,ok?"Correct!":v===""?"Choose an answer.":`Correct answer: ${q[1][q[2]]}.`)});score(id,arr.length,s)}
+function checkT(id,arr){let s=0;arr.forEach((q,i)=>{let v=document.getElementById(id+"_"+i).value,ok=norm(v)===norm(q[1]);if(ok)s++;mark(id,i,ok,ok?"Correct!":`Correct answer: ${q[1]}.`)});score(id,arr.length,s)}
+function resetT(id){document.querySelectorAll("#"+id+" select, #"+id+" input").forEach(e=>e.value="");document.querySelectorAll("#"+id+" .fb").forEach(e=>{e.textContent="";e.className="fb"});let r=document.getElementById(id+"R");r.style.display="none";r.textContent=""}
+renderS("vocab",D.vocab);renderS("enc1",D.enc1);renderT("enc2",D.enc2);renderS("enc3",D.enc3);renderS("future1",D.future1);renderT("future2",D.future2);renderT("future3",D.future3);
+</script></body></html>
