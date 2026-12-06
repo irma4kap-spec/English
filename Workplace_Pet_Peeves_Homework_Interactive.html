@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workplace Pet Peeves — Interactive Homework</title>
+<style>
+:root{--ink:#28343a;--muted:#66747a;--paper:#fbfaf7;--card:#fff;--line:#e6e3dc;--blue:#dfeaf0;--blue-deep:#436579;--terra:#c8795d;--terra-pale:#f6e8e1;--sage:#e6eee8;--sage-deep:#486c58;--yellow:#f4eedb;--red:#a84e42}
+*{box-sizing:border-box}body{margin:0;background:#eeefed;color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}.page{max-width:980px;margin:26px auto;background:var(--paper);padding:38px 44px 48px;box-shadow:0 12px 40px rgba(34,45,48,.09)}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--terra);font-weight:700}h1{font-size:38px;line-height:1.12;margin:8px 0 12px;letter-spacing:-.7px}h2{font-size:23px;margin:0 0 12px;line-height:1.2}h3{font-size:17px;margin:18px 0 8px}p{margin:7px 0 12px}.sub{color:var(--muted);max-width:760px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.pill{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);background:#fff}
+.hero{border-bottom:1px solid var(--line);padding-bottom:25px;margin-bottom:26px}.section{margin:28px 0}.section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.num{width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--blue-deep);display:grid;place-items:center;font-weight:700;flex:none}.time{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:12px 0}.note{background:var(--blue);border-radius:12px;padding:14px 16px;margin:14px 0}.warning{background:var(--terra-pale);border-left:4px solid var(--terra);padding:12px 15px;border-radius:7px;margin:12px 0}.good{background:var(--sage);border-left:4px solid var(--sage-deep);padding:12px 15px;border-radius:7px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14px}th{text-align:left;background:#f1f3f1;color:#4a5a60;font-weight:700}td,th{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border-bottom:0}.phrase{background:#f5f7f6;padding:11px 13px;border-radius:9px;margin:7px 0}.phrase b{color:#36586b}.instructions{color:var(--muted);font-size:14px;margin-top:-3px}.questions{padding-left:22px}.questions li{padding:7px 0 9px}.bank{background:#f4f3ef;border:1px dashed #c9c6bd;padding:10px 13px;border-radius:9px;margin:9px 0 12px;font-size:14px}.text-box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue-deep);padding:20px;border-radius:10px;font-size:15px;line-height:1.75}.text-title{font-size:19px;font-weight:700;margin-bottom:8px}.small{font-size:13px;color:var(--muted)}
+input[type=text],textarea,select{font:inherit;color:var(--ink);background:#fff;border:1px solid #cbd3d3;border-radius:8px;padding:9px 10px;max-width:100%;outline:none}input[type=text]:focus,textarea:focus,select:focus{border-color:var(--blue-deep);box-shadow:0 0 0 3px rgba(67,101,121,.12)}input.short{width:150px}input.medium{width:min(360px,100%)}input.wide,textarea{width:100%}textarea{min-height:74px;resize:vertical;line-height:1.5}.answerline{display:inline-block;vertical-align:middle;margin:2px 3px;min-width:145px}.answerline input{width:100%}.qrow{display:flex;gap:9px;align-items:flex-start;flex-wrap:wrap}.qrow .qtext{flex:1;min-width:230px}.choice{min-width:125px}.tfrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.tfrow label,.radio-label{display:inline-flex;align-items:center;gap:5px;font-size:14px}.tfrow input,.radio-label input{accent-color:var(--blue-deep)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}.btn{border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--blue-deep);color:#fff;font-size:14px}.btn.secondary{background:#e8eceb;color:#3e5158}.btn.terra{background:var(--terra);color:white}.btn:hover{filter:brightness(.96)}.feedback{font-size:14px;font-weight:700;margin-top:10px;min-height:22px}.feedback.ok{color:#3f7557}.feedback.no{color:var(--red)}.correct{border-color:#6eaa7f!important;background:#f0f8f1!important}.incorrect{border-color:#ce8379!important;background:#fff3f1!important}.drag-bank{display:flex;gap:8px;flex-wrap:wrap;padding:12px;background:#f4f3ef;border:1px dashed #c9c6bd;border-radius:10px;margin:12px 0}.drag-chip{padding:7px 11px;background:#fff;border:1px solid #c7d2d5;border-radius:9px;cursor:grab;user-select:none;font-size:13px;touch-action:manipulation}.drag-chip:active{cursor:grabbing}.drag-chip.selected{background:var(--blue);border-color:var(--blue-deep)}.dropzone{min-width:155px;min-height:38px;border:1px dashed #9aabad;border-radius:8px;padding:5px 8px;background:#fafcfc;display:inline-flex;align-items:center;color:#718087;font-size:13px}.dropzone.filled{border-style:solid;background:#edf4f6;color:var(--ink)}.dropzone.over{background:#e3eff4;border-color:var(--blue-deep)}.match-table td:first-child{width:42%}.match-table td:last-child{width:58%}.reading-q{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}.reading-q:last-child{border-bottom:0}.correction{grid-column:1/-1;width:100%;margin-top:4px}.task{padding:10px 0;border-top:1px solid var(--line)}.task:first-child{border-top:0}.task label{display:block;font-weight:600;margin-bottom:6px}.progress-wrap{position:sticky;top:0;z-index:5;background:rgba(251,250,247,.96);padding:9px 0 11px;border-bottom:1px solid var(--line);margin:0 0 18px;backdrop-filter:blur(8px)}.progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:5px}.progress{height:7px;border-radius:9px;background:#e8e8e3;overflow:hidden}.progress>span{display:block;height:100%;width:0;background:var(--sage-deep);transition:width .2s}.answer-key{background:#f4f3ef;border-radius:12px;padding:14px 16px;margin-top:24px;border:1px solid var(--line)}summary{cursor:pointer;font-weight:700;color:var(--blue-deep)}.answers{font-size:14px}.answers ol{padding-left:22px}.footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:680px){.page{margin:0;padding:24px 16px 34px}h1{font-size:30px}.time{display:none}table{font-size:13px}td,th{padding:7px}.reading-q{grid-template-columns:1fr}.answerline{display:block;margin:6px 0}.dropzone{min-width:100%;width:100%}.match-table td{display:block;width:100%!important}.match-table tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}.match-table td{border:0}}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none;max-width:none;padding:18mm}.progress-wrap,.controls,.btn{display:none!important}.card,.text-box{break-inside:avoid}input,textarea,select{border:0;border-bottom:1px solid #888;border-radius:0}.answer-key{display:none}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <div class="kicker">English for work · Interactive homework 03</div>
+  <h1>Workplace Pet Peeves</h1>
+  <p class="sub">Things that annoy us — and things that don't. Повторяем рабочую лексику, учимся говорить о том, что раздражает или не раздражает, и закрепляем выражения <b>Me too / Me neither</b>.</p>
+  <div class="meta"><span class="pill">Level A1+–A2</span><span class="pill">Vocabulary + Grammar</span><span class="pill">Reading</span><span class="pill">Translation</span><span class="pill">Interactive</span></div>
+  <div class="note"><b>Your goal:</b> уметь сказать, что именно тебя раздражает на работе, объяснить почему и спокойно рассказать о том, что тебя не беспокоит.</div>
+</header>
+<div class="progress-wrap"><div class="progress-top"><span>Прогресс выполнения</span><span id="progressText">0% заполнено</span></div><div class="progress"><span id="progressBar"></span></div></div>
+
+<section class="section">
+  <div class="section-head"><div class="num">01</div><h2>Vocabulary first — повторяем лексику</h2><span class="time">Exercises 1–3</span></div>
+  <div class="card exercise" id="ex1">
+    <h3>Exercise 1. Match the expressions with their meanings</h3><p class="instructions">Перетащи карточки с переводами к правильным английским выражениям. На телефоне: сначала нажми на карточку, затем на нужное поле.</p>
+    <div class="drag-bank" id="meaningBank">
+      <span class="drag-chip" draggable="true" data-id="A">изменения в последний момент</span><span class="drag-chip" draggable="true" data-id="B">раздражать, действовать на нервы</span><span class="drag-chip" draggable="true" data-id="C">перебивать кого-либо</span><span class="drag-chip" draggable="true" data-id="D">не посвящать кого-либо в происходящее</span><span class="drag-chip" draggable="true" data-id="E">прийти с опозданием</span><span class="drag-chip" draggable="true" data-id="F">пропустить срок / дедлайн</span><span class="drag-chip" draggable="true" data-id="G">непонятные инструкции</span><span class="drag-chip" draggable="true" data-id="H">присваивать чужие заслуги</span>
+    </div>
+    <table class="match-table"><tbody>
+      <tr><td>1. interrupt someone</td><td><span class="dropzone" data-answer="C">Перетащи перевод сюда</span></td></tr>
+      <tr><td>2. miss a deadline</td><td><span class="dropzone" data-answer="F">Перетащи перевод сюда</span></td></tr>
+      <tr><td>3. last-minute changes</td><td><span class="dropzone" data-answer="A">Перетащи перевод сюда</span></td></tr>
+      <tr><td>4. show up late</td><td><span class="dropzone" data-answer="E">Перетащи перевод сюда</span></td></tr>
+      <tr><td>5. leave someone out of the loop</td><td><span class="dropzone" data-answer="D">Перетащи перевод сюда</span></td></tr>
+      <tr><td>6. get on someone's nerves</td><td><span class="dropzone" data-answer="B">Перетащи перевод сюда</span></td></tr>
+      <tr><td>7. unclear instructions</td><td><span class="dropzone" data-answer="G">Перетащи перевод сюда</span></td></tr>
+      <tr><td>8. take credit for someone's work</td><td><span class="dropzone" data-answer="H">Перетащи перевод сюда</span></td></tr>
+    </tbody></table>
+    <div class="controls"><button class="btn" onclick="checkMatch('ex1')">Проверить</button><button class="btn secondary" onclick="resetMatch()">Сбросить и перемешать</button></div><div class="feedback" id="fb-ex1"></div>
+  </div>
+  <div class="card exercise" id="ex2">
+    <h3>Exercise 2. Complete the collocations</h3><p class="instructions">Выбери слово из списка для каждого выражения. Каждое слово используется один раз.</p>
+    <div class="bank">Word bank: deadline · late · jargon · meetings · changes · someone · loop · nerves</div>
+    <ol class="questions" id="collocations">
+      <li>miss a <select data-answer="deadline"><option value="">— choose —</option></select></li><li>show up <select data-answer="late"><option value="">— choose —</option></select></li><li>overuse business <select data-answer="jargon"><option value="">— choose —</option></select></li><li>back-to-back <select data-answer="meetings"><option value="">— choose —</option></select></li><li>last-minute <select data-answer="changes"><option value="">— choose —</option></select></li><li>interrupt <select data-answer="someone"><option value="">— choose —</option></select></li><li>leave someone out of the <select data-answer="loop"><option value="">— choose —</option></select></li><li>get on someone's <select data-answer="nerves"><option value="">— choose —</option></select></li>
+    </ol><div class="controls"><button class="btn" onclick="checkSelects('ex2')">Проверить</button><button class="btn secondary" onclick="resetExercise('ex2')">Сбросить</button></div><div class="feedback" id="fb-ex2"></div>
+  </div>
+  <div class="card exercise" id="ex3">
+    <h3>Exercise 3. Choose the correct expression</h3><p class="instructions">Выбери выражение, которое лучше всего подходит по смыслу.</p>
+    <ol class="questions">
+      <li>My colleague arrives 15 minutes after the meeting starts. He always <select data-answer="shows up late"><option value="">— choose —</option><option>shows up late</option><option>misses a deadline</option></select>.</li>
+      <li>We agreed to finish the report on Friday, but it isn't ready. We <select data-answer="missed a deadline"><option value="">— choose —</option><option>interrupted someone</option><option>missed a deadline</option></select>.</li>
+      <li>People speak at the same time and I can't finish my sentence. They <select data-answer="talk over me"><option value="">— choose —</option><option>talk over me</option><option>take credit for my work</option></select>.</li>
+      <li>My manager makes a decision but doesn't tell me, although I work on the project. She <select data-answer="leaves me out of the loop"><option value="">— choose —</option><option>leaves me out of the loop</option><option>shows up late</option></select>.</li>
+      <li>A colleague says that my idea was his idea. He <select data-answer="takes credit for my work"><option value="">— choose —</option><option>takes credit for my work</option><option>overuses jargon</option></select>.</li>
+      <li>An email says “Please do the task soon” but doesn't explain what to do or when. The instructions are <select data-answer="unclear"><option value="">— choose —</option><option>unclear</option><option>back-to-back</option></select>.</li>
+    </ol><div class="controls"><button class="btn" onclick="checkSelects('ex3')">Проверить</button><button class="btn secondary" onclick="resetExercise('ex3')">Сбросить</button></div><div class="feedback" id="fb-ex3"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="num">02</div><h2>Grammar — раздражает / не раздражает</h2><span class="time">Read carefully</span></div>
+  <div class="card">
+    <h3>1. It annoys me when… — Меня раздражает, когда…</h3><p>Используем конструкцию, когда говорим о ситуации, которая вызывает раздражение.</p>
+    <div class="phrase"><b>It annoys me when + кто-то + действие.</b><br>It annoys me when people interrupt me.<br><span class="small">Меня раздражает, когда люди меня перебивают.</span></div>
+    <p>Можно сказать и о конкретной вещи / ситуации:</p><div class="phrase">Last-minute changes annoy me.<br><span class="small">Изменения в последний момент меня раздражают.</span></div>
+    <p><b>Важно:</b> если подлежащее — <i>it</i> или одно действие / предмет, в Present Simple добавляем <b>-s</b>: <i>It annoys me.</i> Если используем множественное число, окончания -s нет: <i>Long meetings annoy me.</i></p>
+  </div>
+  <div class="card">
+    <h3>2. I get annoyed when… / by… — Я раздражаюсь, когда… / из-за…</h3><p>Эта конструкция описывает мою реакцию. После <b>when</b> идёт целое предложение, после <b>by</b> — существительное или глагол с окончанием <b>-ing</b>.</p>
+    <div class="phrase">I get annoyed when colleagues are late.<br><span class="small">Я раздражаюсь, когда коллеги опаздывают.</span></div><div class="phrase">I get annoyed by last-minute changes.<br><span class="small">Меня раздражают изменения в последний момент.</span></div><div class="phrase">I get annoyed by people talking over me.<br><span class="small">Меня раздражает, когда люди говорят одновременно со мной / перебивают меня.</span></div>
+  </div>
+  <div class="card">
+    <h3>3. I can't stand… — Терпеть не могу…</h3><p>Сильное выражение раздражения. После <b>can't stand</b> можно использовать существительное или глагол с окончанием <b>-ing</b>.</p><div class="phrase">I can't stand long meetings.<br>I can't stand waiting for a reply.<br><span class="small">Терпеть не могу долгие совещания. / Терпеть не могу ждать ответа.</span></div><div class="warning"><b>В этом уроке запоминаем модель:</b> <b>can't stand + -ing</b>: I can't stand waiting.</div>
+  </div>
+  <div class="card">
+    <h3>4. It gets on my nerves — Это действует мне на нервы</h3><p>Разговорное выражение. Можно использовать с предметом / ситуацией или с <b>when + предложение</b>.</p><div class="phrase">Background noise gets on my nerves.<br>It gets on my nerves when people talk loudly on calls.</div>
+  </div>
+  <div class="card">
+    <h3>5. Как сказать, что НЕ раздражает?</h3>
+    <div class="phrase"><b>I don't mind + существительное / глагол-ing</b><br>I don't mind working late.<br><span class="small">Я не против задержаться на работе. Это меня не особенно беспокоит.</span></div>
+    <div class="phrase"><b>It doesn't bother me when + предложение</b><br>It doesn't bother me when people ask questions.<br><span class="small">Меня не беспокоит, когда люди задают вопросы.</span></div>
+    <div class="phrase"><b>I'm not a fan of + существительное / глагол-ing</b><br>I'm not a fan of back-to-back meetings.<br><span class="small">Я не особый поклонник совещаний одно за другим. Это мягкое выражение неприязни, а не полного безразличия.</span></div>
+    <div class="good"><b>Запомни:</b> после <i>mind</i>, <i>can't stand</i> и предлога <i>of / by</i> в этих моделях ставим глагол с <b>-ing</b>: mind waiting, can't stand waiting, a fan of waiting.</div>
+  </div>
+  <div class="card">
+    <h3>6. Вопросы: Does it annoy you…? / What annoys you?</h3>
+    <div class="phrase"><b>Does it annoy you when…?</b> — Тебя раздражает, когда…?<br>Does it annoy you when people are late?<br><span class="small">Короткий ответ: Yes, it does. / No, it doesn't.</span></div><div class="phrase"><b>What annoys you at work?</b> — Что тебя раздражает на работе?<br><b>What gets on your nerves?</b> — Что действует тебе на нервы?</div><div class="warning"><b>Обрати внимание:</b> после <i>does / doesn't</i> глагол без -s: <i>Does it annoy you?</i> / <i>It doesn't annoy me.</i> Но в вопросе <i>What annoys you?</i> слово <i>what</i> само является подлежащим, поэтому у глагола есть -s.</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="num">03</div><h2>Grammar practice</h2><span class="time">Exercises 4–7</span></div>
+  <div class="card exercise" id="ex4"><h3>Exercise 4. Choose the correct option</h3><p class="instructions">Выбери правильную форму.</p>
+    <ol class="questions">
+      <li>It <select data-answer="annoys"><option value="">—</option><option>annoy</option><option>annoys</option></select> me when people are late.</li>
+      <li>Long meetings <select data-answer="get"><option value="">—</option><option>get</option><option>gets</option></select> on my nerves.</li>
+      <li>It doesn't <select data-answer="bother"><option value="">—</option><option>bother</option><option>bothers</option></select> me when colleagues ask questions.</li>
+      <li>Does it <select data-answer="annoy"><option value="">—</option><option>annoy</option><option>annoys</option></select> you when people interrupt?</li>
+      <li>I can't stand <select data-answer="waiting"><option value="">—</option><option>wait</option><option>waiting</option></select> for a reply.</li>
+      <li>I don't mind <select data-answer="working"><option value="">—</option><option>work</option><option>working</option></select> with international teams.</li>
+      <li>I'm not a fan of <select data-answer="having"><option value="">—</option><option>have</option><option>having</option></select> meetings late in the day.</li>
+      <li>I get annoyed <select data-answer="when"><option value="">—</option><option>when</option><option>by</option></select> people don't share important information.</li>
+      <li>I get annoyed <select data-answer="by"><option value="">—</option><option>when</option><option>by</option></select> last-minute changes.</li>
+      <li>What <select data-answer="annoys"><option value="">—</option><option>annoy</option><option>annoys</option></select> you most at work?</li>
+    </ol><div class="controls"><button class="btn" onclick="checkSelects('ex4')">Проверить</button><button class="btn secondary" onclick="resetExercise('ex4')">Сбросить</button></div><div class="feedback" id="fb-ex4"></div>
+  </div>
+  <div class="card exercise" id="ex5"><h3>Exercise 5. Complete the sentences</h3><p class="instructions">Вставь слова в правильной форме.</p>
+    <ol class="questions">
+      <li>It <input type="text" class="medium" data-answer="annoys" placeholder="verb"> me when people <input type="text" class="medium" data-answer="interrupt" placeholder="verb"> me. (annoy / interrupt)</li>
+      <li>Last-minute changes <input type="text" class="medium" data-answer="get" placeholder="verb"> on my nerves. (get)</li>
+      <li>It doesn't <input type="text" class="medium" data-answer="bother" placeholder="verb"> me when colleagues <input type="text" class="medium" data-answer="ask" placeholder="verb"> questions. (bother / ask)</li>
+      <li>I can't stand <input type="text" class="medium" data-answer="waiting" placeholder="verb-ing"> for information. (wait)</li>
+      <li>I don't mind <input type="text" class="medium" data-answer="working" placeholder="verb-ing"> with other departments. (work)</li>
+      <li>I get annoyed when people <input type="text" class="medium" data-answer="arrive" placeholder="verb"> late. (arrive)</li>
+      <li>My colleague <input type="text" class="medium" data-answer="gets" placeholder="verb"> annoyed when people <input type="text" class="medium" data-answer="miss" placeholder="verb"> deadlines. (get / miss)</li>
+      <li>What <input type="text" class="medium" data-answer="annoys" placeholder="verb"> you most at work? (annoy)</li>
+    </ol><div class="controls"><button class="btn" onclick="checkInputs('ex5')">Проверить</button><button class="btn secondary" onclick="resetExercise('ex5')">Сбросить</button></div><div class="feedback" id="fb-ex5"></div>
+  </div>
+  <div class="card exercise" id="ex6"><h3>Exercise 6. Rewrite the sentences</h3><p class="instructions">Перепиши предложения, используя указанную конструкцию. Можно нажать «Показать пример ответа» после выполнения.</p>
+    <div class="task"><label>1. People interrupt me. I don't like it. (It annoys me when…)</label><input type="text" class="wide" data-model="It annoys me when people interrupt me." placeholder="Your sentence"></div>
+    <div class="task"><label>2. Long meetings make me angry. (Long meetings get…)</label><input type="text" class="wide" data-model="Long meetings get on my nerves." placeholder="Your sentence"></div>
+    <div class="task"><label>3. Waiting for emails is very unpleasant for me. (I can't stand…)</label><input type="text" class="wide" data-model="I can't stand waiting for emails." placeholder="Your sentence"></div>
+    <div class="task"><label>4. Working with international colleagues is OK for me. (I don't mind…)</label><input type="text" class="wide" data-model="I don't mind working with international colleagues." placeholder="Your sentence"></div>
+    <div class="task"><label>5. Late changes are not a problem for me. (They don't…)</label><input type="text" class="wide" data-model="They don't bother me." placeholder="Your sentence"></div>
+    <div class="task"><label>6. I feel irritated when people are rude. (I get annoyed…)</label><input type="text" class="wide" data-model="I get annoyed when people are rude." placeholder="Your sentence"></div>
+    <div class="controls"><button class="btn secondary" onclick="showModels('ex6')">Показать примеры ответов</button><button class="btn secondary" onclick="resetExercise('ex6')">Очистить</button></div><div class="feedback" id="fb-ex6"></div><div class="models" id="models-ex6" hidden></div>
+  </div>
+  <div class="card exercise" id="ex7"><h3>Exercise 7. Me too or Me neither?</h3><p class="instructions">Предполагается, что ты согласна с каждой репликой. Выбери естественную короткую реакцию.</p>
+    <ol class="questions">
+      <li>“I can't stand pointless meetings.” <select data-answer="Me neither"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+      <li>“I don't mind working late sometimes.” <select data-answer="Me too"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+      <li>“I love working with organised people.” <select data-answer="Me too"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+      <li>“I don't like unclear instructions.” <select data-answer="Me neither"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+      <li>“I never interrupt my colleagues.” <select data-answer="Me neither"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+      <li>“I get annoyed by last-minute changes.” <select data-answer="Me too"><option value="">—</option><option>Me too</option><option>Me neither</option></select></li>
+    </ol><div class="controls"><button class="btn" onclick="checkSelects('ex7')">Проверить</button><button class="btn secondary" onclick="resetExercise('ex7')">Сбросить</button></div><div class="feedback" id="fb-ex7"></div>
+    <p class="small">Напоминание: <b>Me too</b> поддерживает утвердительное высказывание; <b>Me neither</b> — отрицательное. Для фраз с <i>can't stand</i> вариант <i>Me neither</i> означает «Я тоже этого не выношу».</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="num">04</div><h2>Reading — A Not-So-Perfect Monday</h2><span class="time">Exercises 8–9</span></div>
+  <div class="text-box"><div class="text-title">A Not-So-Perfect Monday</div>
+    Monday is usually a busy day for Laura, a marketing specialist in an international company. She doesn't mind having a lot of work, but some things really annoy her.<br><br>
+    First, she gets annoyed when people send emails without a clear subject or enough information. She often has to write back and ask extra questions. She also can't stand it when colleagues invite her to meetings but don't explain the purpose. She wants to know what they need and how she can prepare.<br><br>
+    Laura doesn't mind working with people from different countries. In fact, she enjoys it. She likes learning about different ideas and ways of working. However, it gets on her nerves when someone talks over her during a video call. She needs a little time to explain her ideas.<br><br>
+    This Monday is not perfect. A colleague has changed the deadline for a presentation, and Laura is now working under pressure. But she isn't angry. She asks her manager to confirm the new deadline and decides to make a short task list. For Laura, clear communication is the key to a better working day.
+  </div>
+  <div class="card exercise" id="ex8"><h3>Exercise 8. True or False?</h3><p class="instructions">Отметь, верны ли утверждения. Для ложных утверждений напиши правильный вариант на английском.</p>
+    <div class="reading-q"><span>1. Laura works in the marketing department of an international company.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="reading-q"><span>2. She doesn't mind having a lot of work.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="reading-q"><span>3. Laura likes emails without a clear subject.</span><select data-answer="False"><option value="">—</option><option>True</option><option>False</option></select><input class="wide correction" type="text" data-model="She gets annoyed when people send emails without a clear subject or enough information." placeholder="Correct the false statement in English"></div>
+    <div class="reading-q"><span>4. She wants to know the purpose of a meeting before it starts.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="reading-q"><span>5. She doesn't enjoy working with people from other countries.</span><select data-answer="False"><option value="">—</option><option>True</option><option>False</option></select><input class="wide correction" type="text" data-model="She enjoys working with people from different countries." placeholder="Correct the false statement in English"></div>
+    <div class="reading-q"><span>6. It gets on her nerves when people talk over her on video calls.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="reading-q"><span>7. The deadline for her presentation hasn't changed.</span><select data-answer="False"><option value="">—</option><option>True</option><option>False</option></select><input class="wide correction" type="text" data-model="A colleague has changed the deadline for her presentation." placeholder="Correct the false statement in English"></div>
+    <div class="reading-q"><span>8. Laura asks her manager to confirm the new deadline.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="reading-q"><span>9. She decides to make a task list.</span><select data-answer="True"><option value="">—</option><option>True</option><option>False</option></select></div>
+    <div class="controls"><button class="btn" onclick="checkSelects('ex8')">Проверить True / False</button><button class="btn secondary" onclick="resetExercise('ex8')">Сбросить</button></div><div class="feedback" id="fb-ex8"></div>
+  </div>
+  <div class="card exercise" id="ex9"><h3>Exercise 9. Find the evidence</h3><p class="instructions">Найди в тексте английские выражения, которые соответствуют переводам.</p>
+    <div class="task"><label>1. Я не против большого количества работы.</label><input class="wide" type="text" data-model="She doesn't mind having a lot of work."></div>
+    <div class="task"><label>2. Я раздражаюсь, когда люди отправляют письма без понятной темы или достаточной информации.</label><input class="wide" type="text" data-model="She gets annoyed when people send emails without a clear subject or enough information."></div>
+    <div class="task"><label>3. Она терпеть не может, когда коллеги приглашают её на встречи, но не объясняют их цель.</label><input class="wide" type="text" data-model="She can't stand it when colleagues invite her to meetings but don't explain the purpose."></div>
+    <div class="task"><label>4. Ей нравится узнавать о разных идеях.</label><input class="wide" type="text" data-model="She likes learning about different ideas."></div>
+    <div class="task"><label>5. Это действует ей на нервы.</label><input class="wide" type="text" data-model="It gets on her nerves."></div>
+    <div class="task"><label>6. Она работает под давлением.</label><input class="wide" type="text" data-model="She is working under pressure."></div>
+    <div class="task"><label>7. Чёткая коммуникация — ключ к лучшему рабочему дню.</label><input class="wide" type="text" data-model="Clear communication is the key to a better working day."></div>
+    <div class="controls"><button class="btn secondary" onclick="showModels('ex9')">Показать ответы для сравнения</button><button class="btn secondary" onclick="resetExercise('ex9')">Очистить</button></div><div class="feedback" id="fb-ex9"></div><div class="models" id="models-ex9" hidden></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="num">05</div><h2>Translation — Put it into English</h2><span class="time">Exercise 10</span></div>
+  <div class="card exercise" id="ex10"><h3>Exercise 10. Translate the sentences</h3><p class="instructions">Переведи на английский. Используй конструкции из объяснения. Следи за формой глагола после mind, can't stand, of и by.</p>
+    <div class="task"><label>1. Меня раздражает, когда коллеги опаздывают.</label><textarea data-model="It annoys me when colleagues are late."></textarea></div>
+    <div class="task"><label>2. Меня не беспокоит, когда люди задают вопросы.</label><textarea data-model="It doesn't bother me when people ask questions."></textarea></div>
+    <div class="task"><label>3. Я терпеть не могу бесконечные совещания.</label><textarea data-model="I can't stand endless meetings."></textarea></div>
+    <div class="task"><label>4. Я не против работать с международной командой.</label><textarea data-model="I don't mind working with an international team."></textarea></div>
+    <div class="task"><label>5. Меня раздражают изменения в последний момент.</label><textarea data-model="Last-minute changes annoy me."></textarea></div>
+    <div class="task"><label>6. Я раздражаюсь, когда люди перебивают меня.</label><textarea data-model="I get annoyed when people interrupt me."></textarea></div>
+    <div class="task"><label>7. Я не особый поклонник совещаний одно за другим.</label><textarea data-model="I'm not a fan of back-to-back meetings."></textarea></div>
+    <div class="task"><label>8. Тебя раздражает, когда коллеги не делятся важной информацией?</label><textarea data-model="Does it annoy you when colleagues don't share important information?"></textarea></div>
+    <div class="task"><label>9. Что больше всего действует тебе на нервы на работе?</label><textarea data-model="What gets on your nerves most at work?"></textarea></div>
+    <div class="task"><label>10. Её раздражает, когда люди не соблюдают дедлайны.</label><textarea data-model="It annoys her when people miss deadlines."></textarea></div>
+    <div class="controls"><button class="btn secondary" onclick="showModels('ex10')">Показать варианты перевода</button><button class="btn secondary" onclick="resetExercise('ex10')">Очистить</button></div><div class="feedback" id="fb-ex10"></div><div class="models" id="models-ex10" hidden></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><div class="num">06</div><h2>Personal challenge</h2><span class="time">Optional speaking + writing</span></div>
+  <div class="card exercise" id="ex11"><h3>My Workplace Pet Peeves</h3><p>Напиши 6–8 предложений о том, что тебя раздражает или не раздражает на работе.</p>
+    <p>Используй минимум 3 выражения о раздражении, 2 выражения о том, что не раздражает, 3 выражения из словаря урока и одно предложение с <b>Me too</b> или <b>Me neither</b>.</p>
+    <textarea placeholder="Write your 6–8 sentences here..."></textarea><p class="small">После написания прочитай текст вслух и запиши голосовое сообщение на 1–2 минуты.</p>
+  </div>
+</section>
+
+<div class="answer-key"><details><summary>Open the answer key — ответы для самопроверки</summary><div class="answers">
+  <h3>Exercise 1</h3><p>1–C, 2–F, 3–A, 4–E, 5–D, 6–B, 7–G, 8–H.</p>
+  <h3>Exercise 2</h3><p>1. deadline; 2. late; 3. jargon; 4. meetings; 5. changes; 6. someone; 7. loop; 8. nerves.</p>
+  <h3>Exercise 3</h3><p>1. shows up late; 2. missed a deadline; 3. talk over me; 4. leaves me out of the loop; 5. takes credit for my work; 6. unclear.</p>
+  <h3>Exercise 4</h3><p>1. annoys; 2. get; 3. bother; 4. annoy; 5. waiting; 6. working; 7. having; 8. when; 9. by; 10. annoys.</p>
+  <h3>Exercise 5</h3><p>1. annoys / interrupt; 2. get; 3. bother / ask; 4. waiting; 5. working; 6. arrive; 7. gets / miss; 8. annoys.</p>
+  <h3>Exercise 6 — sample answers</h3><p>1. It annoys me when people interrupt me. 2. Long meetings get on my nerves. 3. I can't stand waiting for emails. 4. I don't mind working with international colleagues. 5. They don't bother me. 6. I get annoyed when people are rude.</p>
+  <h3>Exercise 7</h3><p>1. Me neither; 2. Me too; 3. Me too; 4. Me neither; 5. Me neither; 6. Me too.</p>
+  <h3>Exercise 8</h3><p>1. True; 2. True; 3. False; 4. True; 5. False; 6. True; 7. False; 8. True; 9. True.</p>
+  <h3>Exercise 9</h3><p>Сверь ответы с текстом. Важны полные фразы, а не отдельные слова.</p>
+  <h3>Exercise 10 — sample answers</h3><p>1. It annoys me when colleagues are late. 2. It doesn't bother me when people ask questions. 3. I can't stand endless meetings. 4. I don't mind working with an international team. 5. Last-minute changes annoy me. 6. I get annoyed when people interrupt me. 7. I'm not a fan of back-to-back meetings. 8. Does it annoy you when colleagues don't share important information? 9. What gets on your nerves most at work? 10. It annoys her when people miss deadlines.</p>
+  <p class="small">В открытых заданиях возможны другие грамматически правильные варианты, если они передают исходный смысл.</p>
+</div></details></div>
+<footer class="footer"><span>Workplace English · Pet Peeves</span><span>Интерактивная версия · ответы можно вводить прямо в поля</span></footer>
+</main>
+<script>
+const collocationWords=['deadline','late','jargon','meetings','changes','someone','loop','nerves'];
+function norm(s){return (s||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ')}
+function feedback(id,msg,ok){const el=document.getElementById('fb-'+id);if(!el)return;el.textContent=msg;el.className='feedback '+(ok?'ok':'no')}
+function mark(el,ok){el.classList.toggle('correct',!!ok);el.classList.toggle('incorrect',!ok)}
+function checkSelects(id){const box=document.getElementById(id);const els=[...box.querySelectorAll('select[data-answer]')];let done=0,right=0;els.forEach(e=>{e.classList.remove('correct','incorrect');if(!e.value)return;done++;const ok=norm(e.value)===norm(e.dataset.answer);mark(e,ok);if(ok)right++});if(done<els.length){feedback(id,`Заполнено ${done} из ${els.length}. Проверено правильно: ${right}.`,false)}else{feedback(id,`Результат: ${right} из ${els.length}. ${right===els.length?'Отлично!':'Посмотри на отмеченные ответы и попробуй ещё раз.'}`,right===els.length)}updateProgress()}
+function checkInputs(id){const box=document.getElementById(id);const els=[...box.querySelectorAll('input[data-answer]')];let right=0,done=0;els.forEach(e=>{e.classList.remove('correct','incorrect');if(!e.value.trim())return;done++;const accepted=(e.dataset.answer||'').split('|').map(norm);const ok=accepted.includes(norm(e.value));mark(e,ok);if(ok)right++});feedback(id,`Заполнено ${done} из ${els.length}. Правильно: ${right} из ${els.length}.`,done===els.length&&right===els.length);updateProgress()}
+function resetExercise(id){const box=document.getElementById(id);box.querySelectorAll('input,textarea,select').forEach(e=>{e.value='';e.classList.remove('correct','incorrect')});const m=box.querySelector('.models');if(m){m.hidden=true;m.innerHTML=''}feedback(id,'Ответы очищены.',true);updateProgress()}
+function showModels(id){const box=document.getElementById(id);const m=document.getElementById('models-'+id);const fields=[...box.querySelectorAll('[data-model]')];m.innerHTML='<div class="good"><b>Примеры ответов:</b><ol>'+fields.map(e=>'<li>'+escapeHtml(e.dataset.model)+'</li>').join('')+'</ol><span class="small">Сравни со своим вариантом: возможны и другие правильные формулировки.</span></div>';m.hidden=false}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setupCollocations(){document.querySelectorAll('#collocations select').forEach(sel=>collocationWords.forEach(w=>{const o=document.createElement('option');o.value=w;o.textContent=w;sel.appendChild(o)}))}
+let dragged=null,selectedChip=null;
+function chipSelect(chip){document.querySelectorAll('.drag-chip').forEach(c=>c.classList.remove('selected'));selectedChip=chip;chip.classList.add('selected')}
+function placeChip(zone,chip){if(!zone||!chip)return;const old=zone.dataset.choice;if(old){const oldChip=document.querySelector(`.drag-chip[data-id="${old}"]`);if(oldChip){oldChip.hidden=false;oldChip.classList.remove('selected')}}zone.dataset.choice=chip.dataset.id;zone.textContent=chip.textContent;zone.classList.add('filled');chip.hidden=true;chip.classList.remove('selected');selectedChip=null;zone.classList.remove('correct','incorrect')}
+function setupDrag(){document.querySelectorAll('.drag-chip').forEach(chip=>{chip.addEventListener('dragstart',e=>{dragged=chip;e.dataTransfer.setData('text/plain',chip.dataset.id)});chip.addEventListener('click',()=>chipSelect(chip))});document.querySelectorAll('.dropzone').forEach(zone=>{zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('over')});zone.addEventListener('dragleave',()=>zone.classList.remove('over'));zone.addEventListener('drop',e=>{e.preventDefault();zone.classList.remove('over');const id=e.dataTransfer.getData('text/plain');const chip=document.querySelector(`.drag-chip[data-id="${id}"]`);placeChip(zone,chip)});zone.addEventListener('click',()=>{if(selectedChip)placeChip(zone,selectedChip)})})}
+function checkMatch(id){const zones=[...document.querySelectorAll('#'+id+' .dropzone')];let done=0,right=0;zones.forEach(z=>{z.classList.remove('correct','incorrect');if(!z.dataset.choice)return;done++;const ok=z.dataset.choice===z.dataset.answer;mark(z,ok);if(ok)right++});feedback(id,`Заполнено ${done} из ${zones.length}. Правильно: ${right} из ${zones.length}.`,done===zones.length&&right===zones.length);updateProgress()}
+function resetMatch(){document.querySelectorAll('.dropzone').forEach(z=>{z.dataset.choice='';z.textContent='Перетащи перевод сюда';z.classList.remove('filled','correct','incorrect')});document.querySelectorAll('.drag-chip').forEach(c=>c.hidden=false);const bank=document.getElementById('meaningBank');[...bank.children].sort(()=>Math.random()-.5).forEach(n=>bank.appendChild(n));feedback('ex1','Карточки перемешаны. Начни заново.',true);updateProgress()}
+function updateProgress(){const fields=[...document.querySelectorAll('input:not([type=radio]),textarea,select')].filter(e=>!e.closest('.answer-key'));const answered=fields.filter(e=>e.value&&e.value.trim()).length+[...document.querySelectorAll('.dropzone')].filter(z=>z.dataset.choice).length;const total=fields.length+document.querySelectorAll('.dropzone').length;const pct=total?Math.round(answered/total*100):0;document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressText').textContent=pct+'% заполнено'}
+setupCollocations();setupDrag();document.addEventListener('input',updateProgress);document.addEventListener('change',updateProgress);updateProgress();
+</script>
+</body>
+</html>
