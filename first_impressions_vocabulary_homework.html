@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework — First Impressions</title>
+<style>
+:root{
+  --ink:#292b31;--muted:#6d7079;--paper:#fbf8f2;--card:#fffefa;
+  --blue:#dce8ee;--pink:#f3e1e3;--terra:#bd765e;--line:#e8e1d8;
+  --green:#e5eee5;--shadow:0 8px 24px rgba(48,42,35,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+header{padding:42px 22px 34px;background:linear-gradient(120deg,var(--blue),#f7eeea 58%,var(--pink));border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto;padding:0 20px}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:700;color:#667783}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,54px);line-height:1.08;margin:10px 0}
+.subtitle{color:#555b62;max-width:650px;margin:12px 0 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{background:#ffffffb8;border:1px solid #ffffffd0;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:700}
+main{padding:28px 0 60px}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow)}
+.task{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}
+.task-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.num{flex:0 0 38px;height:38px;border-radius:12px;background:var(--pink);display:grid;place-items:center;font-weight:800}
+.task:nth-of-type(even) .num{background:var(--blue)}
+h2{font: bold 23px Georgia,serif;margin:2px 0 4px}
+.instruction{color:var(--muted);font-size:14px;margin:0}
+ol{padding-left:24px;margin:14px 0}
+li{padding:7px 4px 7px 3px;border-bottom:1px dashed var(--line)}
+li:last-child{border:0}
+input.blank{border:0;border-bottom:1.5px solid #9aa8ad;background:#f7faf9;padding:5px 7px;font:inherit;color:var(--ink);border-radius:4px 4px 0 0;min-width:145px;max-width:100%}
+input.blank:focus{outline:2px solid #a9c2ce}
+select{font:inherit;border:1px solid #cbd4d5;border-radius:7px;padding:4px 6px;background:#fff;max-width:100%}
+textarea{width:100%;min-height:74px;border:1px solid #d8d1c8;border-radius:10px;padding:10px;font:inherit;resize:vertical;background:#fff}
+.wordbank{background:#f3f6f5;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:14px}
+.wordbank strong{color:#526a76}
+.note{font-size:13px;color:var(--muted)}
+button{border:0;border-radius:9px;padding:10px 15px;background:#526d7a;color:white;font-weight:700;cursor:pointer;margin:8px 8px 0 0}
+button.secondary{background:#e8e4de;color:#45464b}
+.feedback{font-weight:700;margin-left:8px;font-size:14px}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;color:#526d7a}
+.answers{font-size:14px;color:#4f555b;background:#f7f5f0;padding:12px 16px;border-radius:9px;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 35px}
+@media(max-width:600px){.task{padding:17px}.task-head{gap:10px}input.blank{min-width:110px;width:42%}li{padding:9px 2px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Vocabulary practice · Homework</div>
+<h1>First Impressions</h1>
+<p class="subtitle">Can you really read people? Practise the vocabulary from our lesson and learn to describe people without jumping to conclusions.</p>
+<div class="meta"><span class="pill">B1</span><span class="pill">5 tasks</span><span class="pill">35 sentences</span></div>
+</div></header>
+<main class="wrap">
+<div class="intro"><strong>How to work:</strong> Complete all five tasks. Try to use the expressions actively, not just recognise them. Read your answers aloud when you finish.</div>
+
+<section class="task">
+<div class="task-head"><div class="num">01</div><div><h2>Complete the expressions</h2><p class="instruction">Use the words from the box. Change the form if necessary.</p></div></div>
+<div class="wordbank"><strong>Word bank:</strong> jump to conclusions · make a good first impression · come across as · give someone the benefit of the doubt · judge a book by its cover · get the wrong idea · turn out to be</div>
+<ol>
+<li>Try not to <input class="blank" aria-label="1"> before you know the whole story.</li>
+<li>He was nervous during the interview, but he still managed to <input class="blank" aria-label="2">.</li>
+<li>She may <input class="blank" aria-label="3"> a little reserved, but she's actually very friendly.</li>
+<li>I'd rather <input class="blank" aria-label="4"> than assume that he was being rude.</li>
+<li>You shouldn't <input class="blank" aria-label="5">; appearances can be misleading.</li>
+<li>I think you <input class="blank" aria-label="6"> about her comment. She was joking.</li>
+<li>The quiet guy in our group <input class="blank" aria-label="7"> the funniest person there.</li>
+</ol>
+</section>
+
+<section class="task">
+<div class="task-head"><div class="num">02</div><div><h2>Choose the best word or phrase</h2><p class="instruction">Choose the option that fits the context best.</p></div></div>
+<ol>
+<li>My new neighbour is really easy to talk to. She's very
+<select><option value="">Choose…</option><option>approachable</option><option>intimidating</option><option>self-centred</option></select>.</li>
+<li>He doesn't say much in a group and prefers listening. He's quite
+<select><option value="">Choose…</option><option>outgoing</option><option>reserved</option><option>judgemental</option></select>.</li>
+<li>She always thinks she knows what's best for everyone. She can be rather
+<select><option value="">Choose…</option><option>laid-back</option><option>genuine</option><option>judgemental</option></select>.</li>
+<li>Our new manager looks serious, and people feel nervous around him. He seems
+<select><option value="">Choose…</option><option>intimidating</option><option>down-to-earth</option><option>approachable</option></select>.</li>
+<li>He's relaxed and doesn't get stressed about small problems. He's very
+<select><option value="">Choose…</option><option>self-centred</option><option>laid-back</option><option>reserved</option></select>.</li>
+<li>She's honest and never pretends to be someone else. I think she's
+<select><option value="">Choose…</option><option>genuine</option><option>intimidating</option><option>outgoing</option></select>.</li>
+<li>He loves meeting new people, starting conversations and being around others. He's
+<select><option value="">Choose…</option><option>reserved</option><option>outgoing</option><option>judgemental</option></select>.</li>
+</ol>
+</section>
+
+<section class="task">
+<div class="task-head"><div class="num">03</div><div><h2>Complete the mini-stories</h2><p class="instruction">Use one suitable expression in each gap. There may be more than one possible answer.</p></div></div>
+<div class="wordbank"><strong>Use:</strong> snap judgement · make a good impression · seem · look · appear · be misleading · have the wrong idea</div>
+<ol>
+<li>I only spoke to Mark for two minutes, so I don't want to make a <input class="blank"> about him.</li>
+<li>She was very polite and asked thoughtful questions. I think she managed to <input class="blank">.</li>
+<li>You <input class="blank"> tired today. Is everything okay?</li>
+<li>He doesn't <input class="blank"> to enjoy office parties, but perhaps he's just shy.</li>
+<li>First impressions can <input class="blank"> because we don't know the whole story.</li>
+<li>Her serious expression made her <input class="blank"> unfriendly, but she was actually lovely.</li>
+<li>I think you've <input class="blank"> about Tom. He wasn't ignoring you; he simply didn't hear you.</li>
+</ol>
+</section>
+
+<section class="task">
+<div class="task-head"><div class="num">04</div><div><h2>Rewrite the sentences</h2><p class="instruction">Rewrite each sentence using the expression in brackets. Keep the original meaning.</p></div></div>
+<ol>
+<li>Don't decide what she's like before you get to know her. <em>(jump to conclusions)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>He gave people the impression that he was confident. <em>(come across as)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>At first, I thought she was unfriendly, but I was mistaken. <em>(get the wrong idea)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>He was different from what I expected. He was actually very kind. <em>(turn out to be)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>Don't decide what someone is like based only on their appearance. <em>(judge a book by its cover)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>Perhaps he has a good reason for being late. Don't assume the worst. <em>(give him the benefit of the doubt)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+<li>She created a positive impression when she met the team. <em>(make a good first impression)</em><br><textarea placeholder="Rewrite the sentence…"></textarea></li>
+</ol>
+</section>
+
+<section class="task">
+<div class="task-head"><div class="num">05</div><div><h2>Vocabulary in real life</h2><p class="instruction">Complete each response with your own idea. Use the target vocabulary in every answer.</p></div></div>
+<ol>
+<li>Someone at work never joins conversations. Don't jump to conclusions because…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>A person looks very confident, but you think appearances can be misleading because…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>Someone you disliked at first turned out to be…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>People sometimes get the wrong idea about me because…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>A person who comes across as approachable usually…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>To make a good first impression, I think it's important to…<br><textarea placeholder="Your answer…"></textarea></li>
+<li>One situation when I should give someone the benefit of the doubt is…<br><textarea placeholder="Your answer…"></textarea></li>
+</ol>
+</section>
+<div class="intro"><strong>Final check:</strong> Can you use at least 8 expressions from this homework without looking at the word bank? Choose your favourite three and make one original sentence with each.</div>
+</main>
+<footer>FIRST IMPRESSIONS · Vocabulary practice</footer>
+</body></html>
