@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary Practice — Everyday Life, but Better</title>
+<style>
+:root{--ink:#30343b;--muted:#707782;--paper:#fbf8f2;--card:#fffefa;--blue:#dce8ee;--terracotta:#bd765e;--line:#e8e1d7;--green:#dcebdd}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 18px 60px}
+.hero{background:#e8eef0;border-radius:22px;padding:30px;margin-bottom:24px;position:relative;overflow:hidden}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#65747b;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}
+.hero p{max-width:650px;margin-bottom:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pill{background:#fffefa;padding:6px 12px;border-radius:30px;font-size:12px}
+.intro{color:var(--muted);margin:18px 2px 26px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 4px 16px #40302008}
+.task h2{font: bold 22px Georgia,serif;margin:0 0 6px}
+.instruction{color:var(--muted);margin:0 0 18px;font-size:14px}
+.wordbank{background:#f2eee7;border-radius:12px;padding:12px 15px;margin:12px 0 18px;font-size:14px}
+.item{padding:12px 0;border-bottom:1px solid #eee9e1}
+.item:last-child{border:0}
+input[type=text],select,textarea{font:inherit;border:1px solid #d8d2c8;border-radius:9px;padding:9px 10px;background:white;color:var(--ink);max-width:100%}
+input[type=text]{width:min(310px,100%)}
+select{min-width:170px}
+textarea{width:100%;min-height:110px;resize:vertical}
+.options{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.option{background:#f4f1eb;border-radius:9px;padding:7px 10px;font-size:14px}
+button{border:0;border-radius:24px;background:#344650;color:white;padding:10px 17px;font-weight:bold;cursor:pointer;margin:8px 7px 0 0}
+button.secondary{background:#e9e4dc;color:var(--ink)}
+.feedback{font-weight:bold;margin:12px 0 0;min-height:22px}
+.correct{color:#287344}.incorrect{color:#a64e3e}
+.answer{display:none;background:#f0f4ef;border-radius:10px;padding:12px 15px;margin-top:12px;font-size:14px}
+.answer.show{display:block}
+.small{font-size:13px;color:var(--muted)}
+.checkline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){main{padding:16px 12px 40px}.task{padding:17px}.hero{padding:23px}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <div class="eyebrow">Vocabulary workout · A2</div>
+  <h1>Everyday Life,<br>but Better</h1>
+  <p>Small habits, busy days and well-deserved rest. Practise useful everyday expressions and learn to talk about your lifestyle more naturally.</p>
+  <div class="meta"><span class="pill">5 exercises</span><span class="pill">Vocabulary only</span><span class="pill">Take your time</span></div>
+</header>
+<p class="intro">Перед началом просмотри выражения из урока. Выполняй задания без переводчика, а после проверь себя. В конце попробуй использовать новые выражения в собственных предложениях.</p>
+
+<section class="task">
+<h2>01 · Match the meaning</h2>
+<p class="instruction">Соедини выражение с правильным переводом.</p>
+<div id="match">
+<div class="item">1. <b>unwind</b> <select data-answer="c"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+<div class="item">2. <b>put something off</b> <select data-answer="a"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+<div class="item">3. <b>have a lie-in</b> <select data-answer="b"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+<div class="item">4. <b>get things done</b> <select data-answer="d"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+<div class="item">5. <b>recharge your batteries</b> <select data-answer="e"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+<div class="item">6. <b>rush around</b> <select data-answer="f"><option value="">Choose…</option><option value="a">откладывать на потом</option><option value="b">поспать подольше</option><option value="c">расслабляться</option><option value="d">успевать сделать дела</option><option value="e">восстанавливать силы</option><option value="f">носиться в спешке</option></select></div>
+</div>
+<div class="checkline"><button onclick="checkSelects('match')">Check answers</button><span class="feedback" id="fb-match"></span></div>
+</section>
+
+<section class="task">
+<h2>02 · Complete the sentences</h2>
+<p class="instruction">Вставь подходящее выражение из списка. Используй каждое выражение один раз.</p>
+<div class="wordbank"><b>Word bank:</b> take your time · make time for · feel worn out · have a busy schedule · get ready for the day · have some me-time</div>
+<div id="fill">
+<div class="item">1. I don't like to hurry in the morning. I prefer to <input data-answer="take your time" placeholder="...">.</div>
+<div class="item">2. I usually drink coffee and read the news before I <input data-answer="get ready for the day" placeholder="...">.</div>
+<div class="item">3. She has a lot of meetings and deadlines. She <input data-answer="has a busy schedule" placeholder="...">.</div>
+<div class="item">4. After a long and difficult week, I sometimes <input data-answer="feel worn out" placeholder="...">.</div>
+<div class="item">5. Even when I'm busy, I try to <input data-answer="make time for" placeholder="..."> my hobbies.</div>
+<div class="item">6. In the evening, I enjoy having a bath or reading a book. I need to <input data-answer="have some me-time" placeholder="...">.</div>
+</div>
+<div class="checkline"><button onclick="checkInputs('fill')">Check answers</button><span class="feedback" id="fb-fill"></span></div>
+</section>
+
+<section class="task">
+<h2>03 · Choose the right expression</h2>
+<p class="instruction">Выбери выражение, которое лучше всего подходит по смыслу.</p>
+<div id="choose">
+<div class="item">1. I have an important project, but I keep delaying it. I keep…<br><select data-answer="putting it off"><option value="">Choose…</option><option>getting it done</option><option>putting it off</option><option>unwinding</option></select></div>
+<div class="item">2. I had a stressful day. I need to relax and forget about work.<br><select data-answer="unwind"><option value="">Choose…</option><option>rush around</option><option>unwind</option><option>have a lie-in</option></select></div>
+<div class="item">3. It's Saturday tomorrow, so I don't need to get up early. I can…<br><select data-answer="have a lie-in"><option value="">Choose…</option><option>have a lie-in</option><option>get things done</option><option>deal with tasks</option></select></div>
+<div class="item">4. I have lots of things to do today, but I want to finish them all. I need to…<br><select data-answer="get things done"><option value="">Choose…</option><option>feel worn out</option><option>get things done</option><option>take your time</option></select></div>
+<div class="item">5. I feel tired after a busy month. A quiet weekend will help me…<br><select data-answer="recharge my batteries"><option value="">Choose…</option><option>rush around</option><option>put things off</option><option>recharge my batteries</option></select></div>
+</div>
+<div class="checkline"><button onclick="checkSelects('choose')">Check answers</button><span class="feedback" id="fb-choose"></span></div>
+</section>
+
+<section class="task">
+<h2>04 · Build natural phrases</h2>
+<p class="instruction">Составь правильные словосочетания. Перетащи мысленно или запиши подходящее продолжение в поле.</p>
+<div class="wordbank"><b>Use each phrase once:</b> after work · your batteries · a busy schedule · time for something · around · a break</div>
+<div id="build">
+<div class="item">1. unwind <input data-answer="after work" placeholder="..."></div>
+<div class="item">2. recharge <input data-answer="your batteries" placeholder="..."></div>
+<div class="item">3. have <input data-answer="a busy schedule" placeholder="..."></div>
+<div class="item">4. make <input data-answer="time for something" placeholder="..."></div>
+<div class="item">5. rush <input data-answer="around" placeholder="..."></div>
+<div class="item">6. take <input data-answer="a break" placeholder="..."></div>
+</div>
+<div class="checkline"><button onclick="checkInputs('build')">Check answers</button><span class="feedback" id="fb-build"></span></div>
+</section>
+
+<section class="task">
+<h2>05 · Make it personal</h2>
+<p class="instruction">Закончи предложения о себе. Используй выражения из урока. Постарайся написать полные и содержательные ответы.</p>
+<div class="item">1. After a busy day, I usually unwind by…<textarea placeholder="Write your answer…"></textarea></div>
+<div class="item">2. At weekends, I like to have a lie-in when…<textarea placeholder="Write your answer…"></textarea></div>
+<div class="item">3. I sometimes put things off when…<textarea placeholder="Write your answer…"></textarea></div>
+<div class="item">4. I feel worn out when…<textarea placeholder="Write your answer…"></textarea></div>
+<div class="item">5. One thing I want to make more time for is…<textarea placeholder="Write your answer…"></textarea></div>
+<div class="item">6. To recharge my batteries, I…<textarea placeholder="Write your answer…"></textarea></div>
+<p class="small">В этом задании нет единственно правильных ответов. Главное — использовать выражения уместно.</p>
+</section>
+
+<section class="task">
+<h2>Vocabulary checklist</h2>
+<p class="instruction">Отметь выражения, которые уже можешь вспомнить и использовать без подсказки.</p>
+<div id="checklist" class="wordbank">
+<label><input type="checkbox"> unwind</label><br>
+<label><input type="checkbox"> put something off</label><br>
+<label><input type="checkbox"> have a lie-in</label><br>
+<label><input type="checkbox"> get things done</label><br>
+<label><input type="checkbox"> recharge your batteries</label><br>
+<label><input type="checkbox"> rush around</label><br>
+<label><input type="checkbox"> take your time</label><br>
+<label><input type="checkbox"> make time for something</label><br>
+<label><input type="checkbox"> feel worn out</label><br>
+<label><input type="checkbox"> have a busy schedule</label><br>
+<label><input type="checkbox"> get ready for the day</label><br>
+<label><input type="checkbox"> have some me-time</label>
+</div>
+</section>
+<footer>Little by little, your English gets better. ✦</footer>
+</main>
+<script>
+function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+function checkSelects(id){
+ const els=[...document.querySelectorAll('#'+id+' select')];let score=0;
+ els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);if(ok)score++;e.style.borderColor=ok?'#4c9560':'#bd765e';});
+ const fb=document.getElementById('fb-'+id);fb.textContent=`Correct: ${score} / ${els.length}`;fb.className='feedback '+(score===els.length?'correct':'incorrect');
+}
+function checkInputs(id){
+ const els=[...document.querySelectorAll('#'+id+' input[data-answer]')];let score=0;
+ els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);if(ok)score++;e.style.borderColor=ok?'#4c9560':'#bd765e';});
+ const fb=document.getElementById('fb-'+id);fb.textContent=`Correct: ${score} / ${els.length}`;fb.className='feedback '+(score===els.length?'correct':'incorrect');
+}
+</script>
+</body>
+</html>
