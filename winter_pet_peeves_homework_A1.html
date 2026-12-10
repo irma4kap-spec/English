@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter Pet Peeves — Homework A1–A1+</title>
+<style>
+:root{--ink:#263746;--blue:#dceaf7;--blue2:#b8d2e8;--cream:#fffdf8;--coral:#d97861;--green:#477b69;--line:#d8e0e7}
+*{box-sizing:border-box} body{margin:0;background:#eef4f7;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.hero{background:linear-gradient(135deg,#d9ebf4,#f8f2e9);border-radius:24px;padding:30px;margin-bottom:22px;border:1px solid #d5e2e8}
+.kicker{letter-spacing:.13em;text-transform:uppercase;font-size:12px;font-weight:bold;color:#55758b}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:8px 0;color:#263746}
+h2{font-size:23px;margin:0 0 12px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:8px 0}.sub{color:#526a7a}.tag{display:inline-block;background:#fff;padding:5px 10px;border-radius:20px;font-size:12px;margin:5px 5px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #29445a0a}
+.instruction{background:#f1f6fa;border-left:4px solid #8db4d1;padding:10px 14px;border-radius:8px;margin:10px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.word{background:#f7fafc;border:1px solid #e2eaf0;border-radius:12px;padding:10px}
+input[type=text],select{font:inherit;border:1px solid #b9c9d5;border-radius:8px;padding:7px 9px;max-width:100%;background:#fff;color:var(--ink)}
+input.blank{width:145px;margin:2px 3px}
+select{min-width:145px}
+button{border:0;border-radius:10px;padding:10px 16px;background:#426d89;color:#fff;font-weight:bold;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:#e8eff4;color:#29475d}
+button:hover{filter:brightness(.96)}
+.feedback{font-weight:bold;margin:8px 0;min-height:24px}
+.correct{color:#287453}.wrong{color:#b64e3c}
+.answer{display:none;background:#f4f8f5;border-radius:10px;padding:12px;margin-top:12px;border:1px solid #d8e9dc}
+.answer.show{display:block}
+.q{padding:10px 0;border-bottom:1px solid #edf1f4}
+.q:last-child{border:0}
+.small{font-size:13px;color:#627687}
+.reading{background:#fffaf0;border-radius:14px;padding:18px;border:1px solid #f0e5cf}
+.script{display:none;background:#f7f9fb;padding:14px;border-radius:12px;margin-top:10px}
+.script.show{display:block}
+.progress{height:8px;background:#e6edf2;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;width:0;background:#6c9a83;transition:width .2s}
+footer{text-align:center;color:#718391;font-size:13px;padding:20px}
+@media(max-width:600px){.hero,.card{padding:18px}.q input.blank{width:115px}button{width:100%;margin:5px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">English homework · A1–A1+</div>
+  <h1>❄️ Winter Pet Peeves</h1>
+  <p><b>Things we love, hate and can't stand!</b></p>
+  <p class="sub">Повторяем зимние активности, учимся говорить о том, что нам нравится и раздражает, и закрепляем <b>be going to</b>.</p>
+  <span class="tag">Vocabulary</span><span class="tag">I hate / I can't stand</span><span class="tag">Verb + -ing</span><span class="tag">Be going to</span>
+</header>
+
+<section class="card">
+<h2>0. Quick revision: winter vocabulary</h2>
+<div class="instruction">Вспомни выражения. Прочитай их вслух и проверь, что помнишь значение.</div>
+<div class="grid">
+<div class="word"><b>go skiing</b><br><span class="small">кататься на лыжах</span></div>
+<div class="word"><b>go skating</b><br><span class="small">кататься на коньках</span></div>
+<div class="word"><b>build a snowman</b><br><span class="small">лепить снеговика</span></div>
+<div class="word"><b>play ice hockey</b><br><span class="small">играть в хоккей</span></div>
+<div class="word"><b>go shopping for presents</b><br><span class="small">ходить за подарками</span></div>
+<div class="word"><b>decorate my home</b><br><span class="small">украшать дом</span></div>
+<div class="word"><b>drink hot cocoa</b><br><span class="small">пить горячее какао</span></div>
+<div class="word"><b>try ginger cookies</b><br><span class="small">пробовать имбирное печенье</span></div>
+<div class="word"><b>hang out with friends</b><br><span class="small">проводить время с друзьями</span></div>
+<div class="word"><b>watch a movie</b><br><span class="small">смотреть фильм</span></div>
+<div class="word"><b>visit a Christmas market</b><br><span class="small">посещать рождественскую ярмарку</span></div>
+<div class="word"><b>catch up on sleep</b><br><span class="small">выспаться</span></div>
+</div>
+</section>
+
+<section class="card" id="ex1">
+<h2>1. Match the halves</h2>
+<div class="instruction">Соедини начало и конец выражения. Выбери правильный вариант из списка.</div>
+<div id="match"></div>
+<button onclick="checkSelectGroup('match','mfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('manswers')">Показать ответы</button>
+<div class="feedback" id="mfb"></div>
+<div class="answer" id="manswers">1–c, 2–f, 3–a, 4–e, 5–b, 6–d.</div>
+</section>
+
+<section class="card" id="ex2">
+<h2>2. Choose the correct word</h2>
+<div class="instruction">Выбери правильный вариант. Обращай внимание на смысл предложения.</div>
+<div id="choose"></div>
+<button onclick="checkRadioGroup('choose','cfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('canswers')">Показать ответы</button>
+<div class="feedback" id="cfb"></div>
+<div class="answer" id="canswers">1 skiing; 2 snowman; 3 skating; 4 presents; 5 cocoa; 6 friends; 7 cookies; 8 sleep; 9 market; 10 hockey.</div>
+</section>
+
+<section class="card" id="ex3">
+<h2>3. Pet peeves: choose the correct form</h2>
+<div class="instruction">После <b>hate / don't like / can't stand</b> перед действием используем глагол с окончанием <b>-ing</b>. Выбери правильный вариант.</div>
+<div id="grammar"></div>
+<button onclick="checkRadioGroup('grammar','gfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('ganswers')">Показать ответы</button>
+<div class="feedback" id="gfb"></div>
+<div class="answer" id="ganswers">1 waiting; 2 getting; 3 shopping; 4 walking; 5 wearing; 6 cleaning; 7 listening; 8 cooking; 9 standing; 10 driving.</div>
+</section>
+
+<section class="card" id="ex4">
+<h2>4. Complete the sentences</h2>
+<div class="instruction">Вставь подходящее выражение: <b>I hate / I don't like / I can't stand / It's annoying</b>. Используй каждое выражение несколько раз, если нужно.</div>
+<div id="petfill"></div>
+<button onclick="checkText('petfill','pfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('pfanswers')">Показать ответы</button>
+<div class="feedback" id="pfb"></div>
+<div class="answer" id="pfanswers">Возможные ответы: 1 I hate / I can't stand; 2 I don't like; 3 It's annoying; 4 I hate / I can't stand; 5 I don't like; 6 It's annoying; 7 I hate / I can't stand; 8 I don't like; 9 It's annoying; 10 I hate / I can't stand. Возможны другие логичные варианты.</div>
+</section>
+
+<section class="card" id="ex5">
+<h2>5. Be going to: plans for winter</h2>
+<div class="instruction">Выбери правильную форму. Вспомни: <b>am / is / are + going to + verb</b>.</div>
+<div id="goingto"></div>
+<button onclick="checkRadioGroup('goingto','bfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('banswers')">Показать ответы</button>
+<div class="feedback" id="bfb"></div>
+<div class="answer" id="banswers">1 am going to; 2 is going to; 3 are going to; 4 am not going to; 5 Are you going to; 6 is going to; 7 aren't going to; 8 are going to; 9 Is he going to; 10 am going to.</div>
+</section>
+
+<section class="card">
+<h2>6. Reading: My winter plans</h2>
+<div class="reading">
+<p><b>Hi! I'm Ben.</b></p>
+<p>I like winter, but I don't like very cold mornings. I hate getting up early, and I can't stand waiting for the bus in the snow. I also don't like crowded shops. There are too many people in December!</p>
+<p>But I love winter weekends. I enjoy drinking hot cocoa and watching films at home. I like going skating with my friends, too. This winter, I'm going to visit a Christmas market with my brother. We're going to buy some presents and try ginger cookies. I'm not going to go skiing because I don't like it!</p>
+</div>
+<h3>A. True or False?</h3>
+<div id="readingtf"></div>
+<button onclick="checkRadioGroup('readingtf','rfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('rfanswers')">Показать ответы</button>
+<div class="feedback" id="rfb"></div>
+<div class="answer" id="rfanswers">1 True; 2 False; 3 True; 4 False; 5 True; 6 False; 7 True; 8 False.</div>
+<h3>B. Answer the questions</h3>
+<div id="readquestions"></div>
+<button onclick="checkText('readquestions','rqfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('rqanswers')">Показать примерные ответы</button>
+<div class="feedback" id="rqfb"></div>
+<div class="answer" id="rqanswers">1 He doesn't like very cold mornings. 2 He hates getting up early. 3 He enjoys drinking hot cocoa and watching films. 4 He is going to visit a Christmas market. 5 He is going to buy presents and try ginger cookies. 6 No, he isn't.</div>
+</section>
+
+<section class="card">
+<h2>7. Listening: Alex's winter</h2>
+<div class="instruction">Нажми <b>Listen</b> и послушай текст два раза. Если озвучка в браузере недоступна, попроси кого-нибудь прочитать текст или прочитай его после выполнения задания.</div>
+<button onclick="speakListening()">▶ Listen</button>
+<button class="secondary" onclick="stopListening()">■ Stop</button>
+<button class="secondary" onclick="document.getElementById('listenScript').classList.toggle('show')">Показать скрипт</button>
+<div class="script" id="listenScript"><b>Alex's winter</b><br>Hi! I'm Alex. I like winter, but I don't like everything about it. I hate cold mornings. I don't like getting up early. I can't stand waiting for the bus. I love Christmas lights and hot chocolate. This winter, I'm going to go skating with my friends. We're going to visit a Christmas market, too. I'm not going to go skiing. I don't like skiing!</div>
+<h3>Choose the correct answer</h3>
+<div id="listeningq"></div>
+<button onclick="checkRadioGroup('listeningq','lfb')">Проверить</button>
+<button class="secondary" onclick="showAnswers('lanswers')">Показать ответы</button>
+<div class="feedback" id="lfb"></div>
+<div class="answer" id="lanswers">1 winter; 2 cold mornings; 3 waiting for the bus; 4 hot chocolate; 5 skating; 6 a Christmas market; 7 skiing.</div>
+</section>
+
+<section class="card">
+<h2>8. Translation practice</h2>
+<div class="instruction">Переведи на английский. Старайся использовать выражения урока. Пиши короткие, но полные предложения.</div>
+<div id="translate"></div>
+<button onclick="showAnswers('tanswers')">Показать возможные ответы</button>
+<div class="answer" id="tanswers">1 I hate cold weather. 2 I can't stand waiting. 3 I don't like shopping in December. 4 It's annoying! 5 I love drinking hot cocoa. 6 I'm going to visit a Christmas market. 7 I'm not going to go skiing. 8 I like hanging out with my friends. 9 I hate getting up early. 10 Are you going to go skating?</div>
+</section>
+
+<section class="card">
+<h2>9. Your turn: My winter pet peeves</h2>
+<div class="instruction">Напиши 6–8 предложений о себе. Используй подсказки. Не обязательно писать правду — можно придумать забавные факты!</div>
+<div class="reading">
+<p>1. I like...</p><p>2. I don't like...</p><p>3. I hate...</p><p>4. I can't stand...</p><p>5. It's annoying when...</p><p>6. This winter, I'm going to...</p><p>7. I'm not going to...</p><p>8. I hope to...</p>
+</div>
+<textarea id="finalwriting" style="width:100%;min-height:150px;border:1px solid #b9c9d5;border-radius:10px;padding:12px;font:inherit" placeholder="Write your sentences here..."></textarea>
+<button onclick="copyWriting()">Скопировать мой текст</button>
+<div class="feedback" id="wfb"></div>
+</section>
+
+<footer>You've got this! Small steps, better English. 👑</footer>
+</div>
+<script>
+const matchData=[
+["go","a) a snowman","build a snowman"],
+["build","b) with friends","hang out with friends"],
+["go","c) skiing","go skiing"],
+["drink","d) hot cocoa","drink hot cocoa"],
+["hang out","e) skating","go skating"],
+["go","f) shopping for presents","go shopping for presents"]
+];
+const chooseData=[
+["In winter, I like to go _____.","skiing","snowman","presents",0],
+["Let's build a _____.","market","snowman","cookie",1],
+["I have ice skates. I can go _____.","skating","shopping","sleep",0],
+["I need to buy _____ for my family.","presents","snow","hockey",0],
+["I like drinking hot _____.","cocoa","skating","gloves",0],
+["I often hang out with my _____.","friends","snowman","market",0],
+["Ginger _____ are sweet.","cookies","hockey","sleep",0],
+["At the weekend, I want to catch up on _____.","sleep","presents","skating",0],
+["We can visit a Christmas _____.","market","snowman","glove",0],
+["He likes playing ice _____.","hockey","cocoa","cookie",0]
+];
+const grammarData=[
+["I hate _____ for the bus.","wait","waiting","waits",1],
+["I can't stand _____ up early.","get","getting","gets",1],
+["I don't like _____ in December.","shop","shopping","shops",1],
+["I hate _____ on ice.","walk","walking","walks",1],
+["I don't like _____ big winter boots.","wear","wearing","wears",1],
+["I can't stand _____ the car in the snow.","clean","cleaning","cleans",1],
+["I love _____ to Christmas music.","listen","listening","listens",1],
+["I like _____ Christmas dinner.","cook","cooking","cooks",1],
+["I hate _____ in long queues.","stand","standing","stands",1],
+["I can't stand _____ in traffic.","drive","driving","drives",1]
+];
+const goingData=[
+["I _____ go skating this weekend.","am going to","is going to","are going to",0],
+["He _____ buy Christmas presents.","am going to","is going to","are going to",1],
+["We _____ visit our friends.","am going to","is going to","are going to",2],
+["I _____ go skiing. I don't like it.","am not going to","isn't going to","aren't going to",0],
+["_____ you _____ decorate your home?","Are / going to","Is / going to","Am / going to",0],
+["My brother _____ build a snowman.","am going to","is going to","are going to",1],
+["They _____ watch a Christmas movie.","isn't going to","aren't going to","am not going to",1],
+["You _____ drink hot cocoa.","is going to","am going to","are going to",2],
+["_____ he _____ visit the market?","Are / going to","Is / going to","Am / going to",1],
+["I _____ try ginger cookies.","am going to","is going to","are going to",0]
+];
+const tfData=[
+["Ben likes very cold mornings.","True","False",0],
+["Ben hates getting up early.","True","False",0],
+["Ben can't stand waiting for the bus.","True","False",0],
+["Ben likes crowded shops.","True","False",1],
+["Ben enjoys drinking hot cocoa.","True","False",0],
+["Ben is going to go skiing.","True","False",1],
+["Ben is going to visit a Christmas market.","True","False",0],
+["Ben is going to visit the market alone.","True","False",1]
+];
+const listenData=[
+["What does Alex think about winter?","He likes it, but not everything.","He hates it.","He loves everything.",0],
+["What does Alex hate?","Hot chocolate.","Cold mornings.","Christmas lights.",1],
+["What can't Alex stand?","Waiting for the bus.","Watching films.","Buying presents.",0],
+["What does Alex love?","Ice hockey.","Cold weather.","Hot chocolate.",2],
+["What is Alex going to do?","Go skiing.","Go skating.","Build a snowman.",1],
+["Where are they going to go?","To a Christmas market.","To a museum.","To a shopping centre.",0],
+["What isn't Alex going to do?","Go skating.","Visit a market.","Go skiing.",2]
+];
+function renderRadios(id,data){
+ const el=document.getElementById(id);
+ el.innerHTML=data.map((d,i)=>`<div class="q"><b>${i+1}.</b> ${d[0]}<br>${d.slice(1,4).map((v,j)=>`<label style="display:inline-block;margin:5px 14px 0 0"><input type="radio" name="${id}_${i}" value="${j}"> ${v}</label>`).join("")}</div>`).join("");
+ el.dataset.answers=JSON.stringify(data.map(d=>d[4]));
+}
+function checkRadioGroup(id,fb){
+ const el=document.getElementById(id),ans=JSON.parse(el.dataset.answers);let score=0,done=0;
+ ans.forEach((a,i)=>{const x=el.querySelector(`input[name="${id}_${i}"]:checked`);if(x){done++;if(+x.value===a)score++;}});
+ const f=document.getElementById(fb);
+ if(done<ans.length){f.className="feedback wrong";f.textContent=`Ты ответил на ${done} из ${ans.length}. Выполни все задания и проверь ещё раз.`;return;}
+ f.className="feedback "+(score===ans.length?"correct":"wrong");f.textContent=`Результат: ${score} из ${ans.length}. ${score===ans.length?"Отлично!":"Посмотри на ошибки и попробуй ещё раз."}`;
+}
+function checkSelectGroup(id,fb){
+ const el=document.getElementById(id),sels=[...el.querySelectorAll("select")];let score=0,done=0;
+ sels.forEach(s=>{if(s.value!==""){done++;if(s.value===s.dataset.correct)score++;}});
+ const f=document.getElementById(fb);
+ if(done<sels.length){f.className="feedback wrong";f.textContent=`Заполнено ${done} из ${sels.length}.`;return;}
+ f.className="feedback "+(score===sels.length?"correct":"wrong");f.textContent=`Результат: ${score} из ${sels.length}.`;
+}
+function showAnswers(id){document.getElementById(id).classList.toggle("show")}
+function checkText(id,fb){
+ const el=document.getElementById(id),inputs=[...el.querySelectorAll("input")];let filled=inputs.filter(x=>x.value.trim()).length;
+ const f=document.getElementById(fb);f.className="feedback "+(filled===inputs.length?"correct":"wrong");f.textContent=`Заполнено ${filled} из ${inputs.length}. Открой ответы и сравни свои варианты.`;
+}
+function build(){
+ document.getElementById("match").innerHTML=matchData.map((d,i)=>`<div class="q">${i+1}. <b>${d[0]}</b> <select data-correct="${["c","a","f","d","e","b"][i]}"><option value="">Выбери продолжение</option>${["a) a snowman","b) with friends","c) skiing","d) hot cocoa","e) skating","f) shopping for presents"].map((x,j)=>`<option value="${"abcdef"[j]}">${x}</option>`).join("")}</select></div>`).join("");
+ renderRadios("choose",chooseData);renderRadios("grammar",grammarData);renderRadios("goingto",goingData);renderRadios("readingtf",tfData);renderRadios("listeningq",listenData);
+ document.getElementById("petfill").innerHTML=[
+ "_____ cold mornings is not fun.",
+ "_____ wearing big winter boots.",
+ "_____ when people are late.",
+ "_____ waiting for a long time.",
+ "_____ shopping in crowded places.",
+ "_____ when it's very cold outside.",
+ "_____ getting up early.",
+ "_____ loud Christmas music.",
+ "_____ when the bus is late.",
+ "_____ cleaning snow from my car."
+ ].map((x,i)=>`<div class="q">${i+1}. ${x.replace("_____","<input class='blank' type='text' placeholder='Your phrase'>")}</div>`).join("");
+ document.getElementById("readquestions").innerHTML=[
+ "What doesn't Ben like?","What does Ben hate doing?","What does Ben enjoy drinking?","Where is Ben going to go?","What are Ben and his brother going to do?","Is Ben going to go skiing?"
+ ].map((x,i)=>`<div class="q">${i+1}. ${x}<br><input type="text" style="width:min(100%,520px)" placeholder="Write a short answer"></div>`).join("");
+ document.getElementById("translate").innerHTML=[
+ "Я ненавижу холодную погоду.","Я терпеть не могу ждать.","Мне не нравится ходить по магазинам в декабре.","Это раздражает!","Я люблю пить горячее какао.","Я собираюсь посетить рождественскую ярмарку.","Я не собираюсь кататься на лыжах.","Мне нравится проводить время с друзьями.","Я ненавижу рано вставать.","Ты собираешься кататься на коньках?"
+ ].map((x,i)=>`<div class="q">${i+1}. ${x}<br><input type="text" style="width:min(100%,600px)" placeholder="Write in English"></div>`).join("");
+}
+function speakListening(){
+ const text="Hi! I'm Alex. I like winter, but I don't like everything about it. I hate cold mornings. I don't like getting up early. I can't stand waiting for the bus. I love Christmas lights and hot chocolate. This winter, I'm going to go skating with my friends. We're going to visit a Christmas market, too. I'm not going to go skiing. I don't like skiing!";
+ if(!("speechSynthesis" in window)){alert("Озвучка не поддерживается этим браузером. Открой скрипт и прочитай его.");return;}
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=.82;speechSynthesis.speak(u);
+}
+function stopListening(){if("speechSynthesis" in window)speechSynthesis.cancel()}
+function copyWriting(){
+ const t=document.getElementById("finalwriting").value;
+ if(!t.trim()){document.getElementById("wfb").textContent="Сначала напиши свой текст.";return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>document.getElementById("wfb").textContent="Текст скопирован!").catch(()=>document.getElementById("wfb").textContent="Выдели текст и скопируй его вручную.");}
+ else{document.getElementById("finalwriting").select();document.execCommand("copy");document.getElementById("wfb").textContent="Текст скопирован!";}
+}
+build();
+</script>
+</body>
+</html>
