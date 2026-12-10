@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretérito Indefinido — práctica A1–A2</title>
+<style>
+:root{--ink:#29323a;--muted:#687681;--blue:#dceaf0;--blue2:#9dbdca;--paper:#fffdf8;--accent:#b86f55;--green:#dcefe2;--red:#f8e1dc;--line:#e7e1d7}
+*{box-sizing:border-box}body{margin:0;background:#f3f0e9;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#e8f0ef,#f7e9df);padding:36px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(27px,5vw,42px);letter-spacing:.02em}
+header p{margin:0;color:#52616a}.wrap{max-width:980px;margin:26px auto;padding:0 16px 50px}
+.intro,.exercise{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #3a342a0a}
+h2{font-size:21px;margin:0 0 8px}.note{color:var(--muted);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pill{background:#edf3f4;border-radius:20px;padding:5px 11px;font-size:13px}
+.task{padding:14px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task p{margin:0 0 8px}.task input[type=text]{width:min(100%,290px);padding:9px 10px;border:1px solid #c9d2d3;border-radius:8px;font:inherit;background:white}
+.task select{padding:8px;border:1px solid #c9d2d3;border-radius:8px;background:white;font:inherit;max-width:100%}
+button{border:0;border-radius:9px;padding:10px 16px;background:#344d59;color:white;font-weight:700;cursor:pointer;margin:8px 7px 0 0}
+button.secondary{background:#e8eef0;color:#344d59}button:focus,input:focus,select:focus{outline:3px solid #b9d1da;outline-offset:1px}
+.feedback{margin-top:7px;padding:9px 11px;border-radius:8px;font-size:14px;display:none}
+.feedback.ok{display:block;background:var(--green);color:#205b37}.feedback.bad{display:block;background:var(--red);color:#873e31}
+.score{font-weight:bold;margin-left:8px}.progress{height:8px;background:#e8e5de;border-radius:10px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:#769a8a;transition:width .25s}
+.footer{text-align:center;color:var(--muted);font-size:13px;margin-top:24px}
+@media(max-width:600px){.intro,.exercise{padding:16px}.task input[type=text]{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>¡Ayer hice muchas cosas!</h1>
+  <p>Pretérito Indefinido · Практика уровня A1–A2</p>
+</header>
+<main class="wrap">
+<section class="intro">
+  <h2>Как работать</h2>
+  <p>Выполни 6 упражнений. В каждом — 10 заданий. После проверки ты увидишь, правильно ли ответила. Если ответ неверный, сайт покажет правильный вариант и короткое объяснение.</p>
+  <div class="legend"><span class="pill">-AR: hablé, hablaste</span><span class="pill">-ER: comí, comiste</span><span class="pill">-IR: viví, viviste</span><span class="pill">Неправильные: fui, hice, tuve, estuve…</span></div>
+  <div class="progress"><div class="bar" id="progress"></div></div>
+  <div id="overall" class="note">Проверено: 0 из 60</div>
+</section>
+
+<section class="exercise" id="ex1">
+<h2>1. Completa las frases</h2>
+<p class="note">Поставь глагол в скобках в Pretérito Indefinido.</p>
+<div id="items1"></div><button onclick="checkExercise(1)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(1)">Сбросить</button><span class="score" id="score1"></span>
+</section>
+
+<section class="exercise" id="ex2">
+<h2>2. Elige la forma correcta</h2>
+<p class="note">Выбери правильную форму глагола.</p>
+<div id="items2"></div><button onclick="checkExercise(2)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(2)">Сбросить</button><span class="score" id="score2"></span>
+</section>
+
+<section class="exercise" id="ex3">
+<h2>3. Verbos irregulares</h2>
+<p class="note">Впиши правильную форму неправильного глагола.</p>
+<div id="items3"></div><button onclick="checkExercise(3)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(3)">Сбросить</button><span class="score" id="score3"></span>
+</section>
+
+<section class="exercise" id="ex4">
+<h2>4. Ordena la frase</h2>
+<p class="note">Составь предложение в правильном порядке. Используй все слова.</p>
+<div id="items4"></div><button onclick="checkExercise(4)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(4)">Сбросить</button><span class="score" id="score4"></span>
+</section>
+
+<section class="exercise" id="ex5">
+<h2>5. Completa el texto</h2>
+<p class="note">Прочитай мини-историю и поставь глаголы в скобках в Indefinido.</p>
+<div id="items5"></div><button onclick="checkExercise(5)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(5)">Сбросить</button><span class="score" id="score5"></span>
+</section>
+
+<section class="exercise" id="ex6">
+<h2>6. Traduce al español</h2>
+<p class="note">Переведи предложения на испанский. Следи за формой глагола и порядком слов.</p>
+<div id="items6"></div><button onclick="checkExercise(6)">Проверить упражнение</button><button class="secondary" onclick="resetExercise(6)">Сбросить</button><span class="score" id="score6"></span>
+</section>
+<div class="footer">¡Muy bien! Cada error es una oportunidad para aprender. ❤️</div>
+</main>
+<script>
+const data = {
+1:[
+["Ayer yo ___ (trabajar) hasta las seis.","trabajé","Для глаголов на -AR в форме yo окончание -é."],
+["El sábado nosotros ___ (visitar) a nuestros amigos.","visitamos","У nosotros форма -AR совпадает с настоящим временем; здесь её определяет маркер ayer/el sábado."],
+["María ___ (comprar) un vestido nuevo.","compró","Для él/ella у глаголов -AR окончание -ó."],
+["Tú ___ (estudiar) español por la mañana.","estudiaste","Для tú у глаголов -AR окончание -aste."],
+["Mis padres ___ (preparar) una cena deliciosa.","prepararon","Для ellos/ellas у глаголов -AR окончание -aron."],
+["Yo ___ (beber) un café después del trabajo.","bebí","Для yo у глаголов -ER окончание -í."],
+["Nosotros ___ (comer) en un restaurante italiano.","comimos","Для nosotros у глаголов -ER окончание -imos."],
+["Ana y Luis ___ (vivir) en Madrid durante dos años.","vivieron","Для ellos/ellas у глаголов -IR окончание -ieron."],
+["¿Tú ___ (abrir) la ventana por la mañana?","abriste","Для tú у глаголов -IR окончание -iste."],
+["El domingo yo ___ ( descansar) mucho.","descansé","Для yo у глаголов -AR окончание -é."]
+],
+2:[
+["Ayer mi hermano ___ al supermercado.","fue|iba|va","fue","Ir в Indefinido: fui, fuiste, fue, fuimos, fuisteis, fueron."],
+["El fin de semana nosotros ___ una película.","vimos|vemos|veíamos","vimos","Ver в Indefinido: vi, viste, vio, vimos, visteis, vieron."],
+["Anoche tú ___ muy tarde.","llegaste|llegas|llegó","llegaste","Для tú у llegar: llegaste."],
+["Mi amiga ___ una tarta de chocolate.","hizo|hace|hacía","hizo","Hacer в форме él/ella: hizo."],
+["Ayer yo ___ ocho horas.","dormí|duermo|dormía","dormí","Dormir — глагол с изменением o→u в формах él/ellos; yo: dormí."],
+["El año pasado ellos ___ a Portugal.","viajaron|viajaban|viajan","viajaron","Завершённая поездка в прошлом: viajaron."],
+["¿Quién ___ la puerta?","abrió|abre|abría","abrió","Abrir в форме él/ella: abrió."],
+["Nosotros ___ mucho en la fiesta.","bailamos|bailábamos|bailan","bailamos","Bailar в Indefinido, nosotros: bailamos."],
+["Ayer mis amigos ___ en casa.","estuvieron|están|estaban","estuvieron","Estar в Indefinido: estuve, estuviste, estuvo, estuvimos, estuvisteis, estuvieron."],
+["El lunes yo ___ un mensaje a mi madre.","escribí|escribo|escribía","escribí","Escribir в форме yo: escribí."]
+],
+3:[
+["Ayer yo ___ (tener) mucho trabajo.","tuve","Tener: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron."],
+["El sábado nosotros ___ (hacer) una excursión.","hicimos","Hacer: hice, hiciste, hizo, hicimos, hicisteis, hicieron."],
+["Mis amigos ___ (estar) en casa todo el día.","estuvieron","Estar: estuve, estuviste, estuvo, estuvimos, estuvisteis, estuvieron."],
+["Yo ___ (poner) la mesa antes de cenar.","puse","Poner: puse, pusiste, puso, pusimos, pusisteis, pusieron."],
+["¿Tú ___ (poder) terminar el trabajo?","pudiste","Poder: pude, pudiste, pudo, pudimos, pudisteis, pudieron."],
+["Mi hermana ___ (venir) a las ocho.","vino","Venir: vine, viniste, vino, vinimos, vinisteis, vinieron."],
+["Nosotros ___ (decir) la verdad.","dijimos","Decir: dije, dijiste, dijo, dijimos, dijisteis, dijeron."],
+["Ellos ___ (traer) comida para todos.","trajeron","Traer: traje, trajiste, trajo, trajimos, trajisteis, trajeron."],
+["Yo ___ (querer) comprar entradas, pero no pude.","quise","Querer: quise, quisiste, quiso, quisimos, quisisteis, quisieron."],
+["Ayer Ana ___ (saber) la noticia.","supo","Saber: supe, supiste, supo, supimos, supisteis, supieron."]
+],
+4:[
+["ayer / al cine / fui / yo","Ayer fui al cine.","Порядок: маркер времени + глагол + место."],
+["una pizza / comimos / nosotros","Nosotros comimos una pizza.","Подлежащее + глагол + дополнение."],
+["el domingo / mis amigos / vinieron","El domingo mis amigos vinieron.","Маркер времени можно поставить в начале."],
+["un libro / leyó / María","María leyó un libro.","María — подлежащее; leyó — форма él/ella."],
+["a las siete / me / levanté","Me levanté a las siete.","Возвратное местоимение me стоит перед глаголом."],
+["muchas fotos / hicieron / ellos","Ellos hicieron muchas fotos.","Hacer в форме ellos — hicieron."],
+["en casa / estuvimos / todo el día","Estuvimos en casa todo el día.","Estuvimos — форма nosotros от estar."],
+["un regalo / compraste / tú","Tú compraste un regalo.","Compraste — форма tú от comprar."],
+["muy bien / la fiesta / salió","La fiesta salió muy bien.","Salir в форме él/ella — salió."],
+["a Madrid / viajamos / el año pasado","El año pasado viajamos a Madrid.","El año pasado задаёт завершённый период."]
+],
+5:[
+["El viernes pasado yo ___ (salir) del trabajo a las cinco.","salí","Salir в форме yo: salí."],
+["Primero ___ (ir) a casa y ___ (ducharse) rápidamente.","fui; me duché","Ir: fui. У возвратного ducharse местоимение me ставится перед формой duché."],
+["Después mi amiga ___ (venir) a visitarme.","vino","Venir в форме ella: vino."],
+["Nosotras ___ (preparar) la cena juntas.","preparamos","Preparar в форме nosotras: preparamos."],
+["___ (hacer) una ensalada y una pasta deliciosa.","Hicimos","Hacer в форме nosotras: hicimos."],
+["Mi amiga ___ (poner) música y ___ (abrir) una botella de zumo.","puso; abrió","Poner: puso; abrir: abrió."],
+["Durante la cena ___ (hablar) de nuestros planes.","hablamos","Hablar в форме nosotros: hablamos."],
+["Luego ___ (ver) una película divertida.","vimos","Ver в Indefinido: vimos."],
+["Mi amiga ___ (volver) a casa a las once.","volvió","Volver в форме ella: volvió."],
+["Yo ___ (dormir) muy bien aquella noche.","dormí","Dormir в форме yo: dormí."]
+],
+6:[
+["Вчера я купила новую сумку.","Ayer compré un bolso nuevo.","Ayer + Indefinido; comprar, yo: compré."],
+["Мы поужинали в ресторане.","Cenamos en un restaurante.","Cenar, nosotros: cenamos."],
+["Моя подруга пришла поздно.","Mi amiga vino tarde.","Venir, ella: vino."],
+["Они посмотрели интересный фильм.","Ellos vieron una película interesante.","Ver, ellos: vieron."],
+["В прошлом году я жила в Испании.","El año pasado viví en España.","Vivir, yo: viví."],
+["Ты сделал домашнее задание?","¿Hiciste los deberes?","Hacer, tú: hiciste."],
+["Мы были очень счастливы.","Estuvimos muy felices.","Estar, nosotros: estuvimos."],
+["Мой брат приготовил завтрак.","Mi hermano preparó el desayuno.","Preparar, él: preparó."],
+["Я написала сообщение маме.","Escribí un mensaje a mi madre.","Escribir, yo: escribí."],
+["В субботу они пошли в парк.","El sábado fueron al parque.","Ir, ellos: fueron."]
+]
+};
+
+function norm(s){return s.toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g,"").replace(/\s+/g," ");}
+function render(){
+  data[1].forEach((q,i)=>addText(1,i,q[0],q[1],q[2]));
+  data[2].forEach((q,i)=>addSelect(2,i,q[0],q[1].split("|"),q[2],q[3]));
+  data[3].forEach((q,i)=>addText(3,i,q[0],q[1],q[2]));
+  data[4].forEach((q,i)=>addText(4,i,q[0],q[1],q[2]));
+  data[5].forEach((q,i)=>addText(5,i,q[0],q[1],q[2]));
+  data[6].forEach((q,i)=>addText(6,i,q[0],q[1],q[2]));
+}
+function addText(ex,i,prompt,answer,explain){
+ const d=document.createElement("div");d.className="task";
+ d.innerHTML=`<p><b>${i+1}.</b> ${prompt}</p><input type="text" id="a${ex}_${i}" autocomplete="off" placeholder="Напиши ответ…"><div class="feedback" id="f${ex}_${i}"></div>`;
+ document.getElementById("items"+ex).appendChild(d);
+}
+function addSelect(ex,i,prompt,opts,answer,explain){
+ const d=document.createElement("div");d.className="task";
+ d.innerHTML=`<p><b>${i+1}.</b> ${prompt}</p><select id="a${ex}_${i}"><option value="">Выбери ответ…</option>${opts.map(o=>`<option>${o}</option>`).join("")}</select><div class="feedback" id="f${ex}_${i}"></div>`;
+ document.getElementById("items"+ex).appendChild(d);
+}
+function checkExercise(ex){
+ let correct=0;
+ data[ex].forEach((q,i)=>{
+  const el=document.getElementById(`a${ex}_${i}`), fb=document.getElementById(`f${ex}_${i}`);
+  const answer=q[1], explanation=q[2];
+  const user=el.value;
+  let ok=false;
+  if(!user.trim()) ok=false;
+  else if(ex===5 || ex===6){
+    const ua=norm(user).split(" ; ").join(";").replace(/\s*;\s*/g,";");
+    const ca=norm(answer).replace(/\s*;\s*/g,";");
+    ok=ua===ca;
+  } else if(ex===4){
+    ok=norm(user)===norm(answer);
+  } else {
+    ok=norm(user)===norm(answer);
+  }
+  fb.className="feedback "+(ok?"ok":"bad");
+  fb.innerHTML=ok?"¡Correcto! ✓":`Не совсем. Правильный ответ: <b>${answer}</b><br>${explanation}`;
+  if(ok)correct++;
+ });
+ document.getElementById("score"+ex).textContent=`Результат: ${correct}/10`;
+ updateProgress();
+}
+function resetExercise(ex){
+ data[ex].forEach((q,i)=>{
+  const el=document.getElementById(`a${ex}_${i}`),fb=document.getElementById(`f${ex}_${i}`);
+  el.value="";fb.className="feedback";fb.textContent="";
+ });
+ document.getElementById("score"+ex).textContent="";
+ updateProgress();
+}
+function updateProgress(){
+ let done=0;
+ for(let ex=1;ex<=6;ex++) data[ex].forEach((q,i)=>{if(document.getElementById(`f${ex}_${i}`).classList.contains("ok")||document.getElementById(`f${ex}_${i}`).classList.contains("bad"))done++;});
+ document.getElementById("overall").textContent=`Проверено: ${done} из 60`;
+ document.getElementById("progress").style.width=(done/60*100)+"%";
+}
+render();
+</script>
+</body>
+</html>
