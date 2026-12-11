@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winter Clothes — English A2</title>
+<style>
+:root{
+ --ink:#293747;--muted:#687789;--paper:#fffdf9;--line:#e6e1d8;
+ --blue:#e5f0ff;--pink:#ffe8ed;--green:#e8f4e9;--lilac:#f0eaff;
+ --yellow:#fff4dc;--accent:#426d91;--good:#176b45;--bad:#a43b43;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2efe9;color:var(--ink);font:16px/1.58 Arial,sans-serif}
+main{max-width:980px;margin:26px auto;padding:0 15px 48px}
+header,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 22px #2633420a}
+header{padding:28px 30px;margin-bottom:18px}
+.card{padding:22px;margin:17px 0}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:bold}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.12;margin:7px 0}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:7px 0}
+.muted,.tip{color:var(--muted)}
+.tip{font-size:14px}
+.pill{display:inline-block;background:var(--blue);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
+.hero-art{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.art{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.art span{font-size:36px;display:block;line-height:1.4}
+.art b{display:block;font-size:14px}
+.art small{color:var(--muted)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:13px}
+.word{display:flex;align-items:center;gap:11px;padding:10px 12px;background:white;border:1px solid var(--line);border-radius:12px}
+.word .emoji{font-size:27px;width:38px;text-align:center}
+.word b{display:block}.word small{color:var(--muted)}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rule{padding:16px;border-radius:15px}
+.rule:nth-child(1){background:var(--blue)}.rule:nth-child(2){background:var(--pink)}
+.rule:nth-child(3){background:var(--green)}.rule:nth-child(4){background:var(--lilac)}
+.formula{font-size:21px;font-weight:800}
+.translation{font-weight:bold;color:#42566c}
+.example{background:#ffffffb8;border-radius:10px;padding:10px 12px;margin:9px 0;font-size:14px}
+.note{background:var(--yellow);border-left:4px solid #d5a44b;border-radius:0 10px 10px 0;padding:11px 14px;margin:13px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf3f8}
+.exercise{border-top:1px solid var(--line);padding:18px 0}
+.q{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.q label{display:block;font-weight:600;margin-bottom:7px}
+select{width:100%;max-width:650px;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+.answer{display:none;margin-top:9px;padding:10px 12px;border-radius:9px;font-size:14px}
+.answer.good{display:block;background:#e8f6ee;color:var(--good)}
+.answer.bad{display:block;background:#fff0f0;color:var(--bad)}
+button{border:0;border-radius:10px;padding:11px 16px;background:#355f83;color:white;font-weight:bold;cursor:pointer;margin:8px 6px 3px 0;font-size:14px}
+button.secondary{background:#e8edf2;color:#34465a}
+.score{font-weight:bold;color:var(--accent);margin-left:7px}
+textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+@media(max-width:600px){header,.card{padding:18px}.hero-art{grid-template-columns:repeat(2,1fr)}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">English · Level A2 · Vocabulary + verbs</div>
+ <h1>❄️ Winter Clothes</h1>
+ <p><b>Зимняя одежда: что носить, надевать, снимать и примерять</b></p>
+ <p class="muted">Расширяем словарь зимней одежды, учимся говорить о том, что на ком надето, и разбираемся, чем отличаются wear, put on, take off и try on.</p>
+ <span class="pill">Winter vocabulary</span><span class="pill">Clothes verbs</span><span class="pill">Fit / suit / match</span><span class="pill">5 exercises</span>
+ <div class="hero-art">
+  <div class="art"><span>🧥</span><b>a coat</b><small>пальто</small></div>
+  <div class="art"><span>🧣</span><b>a scarf</b><small>шарф</small></div>
+  <div class="art"><span>🧤</span><b>gloves</b><small>перчатки</small></div>
+  <div class="art"><span>🥾</span><b>winter boots</b><small>зимние ботинки</small></div>
+ </div>
+</header>
+
+<section class="card">
+ <h2>1. Vocabulary: Winter clothes</h2>
+ <p class="muted">Запоминай слова с артиклем a/an, а парные предметы — во множественном числе. В английском нет грамматического рода, но число важно.</p>
+ <h3>Outerwear — верхняя одежда</h3>
+ <div class="vocab">
+  <div class="word"><span class="emoji">🧥</span><div><b>a coat</b><small>пальто</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>a winter coat</b><small>зимнее пальто</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>a jacket</b><small>куртка</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>a puffer jacket</b><small>пуховик / объёмная стёганая куртка</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>a parka</b><small>парка, тёплая куртка с капюшоном</small></div></div>
+  <div class="word"><span class="emoji">🌧️</span><div><b>a waterproof jacket</b><small>водонепроницаемая куртка</small></div></div>
+  <div class="word"><span class="emoji">🌧️</span><div><b>a raincoat</b><small>дождевик / плащ от дождя</small></div></div>
+  <div class="word"><span class="emoji">🦺</span><div><b>a waistcoat / vest</b><small>жилет (waistcoat — чаще UK; vest — чаще US)</small></div></div>
+ </div>
+ <h3 style="margin-top:19px">Knitwear & tops — трикотаж и верх</h3>
+ <div class="vocab">
+  <div class="word"><span class="emoji">🧶</span><div><b>a jumper / a sweater</b><small>свитер (jumper — UK; sweater — US)</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>a cardigan</b><small>кардиган, кофта на пуговицах</small></div></div>
+  <div class="word"><span class="emoji">🧢</span><div><b>a hoodie</b><small>худи, толстовка с капюшоном</small></div></div>
+  <div class="word"><span class="emoji">👕</span><div><b>a sweatshirt</b><small>свитшот, толстовка без капюшона</small></div></div>
+  <div class="word"><span class="emoji">👚</span><div><b>a thermal top</b><small>термокофта / верх термобелья</small></div></div>
+  <div class="word"><span class="emoji">👕</span><div><b>a long-sleeved top</b><small>топ / футболка с длинным рукавом</small></div></div>
+  <div class="word"><span class="emoji">👔</span><div><b>a turtleneck</b><small>водолазка</small></div></div>
+  <div class="word"><span class="emoji">🧣</span><div><b>a neck warmer / a snood</b><small>снуд, шарф-труба</small></div></div>
+ </div>
+ <h3 style="margin-top:19px">Accessories — аксессуары</h3>
+ <div class="vocab">
+  <div class="word"><span class="emoji">🧣</span><div><b>a scarf</b><small>шарф</small></div></div>
+  <div class="word"><span class="emoji">🧤</span><div><b>gloves</b><small>перчатки (с пальцами)</small></div></div>
+  <div class="word"><span class="emoji">🧤</span><div><b>mittens</b><small>варежки</small></div></div>
+  <div class="word"><span class="emoji">🧢</span><div><b>a beanie</b><small>вязаная шапка</small></div></div>
+  <div class="word"><span class="emoji">🎧</span><div><b>earmuffs</b><small>наушники-утеплители для ушей</small></div></div>
+  <div class="word"><span class="emoji">🧦</span><div><b>woolly socks</b><small>шерстяные носки</small></div></div>
+  <div class="word"><span class="emoji">🧦</span><div><b>thermal socks</b><small>термоноски</small></div></div>
+  <div class="word"><span class="emoji">🧣</span><div><b>a shawl</b><small>большая шаль / платок</small></div></div>
+ </div>
+ <h3 style="margin-top:19px">Footwear & bottoms — обувь и одежда для ног</h3>
+ <div class="vocab">
+  <div class="word"><span class="emoji">🥾</span><div><b>winter boots</b><small>зимние сапоги / ботинки</small></div></div>
+  <div class="word"><span class="emoji">🥾</span><div><b>ankle boots</b><small>ботильоны, ботинки до щиколотки</small></div></div>
+  <div class="word"><span class="emoji">❄️</span><div><b>snow boots</b><small>сапоги для снега</small></div></div>
+  <div class="word"><span class="emoji">👢</span><div><b>wellies / Wellington boots</b><small>резиновые сапоги (чаще UK)</small></div></div>
+  <div class="word"><span class="emoji">👖</span><div><b>jeans</b><small>джинсы</small></div></div>
+  <div class="word"><span class="emoji">👖</span><div><b>trousers / pants</b><small>брюки / штаны (trousers — UK; pants — US)</small></div></div>
+  <div class="word"><span class="emoji">🩳</span><div><b>leggings</b><small>леггинсы</small></div></div>
+  <div class="word"><span class="emoji">🧦</span><div><b>tights</b><small>колготки (обычно UK; pantyhose — US)</small></div></div>
+  <div class="word"><span class="emoji">🩲</span><div><b>thermal underwear / long johns</b><small>термобельё (long johns — длинные кальсоны)</small></div></div>
+ </div>
+ <div class="note"><b>Useful adjectives — полезные прилагательные:</b> warm — тёплый; cosy — уютный, тёплый; thick — толстый, плотный; thin — тонкий; woolly — шерстяной; waterproof — водонепроницаемый; windproof — непродуваемый; comfortable / comfy — удобный; tight — тесный, обтягивающий; loose — свободный; oversized — оверсайз, очень свободный; soft — мягкий.</div>
+</section>
+
+<section class="card">
+ <h2>2. Clothes verbs: что мы делаем с одеждой?</h2>
+ <div class="rulegrid">
+  <div class="rule">
+   <div class="formula">WEAR</div><div class="translation">носить / быть одетым во что-то</div>
+   <p>Описываем, что на человеке надето или что он обычно носит. Это состояние, а не само действие надевания.</p>
+   <div class="example"><b>I wear a warm coat in winter.</b><br>Зимой я ношу тёплое пальто.<br><b>She's wearing gloves.</b><br>На ней перчатки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">PUT ON</div><div class="translation">надевать на себя</div>
+   <p>Действие: человек надевает одежду или аксессуар.</p>
+   <div class="example"><b>Put on your hat!</b><br>Надень шапку!<br><b>I'm putting on my boots.</b><br>Я надеваю ботинки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">TAKE OFF</div><div class="translation">снимать с себя</div>
+   <p>Обратное действие по отношению к put on.</p>
+   <div class="example"><b>Take off your wet coat.</b><br>Сними мокрое пальто.<br><b>He took off his gloves.</b><br>Он снял перчатки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">TRY ON</div><div class="translation">примерять</div>
+   <p>Проверяем, подходит ли вещь, обычно в магазине или дома.</p>
+   <div class="example"><b>Can I try on this jacket?</b><br>Можно примерить эту куртку?<br><b>She tried on three coats.</b><br>Она примерила три пальто.</div>
+  </div>
+ </div>
+ <h3 style="margin-top:18px">Three more useful expressions</h3>
+ <div class="example"><b>GET DRESSED</b> — одеваться (надевать одежду в целом).<br><b>I get dressed before breakfast.</b> — Я одеваюсь до завтрака.</div>
+ <div class="example"><b>DRESS WARMLY</b> — одеваться тепло.<br><b>It's freezing outside, so dress warmly.</b> — На улице мороз, поэтому оденься потеплее.</div>
+ <div class="example"><b>WRAP UP WARM</b> — укутаться потеплее.<br><b>Wrap up warm before you go out.</b> — Укутайся потеплее перед выходом.</div>
+ <div class="note"><b>Главная разница:</b><br><b>I'm wearing a coat.</b> — На мне пальто. (что надето)<br><b>I'm putting on a coat.</b> — Я надеваю пальто. (действие сейчас)<br><b>I'm trying on a coat.</b> — Я примеряю пальто.</div>
+</section>
+
+<section class="card">
+ <h2>3. FIT, SUIT или MATCH?</h2>
+ <div class="rulegrid">
+  <div class="rule" style="background:var(--blue)">
+   <div class="formula">FIT</div><div class="translation">подходить по размеру / хорошо сидеть</div>
+   <p>Говорим о размере и посадке. Вещь не слишком большая и не слишком маленькая.</p>
+   <div class="example"><b>These boots fit me.</b><br>Эти ботинки мне подходят по размеру.<br><b>This coat doesn't fit.</b><br>Это пальто не подходит по размеру.</div>
+  </div>
+  <div class="rule" style="background:var(--pink)">
+   <div class="formula">SUIT</div><div class="translation">идти кому-то, хорошо смотреться</div>
+   <p>Говорим, что вещь, цвет или фасон хорошо выглядит на человеке.</p>
+   <div class="example"><b>That hat really suits you.</b><br>Тебе очень идёт эта шапка.<br><b>Blue suits her.</b><br>Синий ей к лицу.</div>
+  </div>
+  <div class="rule" style="background:var(--green)">
+   <div class="formula">MATCH</div><div class="translation">сочетаться, подходить друг к другу</div>
+   <p>Говорим о двух или нескольких вещах, которые хорошо смотрятся вместе.</p>
+   <div class="example"><b>Your scarf matches your coat.</b><br>Твой шарф сочетается с пальто.<br><b>These gloves don't match my hat.</b><br>Эти перчатки не сочетаются с моей шапкой.</div>
+  </div>
+ </div>
+ <div class="note"><b>Сравни три вопроса:</b><br>Does it <b>fit</b>? — Подходит по размеру?<br>Does it <b>suit</b> me? — Мне это идёт?<br>Does it <b>match</b> my coat? — Это сочетается с моим пальто?</div>
+</section>
+
+<section class="card">
+ <h2>4. Practice</h2>
+ <p class="muted">Пять упражнений по 10 заданий. После проверки увидишь правильный ответ и объяснение. В заданиях нужно вспомнить слова, выбрать правильный глагол и понять разницу между fit, suit и match.</p>
+ <div id="exercises"></div>
+</section>
+
+<section class="card">
+ <h2>5. Final speaking / writing task</h2>
+ <p>Напиши 6–8 предложений о своей зимней одежде. Используй минимум пять слов из словаря и три глагола из урока.</p>
+ <div class="example">Возможное начало:<br><b>In winter, I usually wear a warm coat and a woolly scarf. When it's really cold, I put on my gloves and a beanie. I don't like wearing tight clothes...</b></div>
+ <textarea rows="7" placeholder="In winter, I usually wear..."></textarea>
+ <p class="tip">Проверь себя: wear — носить; put on — надевать; take off — снимать; try on — примерять; fit — подходить по размеру; suit — идти; match — сочетаться.</p>
+</section>
+</main>
+<script>
+const exercises = [
+{
+ title:"Exercise 1. Winter clothes: choose the correct translation",
+ hint:"Выбери правильный перевод английского слова или выражения.",
+ items:[
+  ["a puffer jacket","пуховик / объёмная стёганая куртка","пальто|пуховик / объёмная стёганая куртка|жилет","A puffer jacket — объёмная утеплённая куртка, часто с наполнителем."],
+  ["a beanie","вязаная шапка","вязаная шапка|шарф|варежки","A beanie — обычно простая вязаная шапка."],
+  ["mittens","варежки","перчатки|варежки|носки","Mittens — варежки; в них пальцы вместе. Gloves — перчатки с отдельными пальцами."],
+  ["a cardigan","кардиган","свитер|кардиган|пуховик","A cardigan — кофта или свитер, который обычно застёгивается спереди."],
+  ["waterproof","водонепроницаемый","шерстяной|тонкий|водонепроницаемый","Waterproof — не пропускающий воду."],
+  ["earmuffs","наушники-утеплители для ушей","наушники-утеплители для ушей|снуд|капюшон","Earmuffs закрывают уши от холода."],
+  ["thermal underwear","термобельё","купальник|термобельё|пижама","Thermal underwear — одежда, которую надевают первым слоем для тепла."],
+  ["ankle boots","ботильоны / ботинки до щиколотки","сапоги до колена|ботильоны / ботинки до щиколотки|резиновые сапоги","Ankle boots доходят примерно до щиколотки."],
+  ["a fleece","флисовая кофта","флисовая кофта|шёлковая рубашка|жилет","A fleece — тёплая мягкая кофта из флиса."],
+  ["woolly socks","шерстяные носки","шерстяные носки|термоперчатки|колготки","Woolly socks — тёплые шерстяные носки."]
+ ]
+},
+{
+ title:"Exercise 2. Choose the correct winter item",
+ hint:"Прочитай описание и выбери подходящую вещь.",
+ items:[
+  ["You wear it around your neck to keep warm.","a scarf","a scarf|a beanie|a vest","A scarf — шарф, его носят вокруг шеи."],
+  ["You wear them on your hands. Each finger has its own part.","gloves","mittens|gloves|socks","Gloves — перчатки с отдельными отделениями для пальцев."],
+  ["You wear them on your feet when there is snow outside.","snow boots","snow boots|earmuffs|leggings","Snow boots — обувь для снега и холодной погоды."],
+  ["You put it on your head. It is often knitted.","a beanie","a beanie|a cardigan|a raincoat","A beanie — вязаная шапка."],
+  ["You wear it over your shirt to keep your body warm. It has sleeves and is often knitted.","a jumper","a jumper|a scarf|a pair of tights","A jumper — свитер (чаще британский английский)."],
+  ["It protects you from rain. It is made to keep water out.","a waterproof jacket","a waterproof jacket|a woolly hat|a sweatshirt","A waterproof jacket не пропускает воду."],
+  ["It has no sleeves and you can wear it over a jumper.","a waistcoat / vest","a waistcoat / vest|a parka|a pair of gloves","A waistcoat / vest — жилет без рукавов."],
+  ["You wear them under your trousers in very cold weather.","thermal leggings","thermal leggings|mittens|ankle boots","Thermal leggings — утеплённый нижний слой для ног."],
+  ["You wear them inside your boots to keep your feet warm.","woolly socks","woolly socks|earmuffs|a snood","Woolly socks — тёплые шерстяные носки."],
+  ["It is a warm coat with a hood. It is often longer than a short jacket.","a parka","a parka|a cardigan|a pair of tights","A parka — тёплая куртка, часто с капюшоном."]
+ ]
+},
+{
+ title:"Exercise 3. WEAR, PUT ON, TAKE OFF or TRY ON?",
+ hint:"Выбери глагол по смыслу: носить, надевать, снимать или примерять.",
+ items:[
+  ["I usually ___ a warm coat in winter.","wear","wear|put on|take off|try on","Usually описывает привычку: I usually wear a warm coat."],
+  ["It's cold outside. ___ your hat!","Put on","Wear|Put on|Take off|Try on","Put on — надень шапку. Это действие."],
+  ["You are inside now. You can ___ your wet boots.","take off","wear|put on|take off|try on","Take off — снять. Дома можно снять мокрые ботинки."],
+  ["Can I ___ this jumper, please?","try on","wear|take off|try on|put on","В магазине вещь примеряют: try on."],
+  ["Look! Tom is ___ his new gloves.","putting on","wearing off|putting on|taking on|trying","Putting on — надевает прямо сейчас."],
+  ["She ___ a blue scarf today.","is wearing","is putting|is wearing|is taking off|is trying on","Is wearing описывает, что на ней надето сегодня."],
+  ["I always ___ my shoes when I come home.","take off","put on|take off|try on|wear","Take off — снимать обувь, когда приходишь домой."],
+  ["These trousers are nice. I'd like to ___ them.","try on","wear|take off|try on|put on","I'd like to try them on — я хотела бы их примерить."],
+  ["He never ___ a hat, even when it's freezing.","wears","puts on|wears|takes off|tries on","Never описывает привычку: he never wears a hat."],
+  ["It's time to go outside. ___ your coat.","Put on","Take off|Put on|Try on|Wear off","Перед выходом нужно надеть пальто: put on."]
+ ]
+},
+{
+ title:"Exercise 4. Choose the correct form",
+ hint:"Выбери правильную форму глагола или выражения.",
+ items:[
+  ["She usually ___ a long coat to work.","wears","wear|wears|wearing","She — третье лицо единственного числа, поэтому wears."],
+  ["I'm ___ my boots now.","putting on","put on|putting on|wear","После am для действия сейчас используем Present Continuous: am putting on."],
+  ["He ___ his gloves because his hands are cold.","is putting on","is putting on|put on|puts off","Действие происходит сейчас: is putting on."],
+  ["We ___ our coats when we get home.","take off","take off|puts on|taking off","После we в Present Simple — take off."],
+  ["Can you ___ this jacket for me?","try on","try on|trying on|tries on","После can используется начальная форма глагола без to: try on."],
+  ["My sister ___ a red beanie today.","is wearing","wear|is wearing|wearing","Today в данном контексте — что на ней сейчас: is wearing."],
+  ["These gloves ___ me perfectly.","fit","fits|fit|fitting","These gloves — множественное число, форма fit."],
+  ["That colour really ___ you.","suits","suit|suits|matching","That colour — единственное число: suits."],
+  ["Your scarf ___ your coat.","matches","match|matches|matching","Your scarf — единственное число, поэтому matches."],
+  ["This jacket doesn't ___ me. It's too small.","fit","fits|fitting|fit","После doesn't нужен глагол в начальной форме: fit."]
+ ]
+},
+{
+ title:"Exercise 5. Mixed practice: clothes in context",
+ hint:"Выбери вариант, который лучше всего подходит по смыслу и грамматике.",
+ items:[
+  ["It's freezing. You should ___ warmly.","dress","dress|wearing|put","Dress warmly — одеться потеплее."],
+  ["This coat is too small. It doesn't ___.","fit me","fit me|suit me|match me","Fit — подходить по размеру. Пальто мало, значит doesn't fit me."],
+  ["I love this colour. It really ___ you.","suits","fits|suits|matches","Suit — идти человеку, хорошо смотреться на нём."],
+  ["Your hat is lovely. It ___ your scarf.","matches","fits|suits|matches","Match — сочетаться с другой вещью. Hat matches scarf."],
+  ["Can I ___ these boots? I want to see if they're comfortable.","try on","take off|try on|wear","Try on — примерить, чтобы проверить удобство и размер."],
+  ["I ___ a warm jumper every day in winter.","wear","wear|put on|take off","Every day — привычка, поэтому wear."],
+  ["When I get home, I ___ my coat.","take off","put on|take off|try on","Дома я снимаю пальто: take off."],
+  ["These jeans are too ___. I need a bigger size.","tight","tight|waterproof|woolly","Tight — тесные / слишком обтягивающие. Нужен больший размер."],
+  ["I wear a thin top under my jumper. It's my ___.","base layer","base layer|outerwear|raincoat","Base layer — первый слой одежды, который надевают под другие вещи."],
+  ["Wrap ___ warm before you go out.","up","up|off|on","Wrap up warm — тепло укутаться перед выходом."]
+ ]
+}
+];
+
+const root=document.getElementById("exercises");
+function normalise(s){
+ return (s||"").toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g,"").replace(/\s+/g," ");
+}
+exercises.forEach(ex=>{
+ const section=document.createElement("div");section.className="exercise";
+ const title=document.createElement("h3");title.textContent=ex.title;section.appendChild(title);
+ const hint=document.createElement("p");hint.className="tip";hint.textContent=ex.hint;section.appendChild(hint);
+ ex.items.forEach((item,i)=>{
+  const q=document.createElement("div");q.className="q";q.dataset.answer=item[1];q.dataset.explain=item[3];
+  const label=document.createElement("label");label.textContent=(i+1)+". "+item[0];q.appendChild(label);
+  const select=document.createElement("select");
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Choose an answer...";select.appendChild(placeholder);
+  item[2].split("|").forEach(optionText=>{
+   const option=document.createElement("option");option.value=optionText;option.textContent=optionText;select.appendChild(option);
+  });
+  q.appendChild(select);section.appendChild(q);
+ });
+ const controls=document.createElement("div");
+ const check=document.createElement("button");check.textContent="Check answers";
+ const reset=document.createElement("button");reset.textContent="Reset";reset.className="secondary";
+ const score=document.createElement("span");score.className="score";
+ controls.append(check,reset,score);section.appendChild(controls);root.appendChild(section);
+ check.addEventListener("click",()=>{
+  let correct=0;const questions=section.querySelectorAll(".q");
+  questions.forEach(q=>{
+   const selected=q.querySelector("select").value;
+   const answer=q.dataset.answer;const ok=normalise(selected)===normalise(answer);
+   if(ok)correct++;
+   let feedback=q.querySelector(".answer");
+   if(!feedback){feedback=document.createElement("div");feedback.className="answer";q.appendChild(feedback);}
+   feedback.className="answer "+(ok?"good":"bad");
+   feedback.textContent=(ok?"✓ Correct! ":"✗ Not quite. Correct answer: "+answer+". ")+q.dataset.explain;
+  });
+  score.textContent="Score: "+correct+" / "+questions.length;
+ });
+ reset.addEventListener("click",()=>{
+  section.querySelectorAll("select").forEach(s=>s.value="");
+  section.querySelectorAll(".answer").forEach(a=>a.remove());
+  score.textContent="";
+ });
+});
+</script>
+</body>
+</html>
