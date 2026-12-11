@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mi casa — muebles, hay y estar</title>
+<style>
+:root{--ink:#293747;--muted:#687789;--paper:#fffdf9;--line:#e6e1d8;--blue:#e4f0ff;--pink:#ffe8ed;--green:#e6f4e9;--yellow:#fff3d9;--accent:#426d91;--good:#176b45;--bad:#a43b43}
+*{box-sizing:border-box}body{margin:0;background:#f2efe9;color:var(--ink);font:16px/1.58 Arial,sans-serif}main{max-width:980px;margin:25px auto;padding:0 15px 45px}
+header,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 22px #2633420a}header{padding:27px 30px;margin-bottom:18px}
+.card{padding:22px;margin:17px 0}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:bold}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.12;margin:7px 0}h2{font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}.muted,.tip{color:var(--muted)}.tip{font-size:14px}
+.pill{display:inline-block;background:var(--blue);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
+.room,.vocab,.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:13px}
+.tile,.word{background:white;border:1px solid var(--line);border-radius:13px;padding:11px;text-align:center}.tile .emoji{font-size:34px;display:block}.tile b,.word b{display:block}.tile small,.word small{color:var(--muted)}
+.word{display:flex;align-items:center;text-align:left;gap:10px}.word span{font-size:27px;width:36px;text-align:center}
+.rule{padding:17px;border-radius:15px}.hay{background:var(--blue)}.estar{background:var(--pink)}.formula{font-size:23px;font-weight:800}.translation{font-weight:bold;color:#42566c}
+.example{background:#ffffffb8;border-radius:10px;padding:10px 12px;margin:9px 0;font-size:14px}
+.note{background:var(--yellow);border-left:4px solid #d5a44b;border-radius:0 10px 10px 0;padding:11px 14px;margin:13px 0}
+.q{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.q label{display:block;font-weight:600;margin-bottom:7px}
+select{width:100%;max-width:600px;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+.answer{display:none;margin-top:9px;padding:10px 12px;border-radius:9px;font-size:14px}.answer.good{display:block;background:#e8f6ee;color:var(--good)}.answer.bad{display:block;background:#fff0f0;color:var(--bad)}
+button{border:0;border-radius:10px;padding:11px 16px;background:#355f83;color:white;font-weight:bold;cursor:pointer;margin:8px 6px 3px 0}.secondary{background:#e8edf2;color:#34465a}.score{font-weight:bold;color:var(--accent);margin-left:7px}
+textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+@media(max-width:600px){header,.card{padding:18px}h2{font-size:21px}}
+</style></head><body><main>
+<header><div class="eyebrow">Español · A0–A1 · Vocabulario + gramática</div><h1>🏡 Mi casa: los muebles</h1>
+<p><b>Мебель в доме + ESTAR и HAY</b></p><p class="muted">Учимся называть мебель, говорить, что есть в комнате и где находятся предметы. Сначала словарь, затем грамматика, потом практика.</p>
+<span class="pill">Мебель</span><span class="pill">Комнаты</span><span class="pill">HAY</span><span class="pill">ESTAR</span><span class="pill">6 упражнений · 60 заданий</span>
+<div class="room"><div class="tile"><span class="emoji">🛏️</span><b>la cama</b><small>кровать</small></div><div class="tile"><span class="emoji">🛋️</span><b>el sofá</b><small>диван</small></div><div class="tile"><span class="emoji">🪑</span><b>la silla</b><small>стул</small></div><div class="tile"><span class="emoji">🪟</span><b>la ventana</b><small>окно</small></div></div></header>
+
+<section class="card"><h2>1. Словарь: los muebles y la casa</h2><p class="muted">Учи слова вместе с артиклем: <b>el</b> — мужской род, <b>la</b> — женский род. Артикль — часть слова.</p>
+<div class="vocab">
+<div class="word"><span>🛏️</span><div><b>la cama</b><small>кровать</small></div></div><div class="word"><span>🛋️</span><div><b>el sofá</b><small>диван</small></div></div>
+<div class="word"><span>🪑</span><div><b>la silla</b><small>стул</small></div></div><div class="word"><span>🪑</span><div><b>la mesa</b><small>стол</small></div></div>
+<div class="word"><span>🚪</span><div><b>la puerta</b><small>дверь</small></div></div><div class="word"><span>🪟</span><div><b>la ventana</b><small>окно</small></div></div>
+<div class="word"><span>🗄️</span><div><b>el armario</b><small>шкаф</small></div></div><div class="word"><span>🗃️</span><div><b>la cómoda</b><small>комод</small></div></div>
+<div class="word"><span>📚</span><div><b>la estantería</b><small>книжный стеллаж / полка</small></div></div><div class="word"><span>💡</span><div><b>la lámpara</b><small>лампа</small></div></div>
+<div class="word"><span>🪞</span><div><b>el espejo</b><small>зеркало</small></div></div><div class="word"><span>🖼️</span><div><b>el cuadro</b><small>картина</small></div></div>
+<div class="word"><span>🧊</span><div><b>la nevera</b><small>холодильник</small></div></div><div class="word"><span>🍽️</span><div><b>la mesa de comedor</b><small>обеденный стол</small></div></div>
+<div class="word"><span>🛁</span><div><b>la bañera</b><small>ванна</small></div></div><div class="word"><span>🚿</span><div><b>la ducha</b><small>душ</small></div></div></div>
+<div class="note"><b>Комнаты:</b> el salón — гостиная; el dormitorio — спальня; la cocina — кухня; el baño — ванная; el comedor — столовая.</div></section>
+
+<section class="card"><h2>2. Грамматика: HAY или ESTAR?</h2><div class="rules">
+<div class="rule hay"><div class="formula">HAY</div><div class="translation">есть / имеется</div><p>Используем, когда сообщаем, что предмет или люди есть в каком-то месте. Отвечаем на вопрос: <b>«Что здесь есть?»</b></p>
+<div class="example"><b>Hay</b> una cama en el dormitorio.<br>В спальне есть кровать.<br><br><b>Hay</b> dos sillas en la cocina.<br>На кухне есть два стула.<br><br>En el salón <b>hay</b> un sofá.<br>В гостиной есть диван.</div><p><b>Важно:</b> hay не меняется — и с одним предметом, и с несколькими.</p></div>
+<div class="rule estar"><div class="formula">ESTAR</div><div class="translation">находиться / быть (где?)</div><p>Используем, когда говорим, где находится конкретный предмет. Мы уже знаем, о каком предмете речь.</p>
+<div class="example">La cama <b>está</b> en el dormitorio.<br>Кровать находится в спальне.<br><br>Las sillas <b>están</b> en la cocina.<br>Стулья находятся на кухне.<br><br>El sofá <b>está</b> en el salón.<br>Диван находится в гостиной.</div><p><b>Формы:</b> yo estoy, tú estás, él/ella está, nosotros estamos, vosotros estáis, ellos están.</p></div></div>
+<h3 style="margin-top:17px">Сравни</h3>
+<div class="example"><b>¿Qué hay en el dormitorio?</b> — Что есть в спальне?<br><b>Hay una cama y un armario.</b> — Есть кровать и шкаф.</div>
+<div class="example"><b>¿Dónde está la cama?</b> — Где находится кровать?<br><b>La cama está al lado de la ventana.</b> — Кровать находится рядом с окном.</div>
+<div class="note"><b>Главная подсказка:</b><br>• Новая информация, что-то имеется → <b>HAY</b>.<br>• Конкретный предмет и его местоположение → <b>ESTÁ / ESTÁN</b>.</div>
+<h3>Слова для описания расположения</h3><div class="vocab">
+<div class="word"><span>⬆️</span><div><b>encima de</b><small>на / сверху</small></div></div><div class="word"><span>⬇️</span><div><b>debajo de</b><small>под</small></div></div>
+<div class="word"><span>↔️</span><div><b>al lado de</b><small>рядом с</small></div></div><div class="word"><span>↩️</span><div><b>delante de</b><small>перед</small></div></div>
+<div class="word"><span>↪️</span><div><b>detrás de</b><small>за / позади</small></div></div><div class="word"><span>📍</span><div><b>en</b><small>в / на</small></div></div></div>
+<div class="example"><b>Hay una lámpara en el salón.</b> — В гостиной есть лампа. (Сообщаем, что лампа там имеется.)<br><b>La lámpara está en el salón.</b> — Лампа находится в гостиной. (Говорим, где конкретная лампа.)</div>
+</section>
+
+<section class="card"><h2>3. Практика</h2><p class="muted">В каждом упражнении 10 заданий. После проверки увидишь правильный ответ и объяснение. В заданиях на словарь выбери перевод или испанское слово.</p>
+<div id="allExercises"></div></section>
+<section class="card"><h2>4. Финальное задание</h2><p>Опиши комнату на испанском в 4–6 простых предложениях. Используй минимум 3 слова о мебели, два раза <b>hay</b> и два раза <b>está/están</b>.</p>
+<div class="example">Начало: <b>En mi dormitorio hay una cama y un armario. La cama está al lado de la ventana...</b></div>
+<textarea rows="6" placeholder="En mi habitación hay..."></textarea><p class="tip">Проверь себя: артикли el/la, hay для «есть», está/están для местоположения.</p></section>
+</main>
+<script>
+const exercises=[
+{title:"Упражнение 1. Мебель: выбери перевод",hint:"Выбери правильное значение испанского слова.",items:[
+["la cama","кровать","диван|кровать|шкаф","La cama — кровать. Запоминай вместе с артиклем la."],
+["la silla","стул","стул|стол|дверь","La silla — стул. Не путай с la mesa — стол."],
+["el armario","шкаф","комод|зеркало|шкаф","El armario — шкаф. Мужской род: el."],
+["la lámpara","лампа","картина|лампа|окно","La lámpara — лампа."],
+["el sofá","диван","диван|кровать|холодильник","El sofá — диван. Обрати внимание на ударение: sofá."],
+["el espejo","зеркало","окно|зеркало|полка","El espejo — зеркало."],
+["la cómoda","комод","комод|стол|ванна","La cómoda — комод. Не путай с el armario — шкаф."],
+["la estantería","книжный стеллаж / полка","дверь|книжный стеллаж / полка|лампа","La estantería — стеллаж или книжная полка."],
+["la nevera","холодильник","холодильник|зеркало|стул","La nevera — холодильник. Обычно находится en la cocina."],
+["el cuadro","картина","окно|картина|душ","El cuadro — картина."]]},
+{title:"Упражнение 2. Как это будет по-испански?",hint:"Выбери испанское слово для русского перевода.",items:[
+["стол","la mesa","la mesa|la silla|la cama","Стол — la mesa. Запомни артикль la."],
+["окно","la ventana","la puerta|la ventana|la nevera","Окно — la ventana."],
+["диван","el sofá","el espejo|el armario|el sofá","Диван — el sofá."],
+["дверь","la puerta","la puerta|la ducha|la cama","Дверь — la puerta."],
+["шкаф","el armario","el cuadro|el armario|el espejo","Шкаф — el armario."],
+["комод","la cómoda","la cómoda|la lámpara|la mesa","Комод — la cómoda."],
+["книжный стеллаж","la estantería","la silla|la estantería|la bañera","Книжный стеллаж — la estantería."],
+["лампа","la lámpara","la lámpara|la ventana|la nevera","Лампа — la lámpara."],
+["зеркало","el espejo","el sofá|el espejo|el cuadro","Зеркало — el espejo."],
+["холодильник","la nevera","la ducha|la cómoda|la nevera","Холодильник — la nevera."]]},
+{title:"Упражнение 3. HAY или ESTAR?",hint:"Что-то есть в комнате — HAY. Конкретный предмет находится где-то — ESTAR.",items:[
+["En mi dormitorio ___ una cama.","hay","hay|está","Hay una cama — в спальне есть кровать. Вводим предмет как новую информацию."],
+["La cama ___ en el dormitorio.","está","hay|está","La cama — конкретная кровать. Для её местоположения используем está."],
+["En la cocina ___ dos sillas.","hay","están|hay","Hay не меняется с единственным и множественным числом: hay dos sillas."],
+["Las sillas ___ en la cocina.","están","hay|están","Las sillas — множественное число. Форма estar для ellos/ellas — están."],
+["En el salón ___ un sofá.","hay","está|hay","Hay un sofá — в гостиной есть диван."],
+["El sofá ___ delante de la ventana.","está","está|hay","El sofá — конкретный диван, поэтому está."],
+["En mi casa ___ tres cuadros.","hay","están|hay","Hay tres cuadros — есть три картины. Hay не меняется."],
+["La lámpara ___ encima de la mesa.","está","hay|está","La lámpara — одна конкретная лампа: está."],
+["Los libros ___ en la estantería.","están","están|hay","Los libros — множественное число, значит están."],
+["En la cocina ___ una nevera.","hay","está|hay","Hay una nevera — на кухне есть холодильник."]]},
+{title:"Упражнение 4. Выбери правильную форму ESTAR",hint:"Согласуй глагол с предметом: один предмет — está, несколько — están.",items:[
+["La mesa ___ en la cocina.","está","está|están|estoy","La mesa — единственное число. Форма: está."],
+["Las camas ___ en el dormitorio.","están","está|están|estamos","Las camas — множественное число: están."],
+["El espejo ___ en el baño.","está","están|está|estás","El espejo — один предмет: está."],
+["Los cuadros ___ en el salón.","están","está|están|estoy","Los cuadros — множественное число: están."],
+["La nevera ___ al lado de la puerta.","está","están|está|estamos","La nevera — один предмет: está."],
+["Las sillas ___ delante de la mesa.","están","está|están|estás","Las sillas — несколько стульев: están."],
+["El sofá ___ en el salón.","está","están|está|estoy","El sofá — один предмет: está."],
+["Los armarios ___ en el dormitorio.","están","está|están|estás","Los armarios — множественное число: están."],
+["La lámpara ___ encima de la mesa.","está","está|están|estamos","La lámpara — один предмет: está."],
+["Las ventanas ___ en el salón.","están","está|están|estoy","Las ventanas — множественное число: están."]]},
+{title:"Упражнение 5. Мебель + HAY / ESTAR",hint:"Вспомни и словарь, и грамматику.",items:[
+["En el dormitorio ___ una cama.","hay","hay|está","Hay una cama = в спальне есть кровать."],
+["El armario ___ al lado de la cama.","está","hay|está","El armario — конкретный шкаф. Его местоположение: está."],
+["En la cocina ___ dos sillas.","hay","están|hay","Hay dos sillas = есть два стула. Hay неизменно."],
+["Las sillas ___ cerca de la mesa.","están","está|están","Las sillas — конкретные стулья во множественном числе: están."],
+["Hay una ___ en el salón.","la lámpara","la lámpara|el sofá|la cama","Лампа — la lámpara. Hay una lámpara."],
+["El espejo ___ en el baño.","está","hay|está","El espejo — конкретное зеркало: está."],
+["En el salón ___ un sofá.","hay","está|hay","Hay un sofá — в гостиной есть диван."],
+["Los cuadros ___ encima del sofá.","están","está|están","Los cuadros — картины во множественном числе: están."],
+["En la cocina hay una ___.","la nevera","el armario|la nevera|la silla","Холодильник — la nevera."],
+["La mesa ___ delante de la ventana.","está","están|hay|está","La mesa — конкретный стол, единственное число: está."]]},
+{title:"Упражнение 6. Прочитай и выбери",hint:"Прочитай ситуацию и выбери подходящее предложение.",items:[
+["¿Qué hay en el dormitorio?","Hay una cama y un armario.","La cama está en el dormitorio.|Hay una cama y un armario.|El dormitorio están aquí.","¿Qué hay...? — Что есть? Отвечаем hay."],
+["¿Dónde está el sofá?","El sofá está en el salón.","Hay el sofá.|El sofá está en el salón.|El sofá hay en el salón.","¿Dónde está...? спрашивает о местоположении конкретного дивана."],
+["«На кухне есть холодильник».","Hay una nevera en la cocina.","La nevera están en la cocina.|Hay una nevera en la cocina.|Hay la nevera cocina.","Сообщаем, что холодильник имеется: hay una nevera."],
+["«Стулья рядом со столом».","Las sillas están al lado de la mesa.","Las sillas está al lado de la mesa.|Hay las sillas al lado de la mesa.|Las sillas están al lado de la mesa.","Las sillas — множественное число, поэтому están. Al lado de — рядом с."],
+["«В гостиной есть две лампы».","Hay dos lámparas en el salón.","Hay dos lámparas en el salón.|Están dos lámparas en el salón.|Está dos lámparas en el salón.","Есть две лампы — hay dos lámparas. Hay не меняется."],
+["«Кровать находится перед окном».","La cama está delante de la ventana.","Hay la cama delante de la ventana.|La cama está delante de la ventana.|La cama están delante de la ventana.","Говорим о конкретной кровати и её местоположении: la cama está."],
+["¿Qué hay en el baño?","Hay un espejo en el baño.","Hay un espejo en el baño.|El espejo hay en el baño.|El espejo están en el baño.","В ванной есть зеркало — hay un espejo."],
+["«Картины над диваном».","Los cuadros están encima del sofá.","Los cuadros está encima del sofá.|Hay los cuadros encima del sofá.|Los cuadros están encima del sofá.","Los cuadros — множественное число; están. Encima de — над / на поверхности."],
+["«В столовой есть стол».","Hay una mesa en el comedor.","Hay una mesa en el comedor.|La mesa hay en el comedor.|La mesa están en el comedor.","В столовой есть стол: hay una mesa."],
+["¿Dónde está la lámpara?","La lámpara está encima de la mesa.","Hay la lámpara encima de la mesa.|La lámpara está encima de la mesa.|La lámpara están encima de la mesa.","Конкретная лампа — la lámpara; единственное число: está."]]}
+];
+const root=document.getElementById('allExercises');
+exercises.forEach((ex,ei)=>{
+ const section=document.createElement('div');section.className='exercise';
+ section.innerHTML='<h3>'+ex.title+'</h3><p class="tip">'+ex.hint+'</p>';
+ ex.items.forEach((it,i)=>{
+  const q=document.createElement('div');q.className='q';q.dataset.answer=it[1];q.dataset.explain=it[3];
+  const options=it[2].split('|');
+  q.innerHTML='<label>'+(i+1)+'. '+it[0]+'</label><select><option value="">Выбери ответ...</option>'+options.map(o=>'<option>'+o+'</option>').join('')+'</select>';
+  section.appendChild(q);
+ });
+ const controls=document.createElement('div');
+ controls.innerHTML='<button class="check">Проверить</button><button class="secondary reset">Сбросить</button><span class="score"></span>';
+ section.appendChild(controls);root.appendChild(section);
+ controls.querySelector('.check').addEventListener('click',()=>{
+  let score=0;const qs=section.querySelectorAll('.q');
+  qs.forEach(q=>{const val=q.querySelector('select').value,ans=q.dataset.answer,ok=val===ans;if(ok)score++;
+   let box=q.querySelector('.answer');if(!box){box=document.createElement('div');box.className='answer';q.appendChild(box)}
+   box.className='answer '+(ok?'good':'bad');box.innerHTML=(ok?'✓ Правильно! ':'✗ Ошибка. Правильный ответ: <b>'+ans+'</b>. ')+q.dataset.explain;
+  });
+  controls.querySelector('.score').textContent='Результат: '+score+' / '+qs.length;
+ });
+ controls.querySelector('.reset').addEventListener('click',()=>{
+  section.querySelectorAll('select').forEach(s=>s.value='');section.querySelectorAll('.answer').forEach(a=>a.remove());controls.querySelector('.score').textContent='';
+ });
+});
+</script></body></html>
