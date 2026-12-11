@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ropa de invierno — Español A2</title>
+<style>
+:root{
+ --ink:#293747;--muted:#687789;--paper:#fffdf9;--line:#e6e1d8;
+ --blue:#e5f0ff;--pink:#ffe8ed;--green:#e8f4e9;--lilac:#f0eaff;
+ --yellow:#fff4dc;--accent:#426d91;--good:#176b45;--bad:#a43b43;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#f2efe9;color:var(--ink);font:16px/1.58 Arial,sans-serif}
+main{max-width:980px;margin:26px auto;padding:0 15px 48px}
+header,.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 22px #2633420a}
+header{padding:28px 30px;margin-bottom:18px}
+.card{padding:22px;margin:17px 0}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);font-weight:bold}
+h1{font-size:clamp(29px,5vw,43px);line-height:1.12;margin:7px 0}
+h2{font-size:24px;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:7px 0}
+.muted,.tip{color:var(--muted)}
+.tip{font-size:14px}
+.pill{display:inline-block;background:var(--blue);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin:3px}
+.hero-art{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.art{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center}
+.art span{font-size:36px;display:block;line-height:1.4}
+.art b{display:block;font-size:14px}
+.art small{color:var(--muted)}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:13px}
+.word{display:flex;align-items:center;gap:11px;padding:10px 12px;background:white;border:1px solid var(--line);border-radius:12px}
+.word .emoji{font-size:27px;width:38px;text-align:center}
+.word b{display:block}.word small{color:var(--muted)}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.rule{padding:16px;border-radius:15px}
+.rule:nth-child(1){background:var(--blue)}.rule:nth-child(2){background:var(--pink)}
+.rule:nth-child(3){background:var(--green)}.rule:nth-child(4){background:var(--lilac)}
+.formula{font-size:21px;font-weight:800}
+.translation{font-weight:bold;color:#42566c}
+.example{background:#ffffffb8;border-radius:10px;padding:10px 12px;margin:9px 0;font-size:14px}
+.note{background:var(--yellow);border-left:4px solid #d5a44b;border-radius:0 10px 10px 0;padding:11px 14px;margin:13px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#edf3f8}
+.exercise{border-top:1px solid var(--line);padding:18px 0}
+.q{background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.q label{display:block;font-weight:600;margin-bottom:7px}
+select{width:100%;max-width:650px;padding:10px 11px;border:1px solid #cbd5e1;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+.answer{display:none;margin-top:9px;padding:10px 12px;border-radius:9px;font-size:14px}
+.answer.good{display:block;background:#e8f6ee;color:var(--good)}
+.answer.bad{display:block;background:#fff0f0;color:var(--bad)}
+button{border:0;border-radius:10px;padding:11px 16px;background:#355f83;color:white;font-weight:bold;cursor:pointer;margin:8px 6px 3px 0;font-size:14px}
+button.secondary{background:#e8edf2;color:#34465a}
+.score{font-weight:bold;color:var(--accent);margin-left:7px}
+textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+@media(max-width:600px){header,.card{padding:18px}.hero-art{grid-template-columns:repeat(2,1fr)}h2{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">Español · Nivel A2 · Vocabulario + verbos</div>
+ <h1>❄️ La ropa de invierno</h1>
+ <p><b>Зимняя одежда: что надеть, что снять и как выбрать подходящую вещь</b></p>
+ <p class="muted">Выучим названия зимней одежды, разберём глаголы для действий с одеждой и потренируемся описывать, что на ком надето и как сидит вещь.</p>
+ <span class="pill">Vocabulario</span><span class="pill">Llevar</span><span class="pill">Ponerse / quitarse</span><span class="pill">Probarse</span><span class="pill">5 упражнений</span>
+ <div class="hero-art">
+  <div class="art"><span>🧥</span><b>el abrigo</b><small>пальто</small></div>
+  <div class="art"><span>🧣</span><b>la bufanda</b><small>шарф</small></div>
+  <div class="art"><span>🧤</span><b>los guantes</b><small>перчатки</small></div>
+  <div class="art"><span>🥾</span><b>las botas</b><small>сапоги / ботинки</small></div>
+ </div>
+</header>
+
+<section class="card">
+ <h2>1. Словарь: la ropa de invierno</h2>
+ <p class="muted">Запоминай существительные вместе с артиклем. Обращай внимание на число: некоторые предметы одежды часто употребляются во множественном числе.</p>
+ <div class="vocab">
+  <div class="word"><span class="emoji">🧥</span><div><b>el abrigo</b><small>пальто</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>la chaqueta</b><small>куртка</small></div></div>
+  <div class="word"><span class="emoji">🧶</span><div><b>el jersey</b><small>свитер</small></div></div>
+  <div class="word"><span class="emoji">🧣</span><div><b>la bufanda</b><small>шарф</small></div></div>
+  <div class="word"><span class="emoji">🧤</span><div><b>los guantes</b><small>перчатки</small></div></div>
+  <div class="word"><span class="emoji">🧢</span><div><b>el gorro</b><small>шапка</small></div></div>
+  <div class="word"><span class="emoji">🧦</span><div><b>los calcetines</b><small>носки</small></div></div>
+  <div class="word"><span class="emoji">🥾</span><div><b>las botas</b><small>сапоги / ботинки</small></div></div>
+  <div class="word"><span class="emoji">👖</span><div><b>los pantalones</b><small>брюки / штаны</small></div></div>
+  <div class="word"><span class="emoji">👕</span><div><b>la camiseta</b><small>футболка</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>la sudadera</b><small>толстовка / худи</small></div></div>
+  <div class="word"><span class="emoji">🩳</span><div><b>las mallas térmicas</b><small>термолеггинсы / термобельё (низ)</small></div></div>
+  <div class="word"><span class="emoji">🧤</span><div><b>las manoplas</b><small>варежки</small></div></div>
+  <div class="word"><span class="emoji">🧣</span><div><b>el cuello</b><small>снуд / шарф-труба</small></div></div>
+  <div class="word"><span class="emoji">👢</span><div><b>las botas de invierno</b><small>зимние сапоги / ботинки</small></div></div>
+  <div class="word"><span class="emoji">🧥</span><div><b>el chaleco</b><small>жилет</small></div></div>
+  <div class="word"><span class="emoji">☔</span><div><b>el impermeable</b><small>непромокаемая куртка / плащ</small></div></div>
+  <div class="word"><span class="emoji">🧣</span><div><b>la ropa térmica</b><small>термобельё</small></div></div>
+ </div>
+ <div class="note"><b>Полезные прилагательные:</b> caliente — тёплый (о температуре); calentito/a — тёпленький; grueso/a — толстый, плотный; fino/a — тонкий; impermeable — непромокаемый; cómodo/a — удобный; ajustado/a — облегающий; holgado/a — свободный, просторный.</div>
+</section>
+
+<section class="card">
+ <h2>2. Глаголы и выражения для одежды</h2>
+ <div class="rulegrid">
+  <div class="rule">
+   <div class="formula">LLEVAR</div><div class="translation">носить / быть одетым во что-то</div>
+   <p>Описываем, что человек носит на себе. Не обязательно действие прямо сейчас — это может быть описание образа.</p>
+   <div class="example"><b>Llevo un abrigo negro.</b><br>На мне чёрное пальто.<br><b>Mi hermana lleva botas.</b><br>Моя сестра носит ботинки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">PONERSE</div><div class="translation">надевать на себя</div>
+   <p>Действие: человек надевает одежду. Это возвратный глагол, поэтому местоимение меняется по лицам.</p>
+   <div class="example"><b>Me pongo el gorro.</b><br>Я надеваю шапку.<br><b>Ponte los guantes.</b><br>Надень перчатки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">QUITARSE</div><div class="translation">снимать с себя</div>
+   <p>Обратное действие по отношению к ponerse: снимаем одежду или аксессуар.</p>
+   <div class="example"><b>Me quito la chaqueta.</b><br>Я снимаю куртку.<br><b>Se quita las botas.</b><br>Он/она снимает ботинки.</div>
+  </div>
+  <div class="rule">
+   <div class="formula">PROBARSE</div><div class="translation">примерять</div>
+   <p>Используем в магазине или дома, когда хотим проверить, подходит ли вещь.</p>
+   <div class="example"><b>Quiero probarme este abrigo.</b><br>Я хочу примерить это пальто.<br><b>¿Puedo probarme estos guantes?</b><br>Можно примерить эти перчатки?</div>
+  </div>
+ </div>
+ <h3 style="margin-top:18px">Ещё две очень полезные конструкции</h3>
+ <div class="example"><b>QUEDAR BIEN / MAL / GRANDE / PEQUEÑO</b><br>хорошо / плохо сидеть, быть большим / маленьким по размеру.<br><b>Este abrigo me queda grande.</b> — Это пальто мне велико.<br><b>Las botas me quedan bien.</b> — Ботинки мне хорошо подходят по размеру.</div>
+ <div class="example"><b>SENTAR BIEN / MAL</b><br>идти кому-то, хорошо / плохо смотреться на человеке.<br><b>El color rojo te sienta bien.</b> — Тебе идёт красный цвет.</div>
+ <div class="note"><b>Важно: не путай!</b><br><b>Llevar</b> — носить / быть в чём-то: Llevo un abrigo.<br><b>Ponerse</b> — надеть: Me pongo un abrigo.<br><b>Quitarse</b> — снять: Me quito el abrigo.<br><b>Probarse</b> — примерить: Me pruebo el abrigo.</div>
+</section>
+
+<section class="card">
+ <h2>3. Как спрягаются возвратные глаголы?</h2>
+ <p>У возвратных глаголов перед глаголом стоит местоимение: <b>me, te, se, nos, os, se</b>. В инфинитиве окончание <b>-se</b> присоединено к глаголу: ponerse, quitarse, probarse.</p>
+ <table>
+  <thead><tr><th>Лицо</th><th>PONERSE</th><th>QUITARSE</th><th>PROBARSE</th></tr></thead>
+  <tbody>
+   <tr><td>yo</td><td>me pongo</td><td>me quito</td><td>me pruebo</td></tr>
+   <tr><td>tú</td><td>te pones</td><td>te quitas</td><td>te pruebas</td></tr>
+   <tr><td>él / ella / usted</td><td>se pone</td><td>se quita</td><td>se prueba</td></tr>
+   <tr><td>nosotros/as</td><td>nos ponemos</td><td>nos quitamos</td><td>nos probamos</td></tr>
+   <tr><td>vosotros/as</td><td>os ponéis</td><td>os quitáis</td><td>os probáis</td></tr>
+   <tr><td>ellos / ellas / ustedes</td><td>se ponen</td><td>se quitan</td><td>se prueban</td></tr>
+  </tbody>
+ </table>
+ <div class="note"><b>Обрати внимание:</b> poner, quitar и probar — обычные глаголы действия, но в значении «надеть на себя / снять с себя / примерить» используем возвратную форму с местоимением.</div>
+</section>
+
+<section class="card">
+ <h2>4. Практика</h2>
+ <p class="muted">Пять упражнений по 10 заданий. После проверки увидишь правильный ответ и объяснение. В упражнениях используются слова и конструкции из урока.</p>
+ <div id="exercises"></div>
+</section>
+
+<section class="card">
+ <h2>5. Финальная мини-практика</h2>
+ <p>Опиши, что ты обычно надеваешь зимой, что предпочитаешь носить в мороз и что недавно примеряла в магазине. Напиши 5–7 предложений.</p>
+ <div class="example">Например: <b>En invierno suelo llevar un abrigo largo. Cuando hace mucho frío, me pongo una bufanda y unos guantes. El año pasado me probé unas botas nuevas...</b></div>
+ <textarea rows="6" placeholder="En invierno suelo llevar..."></textarea>
+ <p class="tip">Проверь: lleva/llevo — что на ком надето; me pongo — надеваю; me quito — снимаю; me pruebo — примеряю.</p>
+</section>
+</main>
+<script>
+const exercises = [
+{
+ title:"Упражнение 1. Словарь: выбери правильный перевод",
+ hint:"Выбери русский перевод испанского слова.",
+ items:[
+  ["el abrigo","пальто","пальто|шарф|свитер","El abrigo — пальто. Не путай с la chaqueta — куртка."],
+  ["la bufanda","шарф","шапка|шарф|перчатки","La bufanda — шарф."],
+  ["los guantes","перчатки","носки|варежки|перчатки","Los guantes — перчатки. Обрати внимание на множественное число."],
+  ["el gorro","шапка","шапка|капюшон|ботинки","El gorro — шапка."],
+  ["las botas","сапоги / ботинки","кроссовки|сапоги / ботинки|варежки","Las botas — сапоги или ботинки."],
+  ["el jersey","свитер","свитер|жилет|пальто","El jersey — свитер."],
+  ["la sudadera","толстовка / худи","рубашка|толстовка / худи|куртка","La sudadera — толстовка или худи."],
+  ["los calcetines","носки","носки|брюки|перчатки","Los calcetines — носки."],
+  ["el impermeable","непромокаемый плащ / куртка","пуховик|непромокаемый плащ / куртка|шарф","El impermeable защищает от дождя: непромокаемый плащ или куртка."],
+  ["las manoplas","варежки","перчатки|варежки|носки","Las manoplas — варежки; los guantes — перчатки."]
+ ]
+},
+{
+ title:"Упражнение 2. Подбери слово к описанию",
+ hint:"Выбери предмет одежды, который подходит к описанию.",
+ items:[
+  ["Te lo pones en la cabeza cuando hace frío.","el gorro","el gorro|la bufanda|el abrigo","El gorro надевают на голову — это шапка."],
+  ["Te la pones alrededor del cuello.","la bufanda","la bufanda|la chaqueta|la bota","La bufanda — шарф, его оборачивают вокруг шеи."],
+  ["Te los pones en las manos.","los guantes","los guantes|los calcetines|los pantalones","Los guantes надевают на руки — перчатки."],
+  ["Te las pones en los pies cuando hace frío o nieva.","las botas","las botas|las manoplas|las camisetas","Las botas — зимние сапоги или ботинки."],
+  ["Es una prenda que llevas encima de la camiseta y suele ser de punto.","el jersey","el jersey|el gorro|el impermeable","El jersey — свитер, часто вязаный."],
+  ["La llevas encima de la ropa para protegerte del frío.","el abrigo","el abrigo|la camiseta|el calcetín","El abrigo — верхняя одежда, пальто."],
+  ["Te los pones en los pies dentro del calzado.","los calcetines","los calcetines|los guantes|los pantalones","Los calcetines — носки, их надевают на ноги под обувь."],
+  ["Es una prenda cómoda, normalmente de algodón, con o sin capucha.","la sudadera","la sudadera|la bufanda|la bota","La sudadera — толстовка или худи."],
+  ["Protege de la lluvia y no deja pasar el agua.","el impermeable","el impermeable|el jersey|el gorro","El impermeable — непромокаемая куртка или плащ."],
+  ["Es una prenda para las piernas que puede ser vaquera o de tela.","los pantalones","los pantalones|las botas|los guantes","Los pantalones — брюки или штаны."]
+ ]
+},
+{
+ title:"Упражнение 3. Выбери подходящий глагол",
+ hint:"Llevar — носить; ponerse — надевать; quitarse — снимать; probarse — примерять.",
+ items:[
+  ["Hace frío. Me ___ el abrigo antes de salir.","pongo","pongo|quito|pruebo","Me pongo el abrigo — я надеваю пальто. Речь о действии перед выходом."],
+  ["En casa hace calor y me ___ el jersey.","quito","pongo|quito|llevo","Me quito el jersey — я снимаю свитер."],
+  ["Hoy Ana ___ una bufanda roja.","lleva","lleva|se pone|se quita","Lleva описывает, что на Ане надето: она носит красный шарф."],
+  ["En la tienda quiero ___ estas botas.","probarme","llevarme|quitarme|probarme","Probarse — примерять. Quiero probarme estas botas."],
+  ["Cuando nieva, siempre ___ guantes.","llevo","llevo|me quito|me pruebo","Siempre llevo guantes — я всегда ношу перчатки."],
+  ["Antes de entrar en casa, ellos se ___ las botas.","quitan","ponen|quitan|prueban","Se quitan las botas — они снимают ботинки."],
+  ["¿Te gusta este abrigo? ¡___!","Pruébatelo","Póntelo|Quítatelo|Pruébatelo","Pruébatelo — примерь его. Это повелительная форма probarse + lo."],
+  ["Por la mañana me ___ una camiseta y un jersey.","pongo","pongo|quito|pruebo","Me pongo una camiseta y un jersey — надеваю футболку и свитер."],
+  ["Mi padre no ___ gorro; dice que no le gusta.","lleva","se pone|se quita|lleva","No lleva gorro — он не носит шапку, это описание привычного образа."],
+  ["La dependienta me dice: «Puedes ___ el abrigo en el probador».","probarte","ponerte|quitarte|probarte","Puedes probarte el abrigo — можешь примерить пальто."]
+ ]
+},
+{
+ title:"Упражнение 4. Поставь глагол в правильную форму",
+ hint:"Выбери форму, которая подходит к местоимению и смыслу предложения.",
+ items:[
+  ["Yo ___ (ponerse) el abrigo.","me pongo","me pongo|te pones|se pone","Для yo используем me; poner меняется на pongo: me pongo."],
+  ["Tú ___ (quitarse) los guantes.","te quitas","me quito|te quitas|se quita","Для tú — te quitas."],
+  ["Mi hermana ___ (llevar) botas negras.","lleva","llevo|llevas|lleva","Mi hermana = ella, поэтому lleva."],
+  ["Nosotros ___ (ponerse) ropa térmica.","nos ponemos","nos ponemos|os ponéis|se ponen","Для nosotros — nos ponemos."],
+  ["Ellos ___ (quitarse) las chaquetas.","se quitan","se quita|se quitan|nos quitamos","Ellos — множественное число: se quitan."],
+  ["¿Tú ___ (probarse) el jersey?","te pruebas","me pruebo|te pruebas|se prueba","Для tú: te pruebas. Probarse меняет o на ue в формах с ударением на корне."],
+  ["Yo ___ (llevar) un gorro azul.","llevo","llevo|llevas|lleva","Для yo: llevo."],
+  ["Vosotras ___ (ponerse) las botas.","os ponéis","os ponéis|se ponen|nos ponemos","Для vosotras — os ponéis."],
+  ["Usted ___ (quitarse) el abrigo aquí.","se quita","te quitas|se quita|se quitan","Usted употребляется с формой третьего лица: se quita."],
+  ["Mis amigos ___ (probarse) unos guantes.","se prueban","se prueban|se probamos|os probáis","Mis amigos = ellos: se prueban. В корне происходит o → ue."]
+ ]
+},
+{
+ title:"Упражнение 5. Выбери правильное окончание и значение",
+ hint:"Здесь вместе работают лексика, глаголы одежды и выражения о размере и внешнем виде.",
+ items:[
+  ["Este abrigo me ___ grande.","queda","queda|quedo|quedan","Quedar grande — быть большим по размеру. Este abrigo — единственное число: queda."],
+  ["Estas botas me ___ muy bien.","quedan","queda|quedan|quedo","Estas botas — множественное число, поэтому quedan."],
+  ["El color azul te ___ muy bien.","sienta","sienta|sientan|siento","Sentar bien — идти человеку. El color — единственное число: sienta."],
+  ["Quiero ___ esta chaqueta antes de comprarla.","probarme","probarme|quitarme|llevarme","Перед покупкой вещь примеряют: probarse."],
+  ["Cuando llego a casa, me ___ el abrigo.","quito","pongo|quito|pruebo","Дома снимаю пальто: me quito."],
+  ["Hoy hace mucho frío y ___ dos jerseys.","llevo","llevo|me quito|me pruebo","Llevo dos jerseys — на мне два свитера / я ношу два свитера."],
+  ["La falda es demasiado pequeña. No me ___.","queda bien","queda bien|sienta bien|pongo bien","Quedar bien/mal относится к размеру и посадке вещи. Маленькая юбка мне не подходит по размеру: no me queda bien."],
+  ["Te ves muy bien con ese gorro. ¡Te ___!","sienta bien","queda grande|sienta bien|pones bien","Sentar bien описывает, как вещь или цвет смотрится на человеке."],
+  ["Para salir, me ___ la bufanda y los guantes.","pongo","pongo|quito|pruebo","Для выхода надеваю шарф и перчатки: me pongo."],
+  ["¿Puedo ___ estos pantalones?","probarme","probarme|quitarme|llevarme","В магазине спрашиваем: ¿Puedo probarme...? — Можно примерить...?"]
+ ]
+}
+];
+
+const root = document.getElementById("exercises");
+function normalise(s){
+ return (s||"").toLowerCase().trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:]/g,"").replace(/\s+/g," ");
+}
+exercises.forEach((ex,index)=>{
+ const section=document.createElement("div");
+ section.className="exercise";
+ const title=document.createElement("h3");title.textContent=ex.title;section.appendChild(title);
+ const hint=document.createElement("p");hint.className="tip";hint.textContent=ex.hint;section.appendChild(hint);
+ ex.items.forEach((item,i)=>{
+  const q=document.createElement("div");q.className="q";q.dataset.answer=item[1];q.dataset.explain=item[3];
+  const label=document.createElement("label");label.textContent=(i+1)+". "+item[0];q.appendChild(label);
+  const select=document.createElement("select");
+  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Выбери ответ...";select.appendChild(placeholder);
+  item[2].split("|").forEach(optionText=>{
+   const option=document.createElement("option");option.value=optionText;option.textContent=optionText;select.appendChild(option);
+  });
+  q.appendChild(select);section.appendChild(q);
+ });
+ const controls=document.createElement("div");
+ const check=document.createElement("button");check.textContent="Проверить";
+ const reset=document.createElement("button");reset.textContent="Сбросить";reset.className="secondary";
+ const score=document.createElement("span");score.className="score";
+ controls.append(check,reset,score);section.appendChild(controls);root.appendChild(section);
+ check.addEventListener("click",()=>{
+  let correct=0;const questions=section.querySelectorAll(".q");
+  questions.forEach(q=>{
+   const selected=q.querySelector("select").value;
+   const answer=q.dataset.answer;const ok=normalise(selected)===normalise(answer);
+   if(ok)correct++;
+   let feedback=q.querySelector(".answer");
+   if(!feedback){feedback=document.createElement("div");feedback.className="answer";q.appendChild(feedback);}
+   feedback.className="answer "+(ok?"good":"bad");
+   feedback.textContent=(ok?"✓ Верно! ":"✗ Не совсем. Правильный ответ: "+answer+". ")+q.dataset.explain;
+  });
+  score.textContent="Результат: "+correct+" / "+questions.length;
+ });
+ reset.addEventListener("click",()=>{
+  section.querySelectorAll("select").forEach(s=>s.value="");
+  section.querySelectorAll(".answer").forEach(a=>a.remove());
+  score.textContent="";
+ });
+});
+</script>
+</body>
+</html>
