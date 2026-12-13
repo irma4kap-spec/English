@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter English — A1 Homework</title>
+<style>
+:root{--ink:#28343b;--blue:#d9edf0;--blue2:#a9d2d8;--pink:#f8e6e5;--green:#dcebdc;--cream:#fffaf2;--orange:#e7b78d;--muted:#66747a}
+*{box-sizing:border-box} body{margin:0;background:#f5f2ee;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#e4f0ef,#f9e9e7);padding:38px 20px;text-align:center;border-bottom:1px solid #d9e1df}
+header .eyebrow{letter-spacing:3px;text-transform:uppercase;font-size:12px;color:#60777b;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,54px);margin:8px 0 4px}
+header p{margin:0;color:#52666b}
+.wrap{max-width:920px;margin:26px auto;padding:0 16px 60px}
+.progress{background:white;border-radius:14px;padding:14px 18px;margin-bottom:20px;box-shadow:0 3px 14px #27343b0c}
+.progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.bar{height:9px;background:#edf0ed;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:#91bdba;transition:.3s}
+.section{background:white;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 4px 18px #27343b0b}
+.section h2{font: bold 26px Georgia,serif;margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 18px}
+.pill{display:inline-block;background:var(--blue);padding:3px 10px;border-radius:20px;font-size:12px;margin-bottom:10px}
+.story{background:#fbf8f2;border-left:4px solid var(--orange);padding:17px 19px;border-radius:8px;margin:15px 0;font-size:17px}
+.story p{margin:0 0 10px}.story p:last-child{margin:0}
+.task{border-top:1px solid #edf0ed;padding:16px 0}.task h3{font-size:16px;margin:0 0 10px}
+.q{margin:12px 0}.q label{display:block;margin-bottom:5px;font-weight:600}
+input[type=text],select{border:1px solid #cbd6d5;border-radius:8px;padding:9px 10px;font:inherit;max-width:100%;background:#fff}
+input[type=text]{width:min(100%,360px)}
+.options{display:flex;flex-wrap:wrap;gap:8px 16px}.options label{font-weight:normal;display:flex;gap:6px;align-items:center}
+button{border:0;border-radius:9px;padding:10px 16px;background:#355d63;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#e5efee;color:#29474b}button:disabled{opacity:.5;cursor:default}
+.feedback{font-weight:bold;margin:10px 0 0}.good{color:#28734b}.bad{color:#a44942}
+.answer{display:none;background:#f0f6f3;padding:10px 13px;border-radius:8px;margin-top:8px}
+.listenbox{background:#eef5f5;padding:16px;border-radius:12px;margin:14px 0}
+.listenbox .script{display:none;color:#40575b;background:white;padding:12px;border-radius:8px;margin-top:12px}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.wordbank span{background:#f8e8e4;padding:5px 10px;border-radius:7px}
+.note{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:#718084;font-size:13px;padding:15px}
+@media(max-width:600px){.section{padding:18px}.story{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">English practice · A1</div>
+ <h1>❄ Winter English</h1>
+ <p>Read • Listen • Practise • Enjoy winter!</p>
+</header>
+<div class="wrap">
+ <div class="progress">
+  <div class="progress-top"><strong>Your homework progress</strong><span id="score">0 tasks checked</span></div>
+  <div class="bar"><span id="bar"></span></div>
+ </div>
+
+ <section class="section">
+  <span class="pill">PART 1 · READING</span>
+  <h2>Read and understand</h2>
+  <p class="lead">Прочитай каждый текст. Не переводи каждое слово — постарайся понять общий смысл. Затем выполни задания.</p>
+
+  <h3>1. My favourite winter weekend</h3>
+  <div class="story">
+   <p>Hi! I'm Ben. I love winter weekends. On Saturday, I usually meet up with my friends. We go skating in the afternoon. I like skating because it is fun. After that, we drink hot chocolate with marshmallows. I don't mind cold weather, but I can't stand wet socks!</p>
+   <p>On Sunday, I stay at home with my family. We watch Christmas movies and bake ginger cookies. My sister loves baking, but I prefer watching movies to cooking. In the evening, we have a family dinner.</p>
+  </div>
+  <div class="task">
+   <h3>A. Choose the correct answer.</h3>
+   <div class="q"><label>1. What does Ben do on Saturday?</label><div class="options">
+    <label><input type="radio" name="r1" value="a"> He goes skiing.</label><label><input type="radio" name="r1" value="b"> He meets his friends and goes skating.</label><label><input type="radio" name="r1" value="c"> He goes shopping.</label></div></div>
+   <div class="q"><label>2. What do they drink?</label><div class="options"><label><input type="radio" name="r2" value="a"> Tea</label><label><input type="radio" name="r2" value="b"> Coffee</label><label><input type="radio" name="r2" value="c"> Hot chocolate</label></div></div>
+   <div class="q"><label>3. What can't Ben stand?</label><div class="options"><label><input type="radio" name="r3" value="a"> Wet socks</label><label><input type="radio" name="r3" value="b"> Cold weather</label><label><input type="radio" name="r3" value="c"> Christmas movies</label></div></div>
+   <button onclick="checkRadio(['r1','r2','r3'],['b','c','a'],'f1')">Check answers</button><div class="feedback" id="f1"></div>
+  </div>
+  <div class="task">
+   <h3>B. True or False?</h3>
+   <div class="q">1. Ben goes skating with his friends. <select id="rt1"><option value="">Choose</option><option value="true">True</option><option value="false">False</option></select></div>
+   <div class="q">2. Ben's sister doesn't like baking. <select id="rt2"><option value="">Choose</option><option value="true">True</option><option value="false">False</option></select></div>
+   <div class="q">3. The family has dinner on Sunday. <select id="rt3"><option value="">Choose</option><option value="true">True</option><option value="false">False</option></select></div>
+   <button onclick="checkSelect(['rt1','rt2','rt3'],['true','false','true'],'f2')">Check answers</button><div class="feedback" id="f2"></div>
+  </div>
+
+  <h3>2. A day at the Christmas market</h3>
+  <div class="story">
+   <p>It's Saturday and it's very cold. Emma and her mum are going to the Christmas market. Emma is wearing a warm coat, a red scarf, gloves and winter boots. She doesn't like cold hands, so she always wears gloves.</p>
+   <p>At the market, they look at the lights and buy small presents. Emma loves the Christmas market. She likes walking around and listening to Christmas music. Her mum buys hot chocolate. They don't mind the snow. They think the city looks beautiful!</p>
+  </div>
+  <div class="task">
+   <h3>A. Answer the questions. Choose one answer.</h3>
+   <div class="q"><label>1. Where are Emma and her mum going?</label><div class="options"><label><input type="radio" name="r4" value="a"> To the park</label><label><input type="radio" name="r4" value="b"> To the Christmas market</label><label><input type="radio" name="r4" value="c"> To the cinema</label></div></div>
+   <div class="q"><label>2. What is Emma wearing?</label><div class="options"><label><input type="radio" name="r5" value="a"> A coat, scarf, gloves and boots</label><label><input type="radio" name="r5" value="b"> A dress and sandals</label><label><input type="radio" name="r5" value="c"> A T-shirt and shorts</label></div></div>
+   <div class="q"><label>3. What do they buy?</label><div class="options"><label><input type="radio" name="r6" value="a"> Ice cream</label><label><input type="radio" name="r6" value="b"> A new coat</label><label><input type="radio" name="r6" value="c"> Small presents</label></div></div>
+   <button onclick="checkRadio(['r4','r5','r6'],['b','a','c'],'f3')">Check answers</button><div class="feedback" id="f3"></div>
+  </div>
+  <div class="task">
+   <h3>B. Complete the sentences. Use the words from the text.</h3>
+   <div class="q">1. Emma doesn't like cold <input id="rw1" type="text" placeholder="...">.</div>
+   <div class="q">2. She always wears <input id="rw2" type="text" placeholder="...">.</div>
+   <div class="q">3. Her mum buys hot <input id="rw3" type="text" placeholder="...">.</div>
+   <button onclick="checkText(['rw1','rw2','rw3'],['hands','gloves','chocolate'],'f4')">Check answers</button><div class="feedback" id="f4"></div>
+  </div>
+
+  <h3>3. Our winter holiday</h3>
+  <div class="story">
+   <p>My name is Lily. Every year, my family goes to the mountains in December. My dad loves skiing, but I don't like skiing. I prefer going for a walk in the forest to skiing. My brother likes playing ice hockey. He plays with his friends every day.</p>
+   <p>In the evening, we come back to our hotel. I put on my warm sweater and thick socks. We sometimes watch a film or play games. I love winter holidays because I spend a lot of time with my family. I don't mind the cold, but I can't stand getting up early!</p>
+  </div>
+  <div class="task">
+   <h3>A. Match the person and the activity.</h3>
+   <div class="q">Dad — <select id="rm1"><option value="">Choose</option><option value="skiing">skiing</option><option value="walking">walking in the forest</option><option value="hockey">playing ice hockey</option></select></div>
+   <div class="q">Lily — <select id="rm2"><option value="">Choose</option><option value="skiing">skiing</option><option value="walking">walking in the forest</option><option value="hockey">playing ice hockey</option></select></div>
+   <div class="q">Brother — <select id="rm3"><option value="">Choose</option><option value="skiing">skiing</option><option value="walking">walking in the forest</option><option value="hockey">playing ice hockey</option></select></div>
+   <button onclick="checkSelect(['rm1','rm2','rm3'],['skiing','walking','hockey'],'f5')">Check answers</button><div class="feedback" id="f5"></div>
+  </div>
+  <div class="task">
+   <h3>B. Choose the correct ending.</h3>
+   <div class="q"><label>1. Lily loves winter holidays because…</label><div class="options"><label><input type="radio" name="r7" value="a"> she spends time with her family.</label><label><input type="radio" name="r7" value="b"> she gets up early.</label></div></div>
+   <div class="q"><label>2. In the evening, Lily…</label><div class="options"><label><input type="radio" name="r8" value="a"> plays ice hockey.</label><label><input type="radio" name="r8" value="b"> watches a film or plays games.</label></div></div>
+   <button onclick="checkRadio(['r7','r8'],['a','b'],'f6')">Check answers</button><div class="feedback" id="f6"></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="pill">PART 2 · LISTENING</span>
+  <h2>Listen carefully</h2>
+  <p class="lead">Нажми PLAY и прослушай текст. Можно слушать несколько раз. Сначала попробуй ответить без текста. Кнопка SHOW SCRIPT откроет текст после выполнения задания.</p>
+  <p class="note">Озвучивание работает через голос English в браузере. Если голос не звучит, проверь громкость устройства или выбери английский голос в настройках браузера/системы.</p>
+
+  <h3>1. Winter plans</h3>
+  <div class="listenbox">
+   <button onclick="speak('On Saturday, I want to go skating with my cousin. We usually meet at the park at ten o’clock. After skating, we want to drink hot chocolate. On Sunday, I am going to bake ginger cookies with my mum. I love winter weekends!')">▶ PLAY</button>
+   <button class="secondary" onclick="stopSpeak()">■ STOP</button>
+   <button class="secondary" onclick="toggleScript('s1')">SHOW / HIDE SCRIPT</button>
+   <div class="script" id="s1">On Saturday, I want to go skating with my cousin. We usually meet at the park at ten o’clock. After skating, we want to drink hot chocolate. On Sunday, I am going to bake ginger cookies with my mum. I love winter weekends!</div>
+  </div>
+  <div class="task">
+   <h3>A. Choose the correct answer.</h3>
+   <div class="q"><label>1. Who does the speaker go skating with?</label><div class="options"><label><input type="radio" name="l1" value="a"> A friend</label><label><input type="radio" name="l1" value="b"> A cousin</label><label><input type="radio" name="l1" value="c"> Mum</label></div></div>
+   <div class="q"><label>2. What time do they meet?</label><div class="options"><label><input type="radio" name="l2" value="a"> At 9</label><label><input type="radio" name="l2" value="b"> At 10</label><label><input type="radio" name="l2" value="c"> At 12</label></div></div>
+   <div class="q"><label>3. What do they bake on Sunday?</label><div class="options"><label><input type="radio" name="l3" value="a"> A cake</label><label><input type="radio" name="l3" value="b"> Ginger cookies</label><label><input type="radio" name="l3" value="c"> Bread</label></div></div>
+   <button onclick="checkRadio(['l1','l2','l3'],['b','b','b'],'lf1')">Check answers</button><div class="feedback" id="lf1"></div>
+  </div>
+
+  <h3>2. Getting dressed for winter</h3>
+  <div class="listenbox">
+   <button onclick="speak('It is cold and snowy today. I am getting dressed. First, I put on a warm sweater and thick socks. Then I put on my coat, scarf and hat. I also need my gloves. My winter boots are by the door. Now I am ready to go for a walk!')">▶ PLAY</button>
+   <button class="secondary" onclick="stopSpeak()">■ STOP</button>
+   <button class="secondary" onclick="toggleScript('s2')">SHOW / HIDE SCRIPT</button>
+   <div class="script" id="s2">It is cold and snowy today. I am getting dressed. First, I put on a warm sweater and thick socks. Then I put on my coat, scarf and hat. I also need my gloves. My winter boots are by the door. Now I am ready to go for a walk!</div>
+  </div>
+  <div class="task">
+   <h3>A. Put the clothes in the order you hear them. Write 1–7.</h3>
+   <div class="q">sweater <input type="text" id="lo1" style="width:65px" placeholder="1–7"></div>
+   <div class="q">coat <input type="text" id="lo2" style="width:65px" placeholder="1–7"></div>
+   <div class="q">gloves <input type="text" id="lo3" style="width:65px" placeholder="1–7"></div>
+   <div class="q">winter boots <input type="text" id="lo4" style="width:65px" placeholder="1–7"></div>
+   <div class="q">hat <input type="text" id="lo5" style="width:65px" placeholder="1–7"></div>
+   <div class="q">scarf <input type="text" id="lo6" style="width:65px" placeholder="1–7"></div>
+   <div class="q">socks <input type="text" id="lo7" style="width:65px" placeholder="1–7"></div>
+   <button onclick="checkText(['lo1','lo2','lo3','lo4','lo5','lo6','lo7'],['1','3','6','7','5','4','2'],'lf2',true)">Check answers</button>
+   <p class="note">Подсказка: в аудио sweater → socks → coat → scarf → hat → gloves → boots.</p>
+   <div class="feedback" id="lf2"></div>
+  </div>
+
+  <h3>3. What do they like?</h3>
+  <div class="listenbox">
+   <button onclick="speak('Hello! I am Tom. I love going to the Christmas market, but my sister Anna does not like it. She prefers watching Christmas movies to going shopping. I like making a snowman, but Anna can’t stand cold weather. Our mum loves decorating the house and putting up the Christmas tree. We all enjoy having a family dinner.')">▶ PLAY</button>
+   <button class="secondary" onclick="stopSpeak()">■ STOP</button>
+   <button class="secondary" onclick="toggleScript('s3')">SHOW / HIDE SCRIPT</button>
+   <div class="script" id="s3">Hello! I am Tom. I love going to the Christmas market, but my sister Anna does not like it. She prefers watching Christmas movies to going shopping. I like making a snowman, but Anna can’t stand cold weather. Our mum loves decorating the house and putting up the Christmas tree. We all enjoy having a family dinner.</div>
+  </div>
+  <div class="task">
+   <h3>A. Who likes or dislikes these activities?</h3>
+   <div class="q">1. Going to the Christmas market — <select id="lp1"><option value="">Choose</option><option value="Tom">Tom</option><option value="Anna">Anna</option><option value="Mum">Mum</option></select></div>
+   <div class="q">2. Watching Christmas movies — <select id="lp2"><option value="">Choose</option><option value="Tom">Tom</option><option value="Anna">Anna</option><option value="Mum">Mum</option></select></div>
+   <div class="q">3. Decorating the house — <select id="lp3"><option value="">Choose</option><option value="Tom">Tom</option><option value="Anna">Anna</option><option value="Mum">Mum</option></select></div>
+   <div class="q">4. Making a snowman — <select id="lp4"><option value="">Choose</option><option value="Tom">Tom</option><option value="Anna">Anna</option><option value="Mum">Mum</option></select></div>
+   <button onclick="checkSelect(['lp1','lp2','lp3','lp4'],['Tom','Anna','Mum','Tom'],'lf3')">Check answers</button><div class="feedback" id="lf3"></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="pill">PART 3 · VOCABULARY</span>
+  <h2>Winter clothes & activities</h2>
+  <p class="lead">Повтори слова из отдельного словаря Winter Clothes, который преподаватель отправит вместе с этой домашкой. Здесь также есть базовые слова для практики.</p>
+  <div class="wordbank"><span>coat — пальто</span><span>scarf — шарф</span><span>gloves — перчатки</span><span>hat — шапка</span><span>boots — ботинки / сапоги</span><span>sweater — свитер</span><span>socks — носки</span></div>
+  <div class="task">
+   <h3>1. Choose the correct word.</h3>
+   <div class="q">1. You wear them on your hands. <select id="v1"><option value="">Choose</option><option>scarf</option><option>gloves</option><option>socks</option></select></div>
+   <div class="q">2. You wear it around your neck. <select id="v2"><option value="">Choose</option><option>scarf</option><option>hat</option><option>coat</option></select></div>
+   <div class="q">3. You wear them on your feet in winter. <select id="v3"><option value="">Choose</option><option>gloves</option><option>boots</option><option>hat</option></select></div>
+   <div class="q">4. You wear it on your head. <select id="v4"><option value="">Choose</option><option>hat</option><option>sweater</option><option>scarf</option></select></div>
+   <div class="q">5. You wear it over your clothes when it is cold. <select id="v5"><option value="">Choose</option><option>socks</option><option>coat</option><option>gloves</option></select></div>
+   <button onclick="checkSelect(['v1','v2','v3','v4','v5'],['gloves','scarf','boots','hat','coat'],'vf1')">Check answers</button><div class="feedback" id="vf1"></div>
+  </div>
+  <div class="task">
+   <h3>2. Complete the sentences. Use the words from the box.</h3>
+   <div class="wordbank"><span>skating</span><span>snowman</span><span>ginger cookies</span><span>Christmas market</span><span>family dinner</span></div>
+   <div class="q">1. We can buy presents at the <input id="v6" type="text">.</div>
+   <div class="q">2. In winter, children make a <input id="v7" type="text">.</div>
+   <div class="q">3. I like going <input id="v8" type="text"> on the ice.</div>
+   <div class="q">4. My grandma makes delicious <input id="v9" type="text">.</div>
+   <div class="q">5. We have a big <input id="v10" type="text"> at Christmas.</div>
+   <button onclick="checkText(['v6','v7','v8','v9','v10'],['Christmas market','snowman','skating','ginger cookies','family dinner'],'vf2')">Check answers</button><div class="feedback" id="vf2"></div>
+  </div>
+ </section>
+
+ <section class="section">
+  <span class="pill">PART 4 · SPEAKING & WRITING</span>
+  <h2>My winter</h2>
+  <p class="lead">Ответь письменно полными предложениями. Используй лексику урока.</p>
+  <div class="task">
+   <div class="q">1. What winter activities do you like? <input type="text" placeholder="I like..." style="width:100%"></div>
+   <div class="q">2. What activities don't you like? <input type="text" placeholder="I don't like..." style="width:100%"></div>
+   <div class="q">3. What do you love doing in December? <input type="text" placeholder="I love..." style="width:100%"></div>
+   <div class="q">4. What winter clothes do you wear when it is cold? <input type="text" placeholder="I wear..." style="width:100%"></div>
+   <div class="q">5. What do you prefer: going skating or going skiing? <input type="text" placeholder="I prefer..." style="width:100%"></div>
+   <p class="note">Запиши 5–7 предложений в тетрадь или подготовь устный ответ.</p>
+  </div>
+ </section>
+ <footer>Winter English Homework · A1 · Keep practising! ☃</footer>
+</div>
+<script>
+let checked=0;
+function mark(id,ok,total){const el=document.getElementById(id);el.textContent=ok+' / '+total+' correct';el.className='feedback '+(ok===total?'good':'bad');checked++;document.getElementById('score').textContent=checked+' tasks checked';document.getElementById('bar').style.width=Math.min(100,checked/11*100)+'%';}
+function checkRadio(names,answers,id){let ok=0;names.forEach((n,i)=>{let x=document.querySelector('input[name="'+n+'"]:checked');if(x&&x.value===answers[i])ok++;});mark(id,ok,names.length);}
+function checkSelect(ids,answers,id){let ok=0;ids.forEach((n,i)=>{let x=document.getElementById(n);if(x.value.trim().toLowerCase()===answers[i].toLowerCase())ok++;});mark(id,ok,ids.length);}
+function checkText(ids,answers,id,caseSensitive=false){let ok=0;ids.forEach((n,i)=>{let v=document.getElementById(n).value.trim();if(caseSensitive?v===answers[i]:v.toLowerCase()===answers[i].toLowerCase())ok++;});mark(id,ok,ids.length);}
+function toggleScript(id){let e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block';}
+let utterance;
+function speak(text){stopSpeak();if(!('speechSynthesis' in window)){alert('В этом браузере нет встроенного озвучивания.');return;}utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-GB';utterance.rate=0.82;utterance.pitch=1;let voices=speechSynthesis.getVoices();let voice=voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang.startsWith('en'));if(voice)utterance.voice=voice;speechSynthesis.speak(utterance);}
+function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+</script>
+</body>
+</html>
