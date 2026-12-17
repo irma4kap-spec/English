@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekend Loading — Vocabulary Homework B1+–B2</title>
+<style>
+:root{--ink:#28313b;--muted:#66717d;--paper:#fbf8f2;--blue:#dce8ee;--terra:#c9785d;--line:#d9d5cd;--green:#dcebdc;--red:#f5dddd}
+*{box-sizing:border-box}body{margin:0;background:#eeeae3;color:var(--ink);font:16px/1.6 Arial,sans-serif}
+.wrap{max-width:980px;margin:28px auto;padding:0 16px}.sheet{background:var(--paper);padding:clamp(20px,4vw,46px);border:1px solid var(--line);box-shadow:0 8px 30px #3331}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 8px;letter-spacing:-1.5px}
+h2{font-size:23px;margin:34px 0 10px;border-bottom:2px solid var(--blue);padding-bottom:7px}
+h3{font-size:18px;margin:22px 0 8px}.eyebrow{color:var(--terra);font-weight:bold;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+.sub{color:var(--muted);margin:0 0 24px}.note{background:#f1ece3;border-left:4px solid var(--terra);padding:12px 16px;margin:18px 0}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.vocab div{background:white;border:1px solid var(--line);padding:10px 12px;border-radius:8px}.vocab b{color:#31566b}
+.task{margin:14px 0;padding:16px;background:white;border:1px solid var(--line);border-radius:10px}
+.q{margin:12px 0}.q label{display:block;font-weight:600;margin-bottom:5px}
+input[type=text],select{width:100%;max-width:560px;padding:9px 10px;border:1px solid #b9c0c5;border-radius:6px;font:inherit;background:#fff}
+select{max-width:100%}.options{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+button{border:0;border-radius:7px;padding:10px 16px;background:#31566b;color:white;font-weight:bold;cursor:pointer;margin:8px 6px 4px 0}
+button.secondary{background:#687681}button:focus,input:focus,select:focus{outline:3px solid #c5dbe6}
+.feedback{font-weight:bold;margin:8px 0}.good{color:#26723a}.bad{color:#a23a36}
+.small{font-size:14px;color:var(--muted)}.reading{font-size:16px;line-height:1.8}
+details{background:#f6f2eb;padding:12px;border-radius:8px;margin-top:12px}
+.audio-box{background:var(--blue);padding:16px;border-radius:10px}
+hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+@media(max-width:600px){.sheet{padding:18px}.task{padding:12px}h2{font-size:20px}}
+</style>
+</head>
+<body><main class="wrap"><article class="sheet">
+<div class="eyebrow">Vocabulary workout · B1+–B2</div>
+<h1>WEEKEND<br>LOADING… 🍿</h1>
+<p class="sub">A vocabulary workout on plans, free time, last-minute changes and switching off.</p>
+<div class="note"><b>Your mission:</b> активно использовать фразовые глаголы и идиомы из warm-up. Не просто угадывайте значение — обращайте внимание на контекст, грамматическую форму и естественные сочетания.</div>
+
+<h2>1. Vocabulary bank</h2>
+<div class="vocab">
+<div><b>hang out</b> — проводить время, тусоваться</div><div><b>look forward to</b> — ждать с нетерпением</div>
+<div><b>play it by ear</b> — действовать по ситуации</div><div><b>catch up on</b> — наверстать, доделать накопившееся</div>
+<div><b>eat out</b> — есть вне дома</div><div><b>whip up</b> — быстро приготовить</div>
+<div><b>head out</b> — отправиться куда-либо</div><div><b>get around to</b> — наконец найти время/собраться</div>
+<div><b>kick back</b> — расслабиться</div><div><b>sleep in</b> — поспать подольше</div>
+<div><b>switch off</b> — отключиться от дел, перестать думать о работе</div><div><b>get up to</b> — чем-либо заниматься (часто о планах/приключениях)</div>
+<div><b>make the most of</b> — использовать по максимуму</div><div><b>put a damper on</b> — омрачить, испортить</div>
+<div><b>brush it off</b> — не принимать близко к сердцу</div><div><b>make the best of</b> — извлечь максимум из неидеальной ситуации</div>
+<div><b>just what the doctor ordered</b> — именно то, что нужно</div><div><b>full-on</b> — очень насыщенный, напряжённый</div>
+<div><b>me time</b> — время для себя</div><div><b>stay put</b> — оставаться на месте, никуда не ехать</div>
+</div>
+
+<h2>2. Match the meaning</h2>
+<div class="task">
+<p>Соедините выражение с его значением. Выберите вариант в каждом списке.</p>
+<div id="match"></div>
+<button onclick="checkMatch()">Check answers</button><button class="secondary" onclick="resetMatch()">Reset</button><div id="matchFb" class="feedback"></div>
+</div>
+
+<h2>3. Choose the best expression</h2>
+<div class="task">
+<p>Выберите наиболее естественное выражение. В некоторых предложениях важен оттенок значения.</p>
+<div id="mcq"></div>
+<button onclick="checkMcq()">Check answers</button><button class="secondary" onclick="resetMcq()">Reset</button><div id="mcqFb" class="feedback"></div>
+</div>
+
+<h2>4. Complete the sentences</h2>
+<div class="task">
+<p>Вставьте выражение из банка в правильной форме. Иногда нужно изменить время или добавить окончание <i>-ing</i>. Используйте каждое выражение один раз.</p>
+<p class="small">Word bank: catch up on · get around to · whip up · put a damper on · play it by ear · sleep in · head out · brush it off · switch off · make the most of</p>
+<div id="gaps"></div>
+<button onclick="checkGaps()">Check answers</button><button class="secondary" onclick="resetGaps()">Reset</button><div id="gapsFb" class="feedback"></div>
+</div>
+
+<h2>5. Reading: The art of not overplanning</h2>
+<div class="task reading">
+<p>By Friday afternoon, Mia had already received three invitations, promised to help her sister move a bookshelf and made a mental list of everything she had been putting off. Her calendar looked <b>full-on</b>, but what she really wanted was to <b>kick back</b> and have some <b>me time</b>.</p>
+<p>“Let's not organise every minute,” her friend Alex suggested. “We can <b>play it by ear</b>. If the weather holds up, we could <b>head out</b> to the coast. If not, we'll <b>stay put</b> and <b>whip up</b> something for dinner.”</p>
+<p>Mia liked the sound of that. She was <b>looking forward to</b> seeing her friends, but she also needed to <b>catch up on</b> sleep and finally <b>get around to</b> sorting out the pile of paperwork on her desk. She decided to <b>make the most of</b> the free time rather than turn the weekend into another to-do list.</p>
+<p>On Saturday, heavy rain <b>put a damper on</b> their plans. Alex was disappointed for about five minutes, then <b>brushed it off</b>. “It's not the end of the world. A film marathon is <b>just what the doctor ordered</b>.” They ordered food, stayed in and managed to <b>switch off</b> completely. On Sunday, Mia <b>slept in</b>, went for a long walk and met another friend for coffee. When Monday came, she felt genuinely rested — and, surprisingly, she hadn't wasted the weekend at all.</p>
+<h3>Reading check</h3>
+<div id="readingQs"></div>
+<button onclick="checkReading()">Check answers</button><button class="secondary" onclick="resetReading()">Reset</button><div id="readingFb" class="feedback"></div>
+</div>
+
+<h2>6. Listening: A weekend that went off-script</h2>
+<div class="task">
+<div class="audio-box">
+<b>Listen to the story.</b>
+<p>Нажмите Play. Если голос не воспроизводится, проверьте настройки звука браузера. Можно прослушать запись дважды: сначала для общего смысла, затем для деталей.</p>
+<div class="options"><button onclick="speakAudio()">▶ Play audio</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="secondary" onclick="speakAudio(true)">↻ Play slower</button></div>
+<p class="small">Встроенное озвучивание использует голос, доступный в вашем браузере.</p>
+</div>
+<details><summary>Open transcript (после первого прослушивания)</summary>
+<p id="transcript" class="reading">I was supposed to have a quiet weekend, but things didn't exactly go to plan. On Friday, my colleague asked me to cover a shift, so I had to put my plans on hold. I wasn't thrilled, but I decided not to make a big deal out of it and just brush it off. By Saturday afternoon, I'd finished work and was ready to switch off. My partner suggested heading out for dinner, but we couldn't get a table anywhere. In the end, we stayed put, whipped up a quick meal and invited a couple of friends to hang out. We hadn't seen them in ages, so it was a great chance to catch up. On Sunday, I slept in and spent most of the day doing absolutely nothing. I still haven't got around to cleaning the flat, but honestly, I made the most of my free time. It was exactly what the doctor ordered.</p>
+</details>
+<h3>Listening comprehension</h3>
+<div id="listeningQs"></div>
+<button onclick="checkListening()">Check answers</button><button class="secondary" onclick="resetListening()">Reset</button><div id="listeningFb" class="feedback"></div>
+</div>
+
+<h2>7. Make it sound natural</h2>
+<div class="task">
+<p>Перефразируйте предложения, используя выражение в скобках. Смысл должен сохраниться. Напишите полный вариант.</p>
+<div class="q"><label>1. I want to spend time with my friends on Saturday. (hang out)</label><input id="rw1" type="text" placeholder="I ..."></div>
+<div class="q"><label>2. I haven't found the time to read that book yet. (get around to)</label><input id="rw2" type="text" placeholder="I ..."></div>
+<div class="q"><label>3. The bad weather almost ruined our plans. (put a damper on)</label><input id="rw3" type="text" placeholder="The bad weather ..."></div>
+<div class="q"><label>4. I need to finish all the work I've missed. (catch up on)</label><input id="rw4" type="text" placeholder="I need ..."></div>
+<div class="q"><label>5. Let's decide what to do when we know how we feel. (play it by ear)</label><input id="rw5" type="text" placeholder="Let's ..."></div>
+<p class="small">Эти ответы проверяются самостоятельно: сравните свои варианты с возможными ответами.</p>
+<details><summary>Show sample answers</summary>
+<ol><li>I want to hang out with my friends on Saturday.</li><li>I haven't got around to reading that book yet.</li><li>The bad weather put a damper on our plans.</li><li>I need to catch up on all the work I've missed.</li><li>Let's play it by ear.</li></ol>
+</details>
+</div>
+
+<h2>8. Your weekend: speak or write</h2>
+<div class="task">
+<p>Ответьте на вопросы полными предложениями. Используйте минимум <b>8 выражений</b> из Vocabulary bank. Постарайтесь не вставлять их механически — объясняйте причины, добавляйте детали и примеры.</p>
+<ol>
+<li>What are you most looking forward to this weekend?</li>
+<li>Will you make plans in advance or play it by ear?</li>
+<li>What would you love to get around to doing?</li>
+<li>What could put a damper on your plans?</li>
+<li>When was the last time you had a weekend that was just what the doctor ordered?</li>
+<li>How do you usually switch off after a busy week?</li>
+</ol>
+<textarea id="finalWriting" style="width:100%;min-height:150px;padding:12px;border:1px solid #b9c0c5;border-radius:7px;font:inherit" placeholder="Write your answers here..."></textarea>
+<button onclick="countWords()">Count words</button><span id="wordCount" class="small"></span>
+</div>
+<footer>Weekend Loading · Vocabulary practice · B1+–B2<br>Tip: после выполнения вернитесь к тексту и аудио и выпишите 5 выражений, которые хотите начать использовать в речи.</footer>
+</article></main>
+<script>
+const matchData=[
+["play it by ear","действовать по ситуации"],["whip up","быстро приготовить"],["get around to","наконец найти время"],["brush it off","не принимать близко к сердцу"],["put a damper on","омрачить планы/настроение"],["sleep in","поспать подольше"],["catch up on","наверстать накопившееся"],["stay put","никуда не выходить/оставаться на месте"]
+];
+const meanings=["наверстать накопившееся","быстро приготовить","поспать подольше","действовать по ситуации","никуда не выходить/оставаться на месте","омрачить планы/настроение","наконец найти время","не принимать близко к сердцу"];
+const mcqData=[
+["We haven't decided where to go yet. Let's ______ and see what the weather is like.","play it by ear",["brush it off","play it by ear","sleep in"]],
+["I finally ______ making that dentist's appointment.","got around to",["got around to","looked forward to","put a damper on"]],
+["The unexpected rain really ______ our picnic.","put a damper on",["made the most of","put a damper on","caught up on"]],
+["I don't fancy going out. I'd rather ______ and watch a film.","stay put",["head out","stay put","eat out"]],
+["After a stressful month, a quiet weekend was ______.","just what the doctor ordered",["full-on","just what the doctor ordered","a damper"]],
+["We invited some friends over and ______ a quick dinner.","whipped up",["slept in","whipped up","switched off"]],
+["I know the train was cancelled, but don't let it ruin your day. Just ______.","brush it off",["brush it off","catch up on","get up to"]]
+];
+const gapData=[
+["I have three episodes of that series to ______ this weekend.","catch up on"],
+["I still haven't ______ replying to those emails.","got around to"],
+["We can ______ and decide after lunch.","play it by ear"],
+["Let's ______ before it gets too late.","head out"],
+["I usually ______ on Sundays and get up around ten.","sleep in"],
+["The sudden storm ______ our outdoor plans.","put a damper on"],
+["Don't let one awkward moment ruin the evening. Just ______.","brush it off"],
+["I need a day off to ______ completely.","switch off"],
+["We had some vegetables and pasta, so I ______ a quick dinner.","whipped up"],
+["The weather is lovely, so let's ______ the sunshine.","make the most of"]
+];
+const readData=[
+["Why did Mia initially feel her weekend might be too busy?","She had several invitations and commitments.","She had to travel abroad.","She was working both days.",0],
+["What did Alex suggest doing?","Booking every activity in advance.","Playing it by ear.","Cancelling all their plans.",1],
+["What did Mia want to get around to?","Buying a new calendar.","Sorting out paperwork.","Learning to cook.",1],
+["What happened to their Saturday plans?","They were delayed by heavy rain.","Their friends forgot to come.","The restaurant was closed.",0],
+["How did Alex react to the change?","He got really angry.","He brushed it off and suggested a film marathon.","He went out alone.",1]
+];
+const listenData=[
+["Why did the speaker's original plans change?","A colleague asked them to cover a shift.","Their partner got ill.","The weather was terrible.",0],
+["What did the speaker do about the situation?","Made a complaint.","Brushed it off.","Cancelled the whole weekend.",1],
+["Why did they stay at home for dinner?","They couldn't get a table.","They had no money.","Their friends were late.",0],
+["Who did they invite over?","Their neighbours.","A colleague.","A couple of friends.",2],
+["What did the speaker not manage to do?","Catch up with friends.","Clean the flat.","Switch off.",1]
+];
+function renderSelectQuestions(id,data,kind){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="q"><label>${i+1}. ${q[0]}</label><select id="${kind}${i}"><option value="">Choose an answer</option>${(kind==="m"?q[2]:q.slice(1,4)).map((a,j)=>`<option value="${j}">${a}</option>`).join("")}</select></div>`).join("")}
+document.getElementById("match").innerHTML=matchData.map((x,i)=>`<div class="q"><label>${i+1}. ${x[0]}</label><select id="ma${i}"><option value="">Choose a meaning</option>${meanings.map((m,j)=>`<option value="${m}">${m}</option>`).join("")}</select></div>`).join("");
+renderSelectQuestions("mcq",mcqData,"m");
+document.getElementById("gaps").innerHTML=gapData.map((x,i)=>`<div class="q"><label>${i+1}. ${x[0]}</label><input id="g${i}" type="text" placeholder="Your answer"></div>`).join("");
+renderSelectQuestions("readingQs",readData,"r");
+renderSelectQuestions("listeningQs",listenData,"l");
+function feedback(id,score,total){let e=document.getElementById(id);e.textContent=`Your score: ${score}/${total}`;e.className="feedback "+(score===total?"good":"bad")}
+function checkMatch(){let s=0;matchData.forEach((x,i)=>{let e=document.getElementById("ma"+i);e.style.borderColor=e.value===x[1]?"#39834b":"#bd514a";if(e.value===x[1])s++});feedback("matchFb",s,matchData.length)}
+function resetMatch(){matchData.forEach((x,i)=>{let e=document.getElementById("ma"+i);e.value="";e.style.borderColor=""});document.getElementById("matchFb").textContent=""}
+function checkMcq(){let s=0;mcqData.forEach((q,i)=>{let e=document.getElementById("m"+i);e.style.borderColor=Number(e.value)===q[2].indexOf(q[1])?"#39834b":"#bd514a";if(Number(e.value)===q[2].indexOf(q[1]))s++});feedback("mcqFb",s,mcqData.length)}
+function resetMcq(){mcqData.forEach((q,i)=>{let e=document.getElementById("m"+i);e.value="";e.style.borderColor=""});document.getElementById("mcqFb").textContent=""}
+function norm(s){return s.toLowerCase().trim().replace(/[.,!?']/g,"").replace(/\s+/g," ")}
+function checkGaps(){let s=0;gapData.forEach((q,i)=>{let e=document.getElementById("g"+i);let ok=norm(e.value)===norm(q[1]);e.style.borderColor=ok?"#39834b":"#bd514a";if(ok)s++});feedback("gapsFb",s,gapData.length)}
+function resetGaps(){gapData.forEach((q,i)=>{let e=document.getElementById("g"+i);e.value="";e.style.borderColor=""});document.getElementById("gapsFb").textContent=""}
+function renderCheck(data,prefix,fb){let s=0;data.forEach((q,i)=>{let e=document.getElementById(prefix+i);let ok=Number(e.value)===q[4];e.style.borderColor=ok?"#39834b":"#bd514a";if(ok)s++});feedback(fb,s,data.length)}
+function checkReading(){renderCheck(readData,"r","readingFb")}function resetReading(){readData.forEach((q,i)=>{let e=document.getElementById("r"+i);e.value="";e.style.borderColor=""});document.getElementById("readingFb").textContent=""}
+function checkListening(){renderCheck(listenData,"l","listeningFb")}function resetListening(){listenData.forEach((q,i)=>{let e=document.getElementById("l"+i);e.value="";e.style.borderColor=""});document.getElementById("listeningFb").textContent=""}
+const audioText=document.getElementById("transcript").innerText;let utterance=null;
+function speakAudio(slow=false){if(!("speechSynthesis" in window)){alert("Speech synthesis is not available in this browser. Open the transcript instead.");return}window.speechSynthesis.cancel();utterance=new SpeechSynthesisUtterance(audioText);utterance.lang="en-GB";utterance.rate=slow?0.78:0.92;window.speechSynthesis.speak(utterance)}
+function stopAudio(){if("speechSynthesis" in window)window.speechSynthesis.cancel()}
+function countWords(){let t=document.getElementById("finalWriting").value.trim();let n=t?t.split(/\s+/).length:0;document.getElementById("wordCount").textContent=` ${n} words`}
+</script></body></html>
