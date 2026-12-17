@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vacaciones y recuerdos — Pretérito Indefinido A2</title>
+<style>
+:root{--ink:#29343a;--muted:#66747b;--paper:#fffdf9;--bg:#f1eee8;--blue:#e5eff0;--terra:#b86f55;--line:#e6dfd5;--green:#e2f1e5;--red:#f8e4df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 Arial,sans-serif}
+header{padding:36px 18px;text-align:center;background:linear-gradient(120deg,#e1ebeb,#f5e5dc)}
+header h1{font-size:clamp(27px,5vw,42px);margin:0 0 7px}header p{margin:0;color:#58666d}
+main{max-width:980px;margin:24px auto;padding:0 15px 55px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:17px 0;box-shadow:0 5px 16px #3331}
+h2{font-size:22px;margin:0 0 7px}h3{font-size:17px;margin:20px 0 8px}.sub{color:var(--muted);font-size:14px}
+.tag{display:inline-block;background:#edf2f2;border-radius:20px;padding:4px 10px;font-size:12px;margin:4px 4px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.tile{background:#f7f4ed;padding:13px;border-radius:11px}
+.task{padding:13px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+input[type=text],textarea,select{font:inherit;padding:9px;border:1px solid #c9d1d1;border-radius:8px;background:#fff;max-width:100%}
+input[type=text]{width:min(100%,390px)}textarea{width:100%;min-height:105px;resize:vertical}
+select{min-width:220px}
+button{border:0;border-radius:9px;padding:10px 15px;background:#344e59;color:white;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+button.light{background:#e8eff0;color:#344e59}
+.fb{display:none;padding:8px 10px;border-radius:8px;margin-top:7px;font-size:14px}.fb.good{display:block;background:var(--green)}.fb.bad{display:block;background:var(--red)}
+.audio{background:#eef3f1;padding:14px;border-radius:12px;margin:12px 0}.transcript{display:none;background:white;border-left:3px solid var(--terra);padding:12px;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left}th{background:#f1f3f1}
+.progress{height:8px;background:#e8e5de;border-radius:10px;overflow:hidden}.bar{height:100%;width:0;background:#769a8a}
+.small{font-size:13px;color:var(--muted)}.score{font-weight:bold;margin-left:8px}
+@media(max-width:620px){.card{padding:16px}select{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<header>
+<h1>Vacaciones, recuerdos y aventuras</h1>
+<p>Домашняя работа · Español A2 · Pretérito Indefinido</p>
+</header>
+<main>
+<section class="card">
+<h2>¡Hola! Tu misión</h2>
+<p>В этой домашней работе ты потренируешься рассказывать о прошедших путешествиях, хороших и плохих каникулах, неожиданных событиях и впечатлениях. Выполняй задания по порядку. После проверки увидишь правильный ответ и пояснение.</p>
+<div class="grid">
+<div class="tile"><b>1. Vocabulary</b><br>Лексика путешествий и отдыха</div>
+<div class="tile"><b>2. Grammar</b><br>Pretérito Indefinido: формы и употребление</div>
+<div class="tile"><b>3. Reading</b><br>История о поездке</div>
+<div class="tile"><b>4. Listening</b><br>Аудио с заданиями</div>
+<div class="tile"><b>5. Use of Spanish</b><br>Смешанная практика</div>
+<div class="tile"><b>6. Writing</b><br>Твоя история путешествия</div>
+</div>
+<p class="small">Всего 50 заданий с автоматической проверкой + письменная практика.</p>
+<div class="progress"><div class="bar" id="bar"></div></div><div class="small" id="progressText">Проверено заданий: 0 из 50</div>
+</section>
+
+<section class="card">
+<h2>1. Vocabulary — Holiday experiences</h2>
+<p class="sub">A. Соедини выражение с правильным значением. Выбери перевод.</p>
+<div id="vocab"></div><button onclick="checkSelect('vocab',vocab)">Проверить</button><button class="light" onclick="reset('vocab',vocab.length)">Сбросить</button><span class="score" id="vocabScore"></span>
+<h3>B. Completa las frases</h3>
+<p>Вставь подходящее выражение в правильной форме. Используй подсказку в скобках.</p>
+<div id="vocabFill"></div><button onclick="checkText('vocabFill',vocabFill)">Проверить</button><button class="light" onclick="reset('vocabFill',vocabFill.length)">Сбросить</button><span class="score" id="vocabFillScore"></span>
+</section>
+
+<section class="card">
+<h2>2. Grammar — Pretérito Indefinido</h2>
+<p class="sub">Поставь глаголы в скобках в Pretérito Indefinido. Обращай внимание на лицо и число.</p>
+<div id="regular"></div><button onclick="checkText('regular',regular)">Проверить</button><button class="light" onclick="reset('regular',regular.length)">Сбросить</button><span class="score" id="regularScore"></span>
+<h3>Verbos irregulares</h3>
+<div id="irregular"></div><button onclick="checkText('irregular',irregular)">Проверить</button><button class="light" onclick="reset('irregular',irregular.length)">Сбросить</button><span class="score" id="irregularScore"></span>
+<div class="tile"><b>Recuerda:</b> fui (ir/ser), hice (hacer), tuve (tener), estuve (estar), pude (poder), quise (querer), vine (venir), puse (poner), dije (decir), traje (traer).</div>
+</section>
+
+<section class="card">
+<h2>3. Reading — Unas vacaciones inesperadas</h2>
+<p class="sub">Прочитай историю и выполни задания. Все события описаны в Pretérito Indefinido.</p>
+<p>El verano pasado Clara viajó a Portugal con su hermano Pablo. Reservaron un apartamento pequeño cerca del centro de Lisboa. El primer día visitaron la ciudad, caminaron por las calles antiguas y probaron pasteles típicos.</p>
+<p>El segundo día decidieron ir a Sintra en tren. Salieron temprano, pero llegaron a la estación y descubrieron que perdieron el tren. Esperaron cuarenta minutos y compraron otros billetes. Cuando llegaron a Sintra, empezó a llover. No llevaron paraguas y se mojaron muchísimo.</p>
+<p>Primero se enfadaron, pero después encontraron una cafetería acogedora. Allí conocieron a una pareja de Argentina. Hablaron durante una hora y los argentinos les recomendaron un restaurante pequeño. Por la noche cenaron allí y probaron un plato delicioso.</p>
+<p>El último día Pablo perdió su cartera. Buscó en la mochila, volvió al apartamento y llamó al restaurante. Por suerte, un camarero encontró la cartera debajo de una mesa. Pablo volvió al restaurante y recuperó todas sus cosas.</p>
+<p>Al final, Clara y Pablo disfrutaron mucho del viaje. Tuvieron algunos problemas, pero conocieron a gente interesante y descubrieron lugares preciosos. ¡Clara decidió volver a Portugal!</p>
+<h3>A. Verdadero o falso</h3><div id="readingTF"></div><button onclick="checkTF()">Проверить</button><button class="light" onclick="resetTF()">Сбросить</button><span class="score" id="readingTFScore"></span>
+<h3>B. Responde a las preguntas</h3><div id="readingQs"></div><button onclick="checkSelect('readingQs',readingQs)">Проверить</button><button class="light" onclick="reset('readingQs',readingQs.length)">Сбросить</button><span class="score" id="readingQsScore"></span>
+<h3>C. Busca en el texto</h3>
+Найди в тексте формы Indefinido для глаголов: viajar, reservar, visitar, perder, esperar, empezar, conocer, recomendar, encontrar, decidir.
+</section>
+
+<section class="card">
+<h2>4. Listening — Un viaje con problemas</h2>
+<p class="sub">Нажми «Escuchar». Первый раз слушай без транскрипции. Затем ответь на вопросы. Озвучка использует испанский голос браузера, если он установлен.</p>
+<div class="audio">
+<b>Audio: El viaje de Sergio</b><br>
+<button onclick="playAudio()">▶ Escuchar</button><button class="light" onclick="stopAudio()">■ Parar</button><button class="light" onclick="toggle('transcript')">Показать / скрыть транскрипцию</button>
+<div class="transcript" id="transcript">El año pasado Sergio viajó a México con dos amigos. Primero visitaron Ciudad de México y probaron comida tradicional. Un día Sergio se levantó tarde y perdió el autobús. Sus amigos esperaron media hora, pero después decidieron ir al museo sin él. Sergio tomó un taxi y llegó al museo más tarde. Por la tarde todos fueron a un restaurante. Sergio pidió un plato muy picante y no pudo terminarlo. Al día siguiente alquilaron un coche y viajaron a una ciudad pequeña. Allí conocieron a una familia muy amable. La familia les recomendó una playa preciosa. El viaje no fue perfecto, pero Sergio lo pasó muy bien y sacó muchas fotos.</div>
+</div>
+<h3>A. Elige la respuesta correcta</h3><div id="listenQs"></div><button onclick="checkSelect('listenQs',listenQs)">Проверить</button><button class="light" onclick="reset('listenQs',listenQs.length)">Сбросить</button><span class="score" id="listenQsScore"></span>
+<h3>B. Completa con una palabra o forma verbal</h3><div id="listenFill"></div><button onclick="checkText('listenFill',listenFill)">Проверить</button><button class="light" onclick="reset('listenFill',listenFill.length)">Сбросить</button><span class="score" id="listenFillScore"></span>
+</section>
+
+<section class="card">
+<h2>5. Mixed practice — ¿Qué pasó?</h2>
+<p class="sub">Выбери или впиши подходящую форму. Здесь встречаются правильные и неправильные глаголы, а также лексика из урока.</p>
+<div id="mixed"></div><button onclick="checkText('mixed',mixed)">Проверить</button><button class="light" onclick="reset('mixed',mixed.length)">Сбросить</button><span class="score" id="mixedScore"></span>
+</section>
+
+<section class="card">
+<h2>6. Writing — Mi viaje inolvidable</h2>
+<p>Напиши 100–120 слов о лучшем или худшем путешествии. Можно рассказать реальную историю или придумать её.</p>
+<div class="tile"><b>Plan de escritura</b>
+<ol><li>¿Cuándo y adónde viajaste?</li><li>¿Con quién fuiste?</li><li>¿Dónde te alojaste?</li><li>¿Qué lugares visitaste y qué hiciste?</li><li>¿Qué comiste o probaste?</li><li>¿Tuviste algún problema? ¿Qué pasó?</li><li>¿Cómo terminó el viaje?</li><li>¿Qué recuerdas especialmente?</li></ol></div>
+<p><b>Используй:</b> минимум 10 глаголов в Pretérito Indefinido, 6 выражений из Vocabulary и связки <i>primero, después, luego, de repente, por suerte, al final</i>.</p>
+<textarea id="writing" placeholder="El verano pasado viajé a..."></textarea>
+<div class="small" id="wordCount">Слов: 0</div>
+<button class="light" onclick="countWords()">Посчитать слова</button>
+<p class="small">Перед отправкой проверь: окончания глаголов, акценты (viajé, visitó, comí), согласование и порядок событий.</p>
+</section>
+<div class="small" style="text-align:center">¡Buen trabajo! Cada viaje tiene una historia. ✈️</div>
+</main>
+<script>
+const vocab=[
+["alojarse en un hotel","останавливаться в отеле","to stay in a hotel"],
+["hacer turismo","осматривать достопримечательности","to go sightseeing"],
+["perder el tren","опоздать на поезд","to miss the train"],
+["quejarse de algo","жаловаться на что-то","to complain about something"],
+["sacar fotos","фотографировать","to take photos"],
+["alquilar un apartamento","арендовать апартаменты","to rent an apartment"],
+["probar la comida local","пробовать местную еду","to try local food"],
+["discutir con alguien","ссориться с кем-то","to argue with someone"],
+["volver a casa","вернуться домой","to return home"],
+["pasarlo bien","хорошо провести время","to have a good time"]
+];
+const vocabFill=[
+["En Lisboa nosotros ___ en un hotel pequeño. (alojarse)","nos alojamos","Alojarnos: nosotros — nos alojamos. В Indefinido форма совпадает с настоящим временем; контекст прошлого показывает время."],
+["Durante el viaje yo ___ muchas fotos. (sacar)","saqué","Sacar: yo — saqué. Перед e буква c меняется на qu."],
+["Mis amigos ___ un coche para visitar la isla. (alquilar)","alquilaron","Alquilar: ellos — alquilaron."],
+["Ayer nosotros ___ la comida local. (probar)","probamos","Probar: nosotros — probamos."],
+["Marta ___ del precio del hotel. (quejarse)","se quejó","Quejarse: ella — se quejó."],
+["El último día ___ a casa muy tarde. (volver, yo)","volví","Volver: yo — volví."],
+["Pablo ___ el tren y esperó una hora. (perder)","perdió","Perder: él — perdió."],
+["Durante las vacaciones ___ muy bien. (pasarlo, nosotros)","lo pasamos","Pasarlo bien: lo pasamos bien."],
+["Laura y Ana ___ en un apartamento. (alojarse)","se alojaron","Alojarse: ellas — se alojaron."],
+["¿___ la comida típica? (probar, tú)","probaste","Probar: tú — probaste."]
+];
+const regular=[
+["Ayer yo ___ (visitar) un museo interesante.","visité","Visitar, yo: -é."],
+["El verano pasado nosotros ___ (viajar) a España.","viajamos","Viajar, nosotros: -amos."],
+["Mis padres ___ (reservar) una habitación con vistas.","reservaron","Reservar, ellos: -aron."],
+["Tú ___ (comer) en un restaurante local.","comiste","Comer, tú: -iste."],
+["Laura ___ (abrir) la ventana del hotel.","abrió","Abrir, ella: -ió."],
+["Mis amigos ___ (beber) café en la plaza.","bebieron","Beber, ellos: -ieron."],
+["Yo ___ (buscar) mi pasaporte en la mochila.","busqué","Buscar: yo — busqué."],
+["Nosotros ___ (caminar) por el centro histórico.","caminamos","Caminar, nosotros: -amos."],
+["¿A qué hora ___ (llegar, tú) al aeropuerto?","llegaste","Llegar, tú: -aste."],
+["Ellas ___ (decidir) volver el domingo.","decidieron","Decidir, ellas: -ieron."]
+];
+const irregular=[
+["Yo ___ (tener) un problema con la reserva.","tuve","Tener: tuve."],
+["Nosotros ___ (ir) a una isla pequeña.","fuimos","Ir: fuimos."],
+["Mi hermana ___ (hacer) muchas fotos.","hizo","Hacer: hizo."],
+["Los turistas ___ (estar) en el museo dos horas.","estuvieron","Estar: estuvieron."],
+["¿Tú ___ (poder) encontrar el hotel?","pudiste","Poder: pudiste."],
+["Pablo ___ (venir) tarde a la estación.","vino","Venir: vino."],
+["Yo ___ (poner) el pasaporte en la maleta.","puse","Poner: puse."],
+["Ellos ___ (decir) la verdad.","dijeron","Decir: dijeron."],
+["Nosotras ___ (querer) visitar el castillo.","quisimos","Querer: quisimos."],
+["El camarero ___ (traer) la cuenta.","trajo","Traer: trajo."]
+];
+const readingTF=[
+["Clara viajó a Portugal con su hermano.","v","В тексте: viajó a Portugal con su hermano Pablo."],
+["El apartamento estuvo lejos del centro.","f","El apartamento estuvo cerca del centro de Lisboa."],
+["Clara y Pablo perdieron el tren a Sintra.","v","Llegaron a la estación y descubrieron que perdieron el tren."],
+["No llovió durante la excursión.","f","Cuando llegaron a Sintra, empezó a llover."],
+["Conocieron a una pareja de Argentina.","v","Hablaron con una pareja de Argentina en una cafetería."],
+["Pablo recuperó su cartera.","v","Un camarero encontró la cartera y Pablo la recuperó."],
+["Clara decidió no volver a Portugal.","f","Clara decidió volver a Portugal."]
+];
+const readingQs=[
+["¿Dónde reservaron el apartamento?","Cerca del centro de Lisboa","En la playa","En Sintra",0],
+["¿Cuánto esperaron el siguiente tren?","Diez minutos","Cuarenta minutos","Una hora",1],
+["¿Dónde encontraron una cafetería?","En Lisboa","En la estación","En Sintra",2],
+["¿Quién recomendó un restaurante?","Una pareja de Argentina","El camarero","El hermano de Clara",0],
+["¿Dónde perdió Pablo la cartera?","En el tren","En el restaurante","No se dice exactamente",2]
+];
+const listenQs=[
+["¿Adónde viajó Sergio?","A México","A Portugal","A Italia",0],
+["¿Con quién viajó?","Con su familia","Con dos amigos","Solo",1],
+["¿Qué perdió Sergio?","El pasaporte","El autobús","El tren",1],
+["¿Cómo llegó al museo?","En taxi","En tren","A pie",0],
+["¿Qué pidió en el restaurante?","Un plato muy picante","Una pizza","Una ensalada",0],
+["¿A quién conocieron en la ciudad pequeña?","A unos turistas","A una familia amable","A un guía",1]
+];
+const listenFill=[
+["Sergio ___ a México con dos amigos. (viajar)","viajó","Viajar, él: viajó."],
+["Primero ___ Ciudad de México. (visitar, ellos)","visitaron","Visitar, ellos: visitaron."],
+["Sergio ___ el autobús. (perder)","perdió","Perder, él: perdió."],
+["Sus amigos ___ media hora. (esperar)","esperaron","Esperar, ellos: esperaron."],
+["Sergio ___ un taxi. (tomar)","tomó","Tomar, él: tomó."],
+["La familia les ___ una playa preciosa. (recomendar)","recomendó","Recomendar, ella: recomendó."]
+];
+const mixed=[
+["El año pasado mis amigos ___ (ir) a Grecia.","fueron","Ir, ellos: fueron."],
+["Yo ___ (reservar) un hotel cerca de la playa.","reservé","Reservar, yo: reservé."],
+["Nosotros ___ (tener) un problema con el vuelo.","tuvimos","Tener, nosotros: tuvimos."],
+["Mi amiga ___ (ponerse) celosa durante la cena.","se puso","Ponerse: ella — se puso."],
+["Los turistas ___ (hacer) muchas fotos.","hicieron","Hacer, ellos: hicieron."],
+["Ayer tú ___ (perder) el tren.","perdiste","Perder, tú: perdiste."],
+["Al final nosotros ___ (volver) a casa.","volvimos","Volver, nosotros: volvimos."],
+["El camarero ___ (traer) la comida.","trajo","Traer, él: trajo."],
+["Yo ___ (conocer) a una pareja muy simpática.","conocí","Conocer, yo: conocí."],
+["Laura y Marta ___ (discutir) por el dinero.","discutieron","Discutir, ellas: discutieron."]
+];
+function norm(s){return s.toLowerCase().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[¿?¡!.,;:]/g,'').replace(/\s+/g,' ')}
+function renderSelect(id,arr,mode='vocab'){const root=document.getElementById(id);arr.forEach((q,i)=>{let d=document.createElement('div');d.className='task';let opts=mode==='vocab'?[q[1],q[2],'другое значение']:q.slice(1,4);let answer=mode==='vocab'?q[1]:q[q.length-1];d.innerHTML=`<b>${i+1}.</b> ${q[0]}<br><select id="${id}${i}"><option value="">Выбери ответ…</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select><div class="fb" id="${id}f${i}"></div>`;root.appendChild(d);});}
+function renderText(id,arr){const root=document.getElementById(id);arr.forEach((q,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<b>${i+1}.</b> ${q[0]}<br><input type="text" id="${id}${i}" placeholder="Escribe aquí…"><div class="fb" id="${id}f${i}"></div>`;root.appendChild(d);});}
+function renderTF(){let r=document.getElementById('readingTF');readingTF.forEach((q,i)=>{let d=document.createElement('div');d.className='task';d.innerHTML=`<b>${i+1}.</b> ${q[0]}<br><select id="tf${i}"><option value="">Elige…</option><option value="v">Verdadero</option><option value="f">Falso</option></select><div class="fb" id="tff${i}"></div>`;r.appendChild(d);})}
+function render(){renderSelect('vocab',vocab,'vocab');renderText('vocabFill',vocabFill);renderText('regular',regular);renderText('irregular',irregular);renderTF();renderSelect('readingQs',readingQs,'mc');renderSelect('listenQs',listenQs,'mc');renderText('listenFill',listenFill);renderText('mixed',mixed);}
+function checkText(id,arr){let n=0;arr.forEach((q,i)=>{let val=document.getElementById(id+i).value,fb=document.getElementById(id+'f'+i),ok=norm(val)===norm(q[1]);if(ok)n++;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=ok?'¡Correcto! ✓':`Правильный ответ: <b>${q[1]}</b><br>${q[2]}`;});document.getElementById(id+'Score').textContent=`${n}/${arr.length}`;updateProgress();}
+function checkSelect(id,arr){let n=0;arr.forEach((q,i)=>{let val=document.getElementById(id+i).value,fb=document.getElementById(id+'f'+i),correct=id==='vocab'?q[1]:q[q.length-1],ok=norm(val)===norm(correct);if(ok)n++;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=ok?'¡Correcto! ✓':`Правильный ответ: <b>${correct}</b>`;});document.getElementById(id+'Score').textContent=`${n}/${arr.length}`;updateProgress();}
+function checkTF(){let n=0;readingTF.forEach((q,i)=>{let val=document.getElementById('tf'+i).value,fb=document.getElementById('tff'+i),ok=val===q[1];if(ok)n++;fb.className='fb '+(ok?'good':'bad');fb.innerHTML=ok?'¡Correcto! ✓':`Правильный ответ: <b>${q[1]==='v'?'Verdadero':'Falso'}</b>. ${q[2]}`;});document.getElementById('readingTFScore').textContent=`${n}/${readingTF.length}`;updateProgress();}
+function reset(id,count){for(let i=0;i<count;i++){let e=document.getElementById(id+i),f=document.getElementById(id+'f'+i);if(e)e.value='';if(f){f.className='fb';f.textContent='';}}let s=document.getElementById(id+'Score');if(s)s.textContent='';updateProgress();}
+function resetTF(){for(let i=0;i<readingTF.length;i++){document.getElementById('tf'+i).value='';let f=document.getElementById('tff'+i);f.className='fb';f.textContent='';}document.getElementById('readingTFScore').textContent='';updateProgress();}
+function updateProgress(){let ids=[['vocab',vocab.length],['vocabFill',vocabFill.length],['regular',regular.length],['irregular',irregular.length],['readingTF',readingTF.length],['readingQs',readingQs.length],['listenQs',listenQs.length],['listenFill',listenFill.length],['mixed',mixed.length]];let done=0,total=0;ids.forEach(([id,n])=>{total+=n;for(let i=0;i<n;i++){let f=document.getElementById(id==='readingTF'?'tff'+i:id+'f'+i);if(f&&(f.classList.contains('good')||f.classList.contains('bad')))done++;}});document.getElementById('progressText').textContent=`Проверено заданий: ${done} из ${total}`;document.getElementById('bar').style.width=(done/total*100)+'%';}
+const audioText="El año pasado Sergio viajó a México con dos amigos. Primero visitaron Ciudad de México y probaron comida tradicional. Un día Sergio se levantó tarde y perdió el autobús. Sus amigos esperaron media hora, pero después decidieron ir al museo sin él. Sergio tomó un taxi y llegó al museo más tarde. Por la tarde todos fueron a un restaurante. Sergio pidió un plato muy picante y no pudo terminarlo. Al día siguiente alquilaron un coche y viajaron a una ciudad pequeña. Allí conocieron a una familia muy amable. La familia les recomendó una playa preciosa. El viaje no fue perfecto, pero Sergio lo pasó muy bien y sacó muchas fotos.";
+function playAudio(){stopAudio();if(!('speechSynthesis'in window)){alert('Este navegador no permite audio automático.');return}let u=new SpeechSynthesisUtterance(audioText);u.lang='es-ES';u.rate=.88;let v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('es'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function toggle(id){let e=document.getElementById(id);e.style.display=e.style.display==='block'?'none':'block'}
+function countWords(){let n=document.getElementById('writing').value.trim().split(/\s+/).filter(Boolean).length;document.getElementById('wordCount').textContent='Слов: '+(n===1?1:n)}
+document.getElementById('writing').addEventListener('input',countWords);
+render();
+</script>
+</body></html>
