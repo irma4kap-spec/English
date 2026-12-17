@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Routines — Interactive Homework</title>
+<style>
+:root{--ink:#243247;--muted:#66758a;--pink:#c7478d;--pink2:#f8e5f0;--blue:#287d9b;--blue2:#e5f3f7;--orange:#ed9a3d;--paper:#fffdfb;--line:#e6e8ed;--green:#25845d;--red:#bd4a4a}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#263d59,#287d9b);color:white;padding:34px 20px 28px}
+.wrap{max-width:980px;margin:auto;padding:0 18px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:12px;font-weight:bold;opacity:.8}
+h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.subtitle{max-width:700px;color:#eaf4f8}
+.progressbox{margin-top:22px;background:#ffffff25;border-radius:14px;padding:12px 15px}
+.progressline{height:9px;background:#ffffff55;border-radius:20px;overflow:hidden;margin-top:8px}
+#progress{height:100%;width:0;background:#ffd18d;transition:.3s}
+main{max-width:980px;margin:24px auto 60px;padding:0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 5px 20px #263d590a}
+.card h2{margin:0 0 6px;font-size:23px}.tag{display:inline-block;background:var(--pink2);color:#98346d;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-bottom:8px}
+.note{color:var(--muted);font-size:14px}.task{padding:14px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+label{display:block;font-weight:600;margin-bottom:7px}
+input[type=text],textarea,select{width:100%;max-width:620px;border:1.5px solid #ccd4df;border-radius:9px;padding:10px 12px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.inline{display:inline-block;width:150px!important;margin:3px 4px;vertical-align:middle}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:9px 0}
+.option{border:1px solid #dce2e9;border-radius:10px;padding:9px 11px;background:white;cursor:pointer}
+.option:hover{border-color:var(--blue);background:var(--blue2)}
+.option input{margin-right:7px}
+button{border:0;border-radius:10px;padding:10px 16px;font-weight:bold;cursor:pointer;font-size:14px}
+.check{background:var(--blue);color:white}.secondary{background:#edf1f5;color:var(--ink)}.reveal{background:var(--pink2);color:#913369}
+.feedback{margin-top:8px;font-size:14px;font-weight:bold}.correct{color:var(--green)}.wrong{color:var(--red)}
+.wordbank{background:#f3f6fa;border:1px dashed #cbd5e1;border-radius:10px;padding:10px 13px;margin:10px 0;color:#41536a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.audio{background:var(--blue2);border:1px dashed #86b8c8;padding:15px;border-radius:12px;margin:12px 0}
+.audio input{display:block;margin-top:9px;max-width:100%}.audio audio{width:100%;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#f4f6f9}
+.small{font-size:13px;color:var(--muted)}.score{font-size:18px;font-weight:bold;margin-left:10px}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:650px){.card{padding:17px}.two{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">Interactive homework · A1–A2</div>
+<h1>Daily Routines ⏰</h1>
+<div class="subtitle">Talk about your typical day, practise the Present Simple and learn how to manage your time.</div>
+<div class="progressbox"><div><strong>Your progress</strong> <span id="progressText">0% completed</span></div><div class="progressline"><div id="progress"></div></div></div>
+</div></header>
+<main>
+<section class="card">
+<span class="tag">1 · WARM-UP</span><h2>Your daily life</h2>
+<p class="note">Answer the questions in full sentences. Try to add details.</p>
+<div class="task"><label>1. What time do you usually get up?</label><input type="text" placeholder="I usually get up at..."></div>
+<div class="task"><label>2. What do you do first in the morning?</label><input type="text" placeholder="First, I..."></div>
+<div class="task"><label>3. What is your favourite time of day? Why?</label><input type="text" placeholder="My favourite time of day is..."></div>
+<div class="task"><label>4. Are you a morning person or a night owl?</label><input type="text" placeholder="I'm... because..."></div>
+<div class="task"><label>5. What do you do to relax?</label><input type="text" placeholder="I relax by..."></div>
+</section>
+
+<section class="card" data-section>
+<span class="tag">2 · VOCABULARY</span><h2>Daily routine collocations</h2>
+<p class="note">Choose the correct verb to complete each phrase.</p>
+<div class="wordbank"><b>Word bank:</b> brush · do · get · go · have · relax · take · watch</div>
+<div id="vocab"></div><button class="check" onclick="checkSelectGroup('vocab')">Check answers</button><span class="score" id="vocabScore"></span>
+</section>
+
+<section class="card" data-section>
+<span class="tag">3 · VOCABULARY IN CONTEXT</span><h2>Choose the correct option</h2>
+<div id="collocations"></div><button class="check" onclick="checkRadioGroup('collocations')">Check answers</button><span class="score" id="collocationsScore"></span>
+</section>
+
+<section class="card">
+<span class="tag">4 · SPEAKING PREP</span><h2>Guess the activity</h2>
+<p>Read the clues and type the daily routine activity.</p>
+<div id="riddles"></div><button class="check" onclick="checkTextGroup('riddles')">Check answers</button><span class="score" id="riddlesScore"></span>
+</section>
+
+<section class="card">
+<span class="tag">5 · LISTENING</span><h2>Vlog your day 🎧</h2>
+<p class="note">Добавь аудио 1.01. Прослушай дважды: сначала определи, кто такие Callum и Zara, затем выполни задания.</p>
+<div class="audio"><b>Audio 1.01 — Callum and Zara</b><div class="small">Выбери аудиофайл на своём устройстве. Он будет доступен в этом браузере на время работы страницы.</div><input type="file" accept="audio/*" onchange="loadAudio(this,'audio101')"><audio id="audio101" controls></audio></div>
+<div id="listening1"></div><button class="check" onclick="checkRadioGroup('listening1')">Check answers</button><span class="score" id="listening1Score"></span>
+</section>
+
+<section class="card" data-section>
+<span class="tag">6 · PRESENT SIMPLE</span><h2>Grammar: affirmative sentences</h2>
+<p>Complete the blog entry. Use the Present Simple affirmative form of the verbs in brackets.</p>
+<div class="wordbank"><b>Remember:</b> I / you / we / they + verb · he / she / it + verb-s / -es</div>
+<p><b>A typical school day in South Korea</b></p>
+<p>Hi guys! I <input class="inline" data-answer="want" placeholder="(want)"> to tell you about my cousin Eun-a. She's from South Korea and she <input class="inline" data-answer="goes" placeholder="(go)"> to a high school in Seoul. Every day, she <input class="inline" data-answer="gets" placeholder="(get)"> up at 6.30 a.m., then she <input class="inline" data-answer="takes" placeholder="(take)"> the bus to school at 7.30. Her school <input class="inline" data-answer="starts" placeholder="(start)"> at 8.00. In her lunch break, she <input class="inline" data-answer="relaxes" placeholder="(relax)"> and <input class="inline" data-answer="watches" placeholder="(watch)"> anime, but lots of students <input class="inline" data-answer="sleep" placeholder="(sleep)"> at their desks because they are very tired. Eun-a's school <input class="inline" data-answer="finishes" placeholder="(finish)"> at 4.30 p.m., but it isn't time to go home. She and her classmates <input class="inline" data-answer="clean" placeholder="(clean)"> the classroom floor, then they <input class="inline" data-answer="have" placeholder="(have)"> dinner. Eun-a <input class="inline" data-answer="does" placeholder="(do)"> her homework and <input class="inline" data-answer="studies" placeholder="(study)"> at school together with her classmates until 11 p.m. She and her friends <input class="inline" data-answer="go" placeholder="(go)"> to bed after 1 a.m. every night!</p>
+<button class="check" onclick="checkInline(this)">Check answers</button><span class="score"></span>
+</section>
+
+<section class="card" data-section>
+<span class="tag">7 · GRAMMAR CHECK</span><h2>Present Simple: choose the correct form</h2>
+<p class="note">Pay attention to the subject: I / you / we / they or he / she / it.</p>
+<div id="grammarChoice"></div><button class="check" onclick="checkRadioGroup('grammarChoice')">Check answers</button><span class="score" id="grammarChoiceScore"></span>
+</section>
+
+<section class="card" data-section>
+<span class="tag">8 · MY BLOG</span><h2>Complete the typical day</h2>
+<p class="note">Use the verbs from the box. Write the correct Present Simple form. Some verbs are used more than once in everyday English, but use each answer that fits the sentence.</p>
+<div class="wordbank">get up · have breakfast · brush · get dressed · go · take · watch · have · finish · do</div>
+<p>I <input class="inline" data-answer="get up" placeholder="1"> at 7.30 a.m. Then I <input class="inline" data-answer="have breakfast" placeholder="2"> and <input class="inline" data-answer="brush my teeth" placeholder="3">. My family and I <input class="inline" data-answer="have breakfast" placeholder="4"> together in the kitchen — I eat toast. Then my brother and I <input class="inline" data-answer="go to" placeholder="5"> school. We <input class="inline" data-answer="take" placeholder="6"> the bus because our school is fifteen kilometres away. On the bus, in the mornings, we relax and <input class="inline" data-answer="watch" placeholder="7"> videos on our phones. At school, we <input class="inline" data-answer="have" placeholder="8"> lessons until 3.30 p.m. and then we <input class="inline" data-answer="get" placeholder="9"> home at 3.45 p.m. My school friends and I often <input class="inline" data-answer="do" placeholder="10"> our homework on the bus before we get home.</p>
+<button class="check" onclick="checkInline(this)">Check answers</button><span class="score"></span>
+<p class="small">Подсказка: в этом задании есть варианты, где нужно вписать устойчивое словосочетание, а не только один глагол.</p>
+</section>
+
+<section class="card">
+<span class="tag">9 · LISTENING</span><h2>Listen and complete the blog 🎧</h2>
+<p class="note">Добавь аудио 1.02. Сначала заполни пропуски по смыслу, затем прослушай и проверь себя.</p>
+<div class="audio"><b>Audio 1.02 — My typical day</b><input type="file" accept="audio/*" onchange="loadAudio(this,'audio102')"><audio id="audio102" controls></audio></div>
+<div id="blogListen"></div><button class="check" onclick="checkTextGroup('blogListen')">Check answers</button><span class="score" id="blogListenScore"></span>
+</section>
+
+<section class="card">
+<span class="tag">10 · YOUR ROUTINE</span><h2>When do you do these things?</h2>
+<p>Tick the activities you do every day. Then write them in the correct column.</p>
+<div id="routineTicks" class="options"></div>
+<table><thead><tr><th>In the morning</th><th>In the afternoon / evening</th><th>At night</th></tr></thead><tbody><tr><td><textarea placeholder="I get up..."></textarea></td><td><textarea placeholder="I have lunch..."></textarea></td><td><textarea placeholder="I go to bed..."></textarea></td></tr></tbody></table>
+</section>
+
+<section class="card">
+<span class="tag">11 · MANAGING YOUR TIME</span><h2>How much time do you spend?</h2>
+<p>Complete the sentences with a time expression. Example: <i>I go to school for about five hours a day.</i></p>
+<div id="timeSpend"></div>
+<p><b>Compare:</b> Write two sentences about you and another person.</p>
+<textarea placeholder="I spend ... but my friend ..."></textarea>
+</section>
+
+<section class="card">
+<span class="tag">12 · LISTENING</span><h2>How to manage your time 🎧</h2>
+<p class="note">Добавь аудио 1.07. Listen and complete the tips using the words from the box.</p>
+<div class="audio"><b>Audio 1.07 — How to manage your time</b><input type="file" accept="audio/*" onchange="loadAudio(this,'audio107')"><audio id="audio107" controls></audio></div>
+<div class="wordbank">daily · homework · minutes · notes · routine · tasks · week</div>
+<div id="timeTips"></div><button class="check" onclick="checkTextGroup('timeTips')">Check answers</button><span class="score" id="timeTipsScore"></span>
+</section>
+
+<section class="card" data-section>
+<span class="tag">13 · GRAMMAR + VOCABULARY</span><h2>At, on or in?</h2>
+<p>Choose the correct preposition of time.</p>
+<div id="prepositions"></div><button class="check" onclick="checkRadioGroup('prepositions')">Check answers</button><span class="score" id="prepositionsScore"></span>
+</section>
+
+<section class="card">
+<span class="tag">14 · WRITING</span><h2>My typical day — your blog post</h2>
+<p>Write 8–10 sentences about your typical weekday. Use the prompts and try to include time expressions.</p>
+<div class="wordbank">get up · have breakfast · get dressed · go to work / school · have lunch · finish work · relax · do homework · go to bed · in the morning · in the afternoon · at night</div>
+<textarea id="writing" placeholder="Hi everyone! Let me tell you about my typical day..."></textarea>
+<div class="small" id="wordCount">0 words</div>
+<p><b>Self-check:</b></p>
+<label><input type="checkbox"> I used the Present Simple.</label>
+<label><input type="checkbox"> I used he/she + -s correctly (if needed).</label>
+<label><input type="checkbox"> I included at least three time expressions.</label>
+<label><input type="checkbox"> I checked spelling and punctuation.</label>
+</section>
+
+<section class="card">
+<h2>Homework completed? 🎉</h2>
+<p>Press the button to see your overall result for the automatically checked exercises.</p>
+<button class="check" onclick="showTotal()">Show my results</button> <button class="secondary" onclick="location.reload()">Reset homework</button>
+<div id="total" class="feedback"></div>
+</section>
+</main>
+<footer>Daily Routines · Interactive English Practice</footer>
+<script>
+const vocabData=[
+["go","home / to school / to bed",["go","have","take"]],
+["brush","my teeth / hair",["brush","watch","relax"]],
+["take","the bus",["take","do","get"]],
+["do","my homework",["do","have","go"]],
+["watch","TV / music videos",["watch","brush","take"]],
+["relax","with my sister",["relax","get","do"]],
+["get","up / dressed",["get","have","go"]],
+["have","a shower / breakfast / lunch / dinner / guitar lessons",["have","take","watch"]]
+];
+function renderSelect(id,data){document.getElementById(id).innerHTML=data.map((x,i)=>`<div class="task"><label>${i+1}. ${x[1]}</label><select data-answer="${x[0]}"><option value="">Choose a verb</option>${x[2].map(v=>`<option>${v}</option>`).join("")}</select><div class="feedback"></div></div>`).join("")}
+renderSelect("vocab",vocabData);
+const radioSets={
+collocations:[
+["Hi guys, I'm Zara!","Hi guys","Hello guys","Hey guy"],
+["Why not try something like this?","Why not","Why don't","What not"],
+["But don't worry about it — just do what's natural!","don't worry","not worry","doesn't worry"],
+["So congratulations — you're now a vlogger!","congratulations","well done","good luck"],
+["Lots of you want to know how we do it.","Lots","Much","Many of"],
+["And this is our awesome vlog.","awesome","awfully","awful"]
+],
+listening1:[
+["Zara and Callum are from...","London","Edinburgh"],
+["Their vlog is called Born in...","Scotland","the UK"],
+["They've got a ... vlog.","daily","weekly"],
+["Callum vlogs up to ... minutes every morning.","15","50"],
+["His lunch is at ...","12.30","1.30"],
+["Callum can play the ...","violin","guitar"],
+["In step 4, Callum makes a video in the ...","afternoon","evening"],
+["He finishes his video at ...","dinnertime","bedtime"]
+],
+grammarChoice:[
+["You and Alona ... the train to school.","take","takes"],
+["His sister ... to the same school as me.","goes","go"],
+["My friends ... dressed in the morning.","get","gets"],
+["I ... my homework after school.","do","does"],
+["My cousin and I ... music lessons together.","have","has"],
+["Paulo ... TV every evening.","watches","watch"]
+],
+prepositions:[
+["I get up ... 6.30 a.m.","at","on","in"],
+["My birthday is ... 8th June.","at","on","in"],
+["I relax ... the evening.","at","on","in"],
+["We go on holiday ... the summer.","at","on","in"],
+["The meeting is ... Monday.","at","on","in"],
+["I go to bed ... midnight.","at","on","in"],
+["She was born ... 2018.","at","on","in"],
+["I have lunch ... the afternoon.","at","on","in"]
+]
+};
+const correct={collocations:[0,0,0,0,0,0],listening1:[1,0,0,0,0,0,0,0],grammarChoice:[0,0,0,0,0,0],prepositions:[0,1,2,2,1,0,2,2]};
+function renderRadios(id,data){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="task"><label>${i+1}. ${q[0]}</label><div class="options">${q.slice(1).map((v,j)=>`<label class="option"><input type="radio" name="${id}_${i}" value="${j}">${v}</label>`).join("")}</div><div class="feedback"></div></div>`).join("")}
+Object.keys(radioSets).forEach(id=>renderRadios(id,radioSets[id]));
+const riddles=[
+["You do this when you wake up and leave your bed.","get up"],
+["You do this with a toothbrush.","brush your teeth"],
+["You do this when you travel to school on public transport.","take the bus"],
+["You do this when you study after lessons.","do homework"],
+["You do this when you want to sleep.","go to bed"]
+];
+document.getElementById("riddles").innerHTML=riddles.map((q,i)=>`<div class="task"><label>${i+1}. ${q[0]}</label><input type="text" data-answer="${q[1]}"><div class="feedback"></div></div>`).join("");
+const blogQs=[
+["What time do you usually ... up?","get"],
+["Then I ... breakfast.","have"],
+["I ... my teeth and brush my hair.","brush"],
+["My family and I ... breakfast together.","have"],
+["My brother and I ... to school.","go"],
+["We ... the bus.","take"],
+["We ... videos on our phones.","watch"],
+["At school, we ... lessons.","have"],
+["Then we ... home.","get"],
+["We ... our homework.","do"]
+];
+document.getElementById("blogListen").innerHTML=blogQs.map((q,i)=>`<div class="task"><label>${i+1}. ${q[0]}</label><input type="text" data-answer="${q[1]}"><div class="feedback"></div></div>`).join("");
+const activities=["get up","have breakfast","brush my teeth","take the bus","go to work / school","have lunch","do homework","watch TV","relax","have dinner","take a shower","go to bed"];
+document.getElementById("routineTicks").innerHTML=activities.map(a=>`<label class="option"><input type="checkbox">${a}</label>`).join("");
+const spends=["I go to school for ______ a day.","I do my homework for ______ a day.","I relax for ______ a day.","I watch TV / videos or play video games for ______ a day.","I spend time with friends for ______ a day.","I have a shower, brush my teeth and get dressed for ______ a day.","I help at home for ______ a day.","I eat for ______ a day."];
+document.getElementById("timeSpend").innerHTML=spends.map((q,i)=>`<div class="task"><label>${q}</label><input type="text" placeholder="e.g. two hours / 30 minutes"></div>`).join("");
+const tips=["Every Sunday, plan your ______.","Make a list of the important ______ you need to do.","Write down your ______ and deadlines.","Break big tasks into small ______.","Don't spend too many ______ on your phone.","Make time for your ______ every day."];
+document.getElementById("timeTips").innerHTML=tips.map((q,i)=>`<div class="task"><label>${i+1}. ${q}</label><input type="text" data-answer="${["week","tasks","homework","minutes","minutes","routine"][i]}"><div class="feedback"></div></div>`).join("");
+function norm(s){return (s||"").toLowerCase().trim().replace(/[.,!?]/g,"").replace(/\s+/g," ")}
+function checkSelectGroup(id){let els=[...document.querySelectorAll(`#${id} select`)],n=0;els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);e.nextElementSibling.textContent=ok?"✓ Correct":`✗ Correct answer: ${e.dataset.answer}`;e.nextElementSibling.className="feedback "+(ok?"correct":"wrong");if(ok)n++});document.getElementById(id+"Score").textContent=`${n}/${els.length}`}
+function checkRadioGroup(id){let qs=[...document.querySelectorAll(`#${id} .task`)],n=0;qs.forEach((q,i)=>{let chosen=q.querySelector("input:checked"),fb=q.querySelector(".feedback"),ok=chosen&&Number(chosen.value)===correct[id][i];fb.textContent=ok?"✓ Correct":`✗ Correct answer: ${radioSets[id][i][correct[id][i]+1]}`;fb.className="feedback "+(ok?"correct":"wrong");if(ok)n++});document.getElementById(id+"Score").textContent=`${n}/${qs.length}`}
+function checkTextGroup(id){let els=[...document.querySelectorAll(`#${id} input[data-answer]`)],n=0;els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);let fb=e.nextElementSibling;fb.textContent=ok?"✓ Correct":`✗ Suggested answer: ${e.dataset.answer}`;fb.className="feedback "+(ok?"correct":"wrong");if(ok)n++});document.getElementById(id+"Score").textContent=`${n}/${els.length}`}
+function checkInline(btn){let card=btn.closest(".card"),els=[...card.querySelectorAll("input[data-answer]")],n=0;els.forEach(e=>{let ok=norm(e.value)===norm(e.dataset.answer);e.style.borderColor=ok?"#25845d":"#bd4a4a";e.title=ok?"Correct":"Answer: "+e.dataset.answer;if(ok)n++});btn.nextElementSibling.textContent=`${n}/${els.length} correct`}
+function loadAudio(input,id){let f=input.files[0];if(f){let a=document.getElementById(id);a.src=URL.createObjectURL(f);a.style.display="block"}}
+function showTotal(){let scores=[...document.querySelectorAll(".score")].map(e=>{let m=e.textContent.match(/(\d+)\/(\d+)/);return m?[+m[1],+m[2]]:[0,0]}).filter(x=>x[1]);let got=scores.reduce((a,x)=>a+x[0],0),all=scores.reduce((a,x)=>a+x[1],0);document.getElementById("total").textContent=all?`You scored ${got} out of ${all} checked answers. Keep going!`:"Check some exercises first — your score will appear here."}
+document.getElementById("writing").addEventListener("input",e=>{let n=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;document.getElementById("wordCount").textContent=n+" words"});
+function updateProgress(){let fields=[...document.querySelectorAll("input[type=text],textarea,select,input[type=radio]:checked,input[type=checkbox]:checked")];let done=fields.filter(x=>x.value&&x.value.trim()).length;let total= Math.max(1,document.querySelectorAll("input[type=text],textarea,select").length+document.querySelectorAll(".options input[type=checkbox]").length);let p=Math.min(100,Math.round(done/total*100));document.getElementById("progress").style.width=p+"%";document.getElementById("progressText").textContent=p+"% completed"}
+document.addEventListener("input",updateProgress);document.addEventListener("change",updateProgress);
+</script>
+</body></html>
