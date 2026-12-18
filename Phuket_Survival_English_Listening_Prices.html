@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phuket Survival English — Listening & Prices</title>
+<style>
+:root{--ink:#24313b;--muted:#667782;--cream:#fbf8f1;--paper:#fffefa;--blue:#dcebf0;--terra:#d98568;--line:#e6e0d5;--green:#34745d;--red:#b64d43}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:#e5eff0;padding:34px 20px 28px;border-bottom:1px solid var(--line)}
+.wrap{max-width:900px;margin:auto;padding:0 18px}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:12px;color:#52717a;font-weight:bold}
+h1{font-size:clamp(28px,5vw,43px);line-height:1.08;margin:8px 0}
+h2{font-size:24px;margin:0 0 10px} h3{font-size:18px;margin:0 0 8px}
+.sub{color:#4d626a;max-width:650px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pill{background:#fffefa;border:1px solid #d5e0df;border-radius:20px;padding:5px 11px;font-size:12px}
+main{padding:24px 0 60px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 3px 12px #24313b08}
+.intro{background:#fff7e9;border-left:4px solid var(--terra);padding:13px 16px;border-radius:8px;margin:14px 0}
+.task{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:#8b6857;font-weight:bold;margin-bottom:5px}
+.controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:9px;padding:10px 15px;background:#315d69;color:white;font-weight:bold;cursor:pointer;font-size:14px}
+button.secondary{background:#e8eff0;color:#28434c}button.terra{background:var(--terra)}button:disabled{opacity:.45;cursor:not-allowed}
+select{padding:9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}
+.script{display:none;background:#f3f5f2;padding:14px;border-radius:10px;margin-top:12px}
+.script.show{display:block}.line{margin:5px 0}.speaker{font-weight:bold;color:#315d69}
+.question{padding:12px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+.options{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px}.options label{border:1px solid var(--line);border-radius:9px;padding:7px 10px;cursor:pointer;background:white}
+input[type=radio]{accent-color:#315d69}
+input[type=text],input[type=number]{padding:9px;border:1px solid #d8d2c8;border-radius:8px;width:130px;font-size:16px}
+.feedback{font-size:14px;font-weight:bold;margin-top:6px}.ok{color:var(--green)}.bad{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.product{border:1px solid var(--line);padding:12px;border-radius:10px;background:#fff}
+.price{font-weight:bold;color:#a45c45;float:right}
+.small{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:10px 0}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{background:#f2f4f1}
+.progress{height:8px;background:#e8e4dc;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#6b9b87;width:0%;transition:.2s}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){.card{padding:16px}button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Travel English · Phuket edition</div>
+<h1>How much is it? 💸</h1>
+<div class="sub">Market • 7-Eleven • Street food • Listening practice</div>
+<div class="meta"><span class="pill">A1–A1+</span><span class="pill">Teen survival English</span><span class="pill">Listen as many times as you need</span></div>
+</div></header>
+<main class="wrap">
+<section class="card">
+<h2>Before you start</h2>
+<p>Твоя задача — научиться понимать цены на слух, узнавать числа и спрашивать, сколько всё стоит. Не торопись: слушай столько раз, сколько нужно.</p>
+<div class="intro"><b>Как пользоваться аудио:</b> нажми <b>Play</b>. Можно выбрать медленную или обычную скорость, поставить на паузу и включить запись снова. Текст диалога откроется только после первого прослушивания.</div>
+<div class="small">Аудио озвучивается голосом английского языка, доступным в браузере. Для воспроизведения нужен включённый звук и поддержка Speech Synthesis.</div>
+</section>
+
+<section class="card" id="listen1">
+<div class="task">Listening 1 · At the fruit market</div>
+<h2>Fresh fruit, please! 🍍</h2>
+<p>Ты на рынке. Послушай разговор покупателя и продавца. Постарайся понять цены, не читая текст.</p>
+<div class="controls"><button onclick="play('market',0.78)">▶ Play slowly</button><button class="secondary" onclick="play('market',1)">▶ Play normal</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="terra" onclick="toggleScript('s1')">Show / hide script</button></div>
+<div class="script" id="s1">
+<div class="line"><span class="speaker">Seller:</span> Hello! Fresh fruit! What would you like?</div>
+<div class="line"><span class="speaker">Customer:</span> How much are the mangoes?</div>
+<div class="line"><span class="speaker">Seller:</span> They are 40 baht each.</div>
+<div class="line"><span class="speaker">Customer:</span> Can I have two mangoes, please?</div>
+<div class="line"><span class="speaker">Seller:</span> Sure. That's 80 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> And how much is a pineapple?</div>
+<div class="line"><span class="speaker">Seller:</span> It's 60 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> I'll take one pineapple, too. How much is everything?</div>
+<div class="line"><span class="speaker">Seller:</span> That's 140 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> Here you are. Thank you!</div>
+</div>
+<div class="question"><b>1. How much is one mango?</b><div class="options" data-q="m1"><label><input type="radio" name="m1" value="30"> 30 baht</label><label><input type="radio" name="m1" value="40"> 40 baht</label><label><input type="radio" name="m1" value="50"> 50 baht</label></div><div class="feedback" id="fm1"></div></div>
+<div class="question"><b>2. How much are two mangoes?</b><div class="options" data-q="m2"><label><input type="radio" name="m2" value="60"> 60 baht</label><label><input type="radio" name="m2" value="80"> 80 baht</label><label><input type="radio" name="m2" value="100"> 100 baht</label></div><div class="feedback" id="fm2"></div></div>
+<div class="question"><b>3. How much is the pineapple?</b><div class="options" data-q="m3"><label><input type="radio" name="m3" value="50"> 50 baht</label><label><input type="radio" name="m3" value="60"> 60 baht</label><label><input type="radio" name="m3" value="70"> 70 baht</label></div><div class="feedback" id="fm3"></div></div>
+<div class="question"><b>4. How much is everything?</b><div class="options" data-q="m4"><label><input type="radio" name="m4" value="120"> 120 baht</label><label><input type="radio" name="m4" value="140"> 140 baht</label><label><input type="radio" name="m4" value="160"> 160 baht</label></div><div class="feedback" id="fm4"></div></div>
+<button onclick="checkRadio(['m1','m2','m3','m4'],{m1:'40',m2:'80',m3:'60',m4:'140'})">Check answers</button>
+</section>
+
+<section class="card" id="listen2">
+<div class="task">Listening 2 · At 7-Eleven</div>
+<h2>A quick stop at 7-Eleven 🏪</h2>
+<p>Ты зашёл в магазин купить напитки и перекус. Слушай внимательно: здесь несколько товаров и итоговая сумма.</p>
+<div class="controls"><button onclick="play('seven',0.78)">▶ Play slowly</button><button class="secondary" onclick="play('seven',1)">▶ Play normal</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="terra" onclick="toggleScript('s2')">Show / hide script</button></div>
+<div class="script" id="s2">
+<div class="line"><span class="speaker">Cashier:</span> Hello! Are you ready?</div>
+<div class="line"><span class="speaker">Customer:</span> Yes. How much is this bottle of water?</div>
+<div class="line"><span class="speaker">Cashier:</span> It's 15 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> OK. And this orange juice?</div>
+<div class="line"><span class="speaker">Cashier:</span> That's 35 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> I'll take it. And how much are these crisps?</div>
+<div class="line"><span class="speaker">Cashier:</span> They are 20 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> Great. That's all.</div>
+<div class="line"><span class="speaker">Cashier:</span> That's 70 baht, please.</div>
+<div class="line"><span class="speaker">Customer:</span> Can I pay by card?</div>
+<div class="line"><span class="speaker">Cashier:</span> Yes, of course.</div>
+</div>
+<div class="grid">
+<div class="product">💧 Water <span class="price">15 ฿</span></div><div class="product">🧃 Orange juice <span class="price">35 ฿</span></div><div class="product">🥔 Crisps <span class="price">20 ฿</span></div>
+</div>
+<div class="question"><b>1. How much is the water?</b><div class="options"><label><input type="radio" name="s21" value="15"> 15 baht</label><label><input type="radio" name="s21" value="50"> 50 baht</label></div><div class="feedback" id="fs21"></div></div>
+<div class="question"><b>2. How much is the orange juice?</b><div class="options"><label><input type="radio" name="s22" value="25"> 25 baht</label><label><input type="radio" name="s22" value="35"> 35 baht</label><label><input type="radio" name="s22" value="45"> 45 baht</label></div><div class="feedback" id="fs22"></div></div>
+<div class="question"><b>3. How much are the crisps?</b><div class="options"><label><input type="radio" name="s23" value="20"> 20 baht</label><label><input type="radio" name="s23" value="30"> 30 baht</label><label><input type="radio" name="s23" value="40"> 40 baht</label></div><div class="feedback" id="fs23"></div></div>
+<div class="question"><b>4. What's the total?</b><div class="options"><label><input type="radio" name="s24" value="60"> 60 baht</label><label><input type="radio" name="s24" value="70"> 70 baht</label><label><input type="radio" name="s24" value="80"> 80 baht</label></div><div class="feedback" id="fs24"></div></div>
+<div class="question"><b>5. Can the customer pay by card?</b><div class="options"><label><input type="radio" name="s25" value="yes"> Yes</label><label><input type="radio" name="s25" value="no"> No</label></div><div class="feedback" id="fs25"></div></div>
+<button onclick="checkRadio(['s21','s22','s23','s24','s25'],{s21:'15',s22:'35',s23:'20',s24:'70',s25:'yes'})">Check answers</button>
+</section>
+
+<section class="card" id="listen3">
+<div class="task">Listening 3 · Street food market</div>
+<h2>Something tasty! 🍜</h2>
+<p>На этот раз покупатель берёт еду на ночном рынке. Запомни цены и количество.</p>
+<div class="controls"><button onclick="play('food',0.75)">▶ Play slowly</button><button class="secondary" onclick="play('food',1)">▶ Play normal</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="terra" onclick="toggleScript('s3')">Show / hide script</button></div>
+<div class="script" id="s3">
+<div class="line"><span class="speaker">Seller:</span> Hello! What would you like?</div>
+<div class="line"><span class="speaker">Customer:</span> Can I have one chicken satay, please?</div>
+<div class="line"><span class="speaker">Seller:</span> One portion is 50 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> OK. And one bottle of water?</div>
+<div class="line"><span class="speaker">Seller:</span> That's 15 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> How much is the mango sticky rice?</div>
+<div class="line"><span class="speaker">Seller:</span> It's 60 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> I'll have one, please. How much is everything?</div>
+<div class="line"><span class="speaker">Seller:</span> That's 125 baht.</div>
+<div class="line"><span class="speaker">Customer:</span> Here you are. Thank you!</div>
+</div>
+<div class="question"><b>1. How much is one chicken satay?</b><div class="options"><label><input type="radio" name="f1" value="40"> 40 baht</label><label><input type="radio" name="f1" value="50"> 50 baht</label><label><input type="radio" name="f1" value="60"> 60 baht</label></div><div class="feedback" id="ff1"></div></div>
+<div class="question"><b>2. How much is the water?</b><div class="options"><label><input type="radio" name="f2" value="10"> 10 baht</label><label><input type="radio" name="f2" value="15"> 15 baht</label><label><input type="radio" name="f2" value="20"> 20 baht</label></div><div class="feedback" id="ff2"></div></div>
+<div class="question"><b>3. How much is mango sticky rice?</b><div class="options"><label><input type="radio" name="f3" value="50"> 50 baht</label><label><input type="radio" name="f3" value="60"> 60 baht</label><label><input type="radio" name="f3" value="70"> 70 baht</label></div><div class="feedback" id="ff3"></div></div>
+<div class="question"><b>4. What's the total?</b><div class="options"><label><input type="radio" name="f4" value="115"> 115 baht</label><label><input type="radio" name="f4" value="125"> 125 baht</label><label><input type="radio" name="f4" value="135"> 135 baht</label></div><div class="feedback" id="ff4"></div></div>
+<button onclick="checkRadio(['f1','f2','f3','f4'],{f1:'50',f2:'15',f3:'60',f4:'125'})">Check answers</button>
+</section>
+
+<section class="card">
+<div class="task">Listening 4 · Number detective</div>
+<h2>Listen and type the price 🔢</h2>
+<p>Прослушай каждую цену и напиши число цифрами. Не смотри в подсказки — здесь тренируем именно восприятие чисел на слух.</p>
+<div class="intro">Подсказка: <b>thirteen</b> = 13, <b>thirty</b> = 30; <b>fifteen</b> = 15, <b>fifty</b> = 50; <b>fourteen</b> = 14, <b>forty</b> = 40.</div>
+<div id="numberTasks"></div>
+<button onclick="checkNumbers()">Check prices</button><div id="numberScore" class="feedback"></div>
+</section>
+
+<section class="card">
+<div class="task">Listening 5 · Real-life challenge</div>
+<h2>Three quick conversations</h2>
+<p>В каждом мини-диалоге услышишь итоговую сумму. Слушай, записывай и проверяй себя.</p>
+<div class="controls"><button onclick="play('challenge',0.8)">▶ Play all</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="terra" onclick="toggleScript('s5')">Show answers / script</button></div>
+<div class="script" id="s5">
+<p><b>1. Souvenir shop:</b> A key ring is 80 baht. A postcard is 20 baht. Total: 100 baht.</p>
+<p><b>2. 7-Eleven:</b> A sandwich is 45 baht. A bottle of water is 15 baht. Total: 60 baht.</p>
+<p><b>3. Fruit stall:</b> A coconut is 50 baht. A box of cut fruit is 40 baht. Total: 90 baht.</p>
+</div>
+<div class="grid">
+<div class="product"><b>1. Souvenir shop</b><br><span class="small">Write the total:</span><br><input type="number" id="c1" placeholder="baht"></div>
+<div class="product"><b>2. 7-Eleven</b><br><span class="small">Write the total:</span><br><input type="number" id="c2" placeholder="baht"></div>
+<div class="product"><b>3. Fruit stall</b><br><span class="small">Write the total:</span><br><input type="number" id="c3" placeholder="baht"></div>
+</div>
+<button onclick="checkChallenge()">Check totals</button><div id="challengeFeedback" class="feedback"></div>
+</section>
+
+<section class="card">
+<div class="task">Speaking · Your turn!</div>
+<h2>Now you are the customer</h2>
+<p>Прочитай ситуации и произнеси заказ вслух. Можно записать голосовое сообщение и прослушать себя.</p>
+<ol>
+<li>You are at a fruit market. Buy two mangoes and ask the total price.</li>
+<li>You are at 7-Eleven. Buy water, juice and crisps. Ask: “How much is everything?”</li>
+<li>You are at a night market. Buy chicken satay and mango sticky rice. Ask for the price.</li>
+<li>The cashier speaks too quickly. Ask them to repeat the price.</li>
+</ol>
+<div class="intro"><b>Useful phrases</b><br>
+How much is it? · How much are they? · How much is everything? · Can I have …, please? · Can I pay by card? · Sorry, can you repeat that, please? · Could you speak more slowly, please?
+</div>
+</section>
+<div class="card">
+<h2>My progress</h2><p class="small">Отметь задания, которые ты выполнил.</p>
+<label><input type="checkbox" class="done"> I listened to the fruit market dialogue.</label><br>
+<label><input type="checkbox" class="done"> I listened to the 7-Eleven dialogue.</label><br>
+<label><input type="checkbox" class="done"> I practised street food prices.</label><br>
+<label><input type="checkbox" class="done"> I wrote prices after listening.</label><br>
+<label><input type="checkbox" class="done"> I practised speaking out loud.</label>
+<div class="progress"><div class="bar" id="progressBar"></div></div><div id="progressText" class="small">0 of 5 completed</div>
+</div>
+</main>
+<footer>Phuket Survival English · Listen, repeat, and enjoy your trip! 🌴</footer>
+<script>
+const scripts={
+market:[['Seller','Hello! Fresh fruit! What would you like?'],['Customer','How much are the mangoes?'],['Seller','They are 40 baht each.'],['Customer','Can I have two mangoes, please?'],['Seller',"Sure. That's 80 baht."],['Customer','And how much is a pineapple?'],['Seller',"It's 60 baht."],['Customer',"I'll take one pineapple, too. How much is everything?"],['Seller',"That's 140 baht."],['Customer','Here you are. Thank you!']],
+seven:[['Cashier','Hello! Are you ready?'],['Customer','Yes. How much is this bottle of water?'],['Cashier',"It's 15 baht."],['Customer','OK. And this orange juice?'],['Cashier',"That's 35 baht."],['Customer',"I'll take it. And how much are these crisps?"],['Cashier','They are 20 baht.'],['Customer',"Great. That's all."],['Cashier',"That's 70 baht, please."],['Customer','Can I pay by card?'],['Cashier','Yes, of course.']],
+food:[['Seller','Hello! What would you like?'],['Customer','Can I have one chicken satay, please?'],['Seller','One portion is 50 baht.'],['Customer','OK. And one bottle of water?'],['Seller',"That's 15 baht."],['Customer','How much is the mango sticky rice?'],['Seller',"It's 60 baht."],['Customer',"I'll have one, please. How much is everything?"],['Seller',"That's 125 baht."],['Customer','Here you are. Thank you!']],
+challenge:[['Narrator','Conversation one. Souvenir shop. A key ring is 80 baht. A postcard is 20 baht. The total is 100 baht.'],['Narrator','Conversation two. Seven Eleven. A sandwich is 45 baht. A bottle of water is 15 baht. The total is 60 baht.'],['Narrator','Conversation three. Fruit stall. A coconut is 50 baht. A box of cut fruit is 40 baht. The total is 90 baht.']]
+};
+let utterances=[];
+function stopAudio(){if('speechSynthesis'in window) speechSynthesis.cancel();}
+function speakSequence(lines,rate){
+ stopAudio();
+ if(!('speechSynthesis'in window)){alert('Ваш браузер не поддерживает озвучивание. Попробуйте открыть файл в Chrome или Edge.');return;}
+ let i=0;
+ function next(){if(i>=lines.length)return;let u=new SpeechSynthesisUtterance(lines[i][1]);u.lang='en-GB';u.rate=rate;u.pitch=1;let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==='en-GB')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;u.onend=()=>{i++;setTimeout(next,250)};speechSynthesis.speak(u);}
+ next();
+}
+function play(key,rate){speakSequence(scripts[key],rate);}
+function toggleScript(id){document.getElementById(id).classList.toggle('show');}
+function checkRadio(names,answers){names.forEach(n=>{let chosen=document.querySelector('input[name="'+n+'"]:checked');let fb=document.getElementById('f'+n);if(!fb)return;let good=chosen&&chosen.value===answers[n];fb.textContent=good?'Correct! ✓':('Try again. Correct answer: '+answers[n]+(answers[n]==='yes'?'':' baht'));fb.className='feedback '+(good?'ok':'bad');});}
+const numberItems=[{price:15,words:'fifteen baht'},{price:30,words:'thirty baht'},{price:14,words:'fourteen baht'},{price:40,words:'forty baht'},{price:50,words:'fifty baht'},{price:13,words:'thirteen baht'},{price:80,words:'eighty baht'},{price:90,words:'ninety baht'}];
+const nt=document.getElementById('numberTasks');
+numberItems.forEach((x,i)=>{let d=document.createElement('div');d.className='question';d.innerHTML='<b>Price '+(i+1)+'</b> <button class="secondary" onclick="speakPrice('+i+',0.78)">▶ Listen</button> <input type="number" id="np'+i+'" placeholder="Number"> <span class="feedback" id="nf'+i+'"></span>';nt.appendChild(d);});
+function speakPrice(i,rate){speakSequence([['Voice',numberItems[i].words]],rate);}
+function checkNumbers(){let score=0;numberItems.forEach((x,i)=>{let v=document.getElementById('np'+i).value;let f=document.getElementById('nf'+i);let ok=Number(v)===x.price;if(ok)score++;f.textContent=ok?'✓':'Correct: '+x.price;f.className='feedback '+(ok?'ok':'bad');});document.getElementById('numberScore').textContent='Your score: '+score+'/'+numberItems.length;}
+function checkChallenge(){let vals=[100,60,90],score=0;vals.forEach((v,i)=>{let el=document.getElementById('c'+(i+1));if(Number(el.value)===v)score++;});document.getElementById('challengeFeedback').textContent='Your score: '+score+'/3. Correct totals: 100, 60 and 90 baht.';}
+function updateProgress(){let n=document.querySelectorAll('.done:checked').length;document.getElementById('progressBar').style.width=(n/5*100)+'%';document.getElementById('progressText').textContent=n+' of 5 completed';}
+document.querySelectorAll('.done').forEach(x=>x.addEventListener('change',updateProgress));
+</script>
+</body></html>
