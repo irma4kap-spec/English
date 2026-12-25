@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Subjects — Interactive Homework</title>
+<style>
+:root{--ink:#263342;--muted:#657386;--blue:#dceaf2;--terra:#c8795d;--cream:#fbf8f1;--line:#d9dedf;--green:#dff0e5;--red:#f8e2df}
+*{box-sizing:border-box}body{margin:0;background:#f1eee7;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+.wrap{max-width:980px;margin:28px auto;padding:0 16px 50px}.hero{background:var(--cream);padding:30px;border-radius:22px;border:1px solid var(--line);position:relative;overflow:hidden}
+.kicker{text-transform:uppercase;letter-spacing:2px;color:var(--terra);font-weight:bold;font-size:12px}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.08;margin:8px 0}.hero p{max-width:700px;color:var(--muted)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:var(--blue);padding:6px 12px;border-radius:20px;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav a{color:var(--ink);text-decoration:none;background:white;border:1px solid var(--line);border-radius:20px;padding:7px 12px;font-size:13px}
+section{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin:16px 0;scroll-margin-top:12px}
+h2{font-size:22px;margin:0 0 8px}h3{font-size:17px;margin:18px 0 8px}.sub{color:var(--muted);margin:0 0 16px}.subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.subject{background:var(--cream);border-radius:12px;padding:12px;border:1px solid #ebe5d9}.subject b{display:block}.subject span{font-size:14px;color:#526174}
+.item{padding:12px 0;border-bottom:1px solid #edf0f1}.item:last-child{border:0}.item label{display:block;font-weight:600;margin-bottom:6px}
+select,input[type=text],textarea{font:inherit;padding:9px 11px;border:1px solid #bfc9ce;border-radius:9px;background:#fff;color:var(--ink);max-width:100%}
+select{min-width:190px}input[type=text]{width:min(100%,520px)}textarea{width:100%;min-height:110px}
+button{border:0;background:var(--ink);color:white;padding:10px 15px;border-radius:10px;font-weight:bold;cursor:pointer;margin:6px 6px 6px 0}
+button.secondary{background:var(--blue);color:var(--ink)}button.terra{background:var(--terra)}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #e8c1ae;outline-offset:2px}
+.feedback{font-weight:bold;margin:8px 0;min-height:24px}.good{color:#267348}.bad{color:#b4483e}.answer{background:#f4f7f8;padding:10px;border-radius:9px;margin-top:8px;display:none}
+.reading{background:#f8f7f2;padding:16px;border-radius:12px}.audio-panel{background:#eef4f7;padding:15px;border-radius:12px}
+.small{font-size:13px;color:var(--muted)}.score{font-weight:bold;font-size:18px}.wordbank{background:#fff7ed;border:1px dashed #d6a17f;padding:12px;border-radius:10px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
+@media(max-width:600px){section{padding:17px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">Yura’s English practice · A1–A1+</div>
+<h1>School Subjects</h1>
+<p><b>What do we do in different lessons?</b> Revise 10 school subjects, learn useful verb + noun combinations, listen, read, write and check your answers.</p>
+<div class="pills"><span class="pill">10 subjects</span><span class="pill">Vocabulary</span><span class="pill">Listening</span><span class="pill">Reading</span><span class="pill">Speaking & writing</span></div>
+</header>
+<nav><a href="#vocab">Vocabulary</a><a href="#verbs">Choose a verb</a><a href="#sentences">Build sentences</a><a href="#translate">Translation</a><a href="#listening">Listening</a><a href="#reading">Reading</a><a href="#test">Final test</a><a href="#speaking">Speaking & writing</a></nav>
+
+<section id="vocab">
+<h2>1. School subjects — revise the words</h2><p class="sub">Read the subjects and remember what you do in each lesson.</p>
+<div class="subject-grid">
+<div class="subject"><b>Maths</b><span>solve equations · do calculations</span></div>
+<div class="subject"><b>English</b><span>learn new words · translate sentences · practise speaking</span></div>
+<div class="subject"><b>History</b><span>learn dates · study the past</span></div>
+<div class="subject"><b>Geography</b><span>study maps · find countries on a map</span></div>
+<div class="subject"><b>Biology</b><span>use a microscope · study animals and plants</span></div>
+<div class="subject"><b>Physics</b><span>measure temperature · solve problems</span></div>
+<div class="subject"><b>Chemistry</b><span>do experiments · mix chemicals</span></div>
+<div class="subject"><b>Art</b><span>paint pictures · make a poster</span></div>
+<div class="subject"><b>PE</b><span>do exercises · play basketball</span></div>
+<div class="subject"><b>IT / Computer Science</b><span>write code · create presentations</span></div>
+</div>
+<h3>Quick check: match the activity to the subject</h3>
+<div id="match-list"></div><button onclick="checkMatch()">Check answers</button><button class="secondary" onclick="resetMatch()">Try again</button><div id="match-feedback" class="feedback"></div>
+</section>
+
+<section id="verbs">
+<h2>2. Choose the correct verb</h2><p class="sub">Choose the verb that makes a natural combination.</p>
+<div id="verb-quiz"></div><button onclick="checkVerb()">Check answers</button><button class="secondary" onclick="resetVerb()">Reset</button><div id="verb-feedback" class="feedback"></div>
+</section>
+
+<section id="sentences">
+<h2>3. Build the sentences</h2><p class="sub">Put the words in the correct order. Use capital letters and full stops.</p>
+<div id="build-list"></div><button onclick="checkBuild()">Check answers</button><button class="secondary" onclick="showBuild()">Show answers</button><div id="build-feedback" class="feedback"></div>
+</section>
+
+<section id="translate">
+<h2>4. Translate into English</h2><p class="sub">Write the whole sentence in English. Check the model answer when you finish.</p>
+<div id="translate-list"></div><button onclick="checkTranslate()">Check answers</button><div id="translate-feedback" class="feedback"></div>
+</section>
+
+<section id="listening">
+<h2>5. Listening — A busy school day</h2><p class="sub">Listen twice. First, listen without reading. Then answer the questions.</p>
+<div class="audio-panel">
+<b>Audio player</b><p class="small">The audio is read aloud by your browser. Use headphones and choose a normal or slower speed.</p>
+<label for="speed">Speed: </label><select id="speed"><option value="0.85">Slow</option><option value="1" selected>Normal</option><option value="1.15">A little faster</option></select>
+<br><button class="terra" onclick="speakListening()">▶ Play audio</button><button class="secondary" onclick="stopAudio()">■ Stop</button><button class="secondary" onclick="toggleTranscript()">Show / hide transcript</button>
+<div id="transcript" class="answer"><p>On Monday, Ben has five lessons. First, he has Maths. He solves equations and does calculations. Then he has Biology. He looks at a leaf with a microscope and studies plants. After lunch, Ben has History. He learns about famous people and important dates. His fourth lesson is PE. He does exercises and plays basketball with his friends. His last lesson is IT. He uses a computer and creates a presentation about animals. Ben likes Biology and IT, but he thinks Maths is difficult.</p></div>
+</div>
+<h3>Answer the questions</h3>
+<div id="listen-questions"></div><button onclick="checkListen()">Check answers</button><div id="listen-feedback" class="feedback"></div>
+</section>
+
+<section id="reading">
+<h2>6. Reading — The school timetable</h2><p class="sub">Read the text and do the tasks.</p>
+<div class="reading"><p><b>Hi! I’m Alex.</b> My favourite day at school is Wednesday because I have interesting lessons. In the morning, I have Geography. We study maps and find different countries. Next, I have Chemistry. We do simple experiments and mix safe substances. It is fun!</p>
+<p>After the break, I have English. We learn new words and practise speaking. I sometimes make mistakes, but that’s OK. My last lesson is Art. I draw and paint pictures. I’m not very good at drawing people, but I love painting landscapes.</p>
+<p>I don’t really like Physics because some problems are difficult for me. I want to understand it better this year.</p></div>
+<h3>A. True or false?</h3><div id="reading-tf"></div><button onclick="checkReading()">Check answers</button><div id="reading-feedback" class="feedback"></div>
+<h3>B. Find the information</h3><div id="reading-detail"></div><button onclick="checkDetail()">Check answers</button><div id="detail-feedback" class="feedback"></div>
+</section>
+
+<section id="test">
+<h2>7. Final test</h2><p class="sub">A mixed review. Try to get at least 8 out of 10.</p>
+<div id="final-quiz"></div><button class="terra" onclick="checkFinal()">Check my result</button><button class="secondary" onclick="resetFinal()">Try again</button><div id="final-feedback" class="feedback score"></div>
+</section>
+
+<section id="speaking">
+<h2>8. Your turn — speaking & writing</h2>
+<h3>Speaking task</h3>
+<p>Talk for 45–60 seconds. Use the questions as a plan:</p>
+<ol><li>What are your favourite school subjects?</li><li>What do you do in these lessons?</li><li>Which subject is difficult for you? Why?</li><li>Which subject is useful in real life?</li><li>What new subject would you like to have at school?</li></ol>
+<div class="audio-panel"><button onclick="speakPrompt()">▶ Listen to the speaking questions</button><button class="secondary" onclick="stopAudio()">■ Stop</button></div>
+<h3>Writing task</h3><p>Write 6–8 sentences about your school subjects. Use at least <b>5 activity phrases</b> from this homework.</p>
+<textarea id="writing" placeholder="My favourite subject is..."></textarea><p id="writing-count" class="small">0 words</p>
+<button onclick="countWords()">Count words</button><button class="secondary" onclick="saveText()">Save my text on this device</button><div id="write-feedback" class="feedback"></div>
+<p class="small">Self-check: Did you use capital letters for school subjects? Did you use do / play / study / learn / use / solve correctly? Did you write full sentences?</p>
+</section>
+<footer>Keep practising — mistakes are part of learning. You’ve got this!</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function makeSelect(id,opts){return `<select id="${id}"><option value="">Choose...</option>${opts.map(x=>`<option>${x}</option>`).join('')}</select>`}
+const subjects=['Maths','English','History','Geography','Biology','Physics','Chemistry','Art','PE','IT / Computer Science'];
+const matches=[['solve equations','Maths'],['use a microscope','Biology'],['do experiments','Chemistry'],['study maps','Geography'],['learn dates','History'],['paint pictures','Art'],['play basketball','PE'],['write code','IT / Computer Science'],['measure temperature','Physics'],['practise speaking','English']];
+$('match-list').innerHTML=matches.map((m,i)=>`<div class="item"><label>${i+1}. ${m[0]}</label>${makeSelect('m'+i,subjects)}</div>`).join('');
+function checkMatch(){let n=0;matches.forEach((m,i)=>{if($('m'+i).value===m[1])n++});$('match-feedback').innerHTML=`${n} / 10 correct. ${n===10?'Excellent!': 'Check the activities you mixed up and try again.'}`;$('match-feedback').className='feedback '+(n===10?'good':'bad')}
+function resetMatch(){matches.forEach((_,i)=>$('m'+i).value='');$('match-feedback').textContent=''}
+const verbs=[
+['_____ experiments','do','make','play'],['_____ equations','solve','study','make'],['_____ a microscope','use','do','play'],['_____ basketball','play','make','solve'],['_____ new words','learn','do','use'],['_____ temperature','measure','paint','write'],['_____ a poster','make','solve','play'],['_____ code','write','do','mix'],['_____ maps','study','play','paint'],['_____ calculations','do','make','use']
+];
+$('verb-quiz').innerHTML=verbs.map((v,i)=>`<div class="item"><label>${i+1}. ${v[0]}</label>${makeSelect('v'+i,v.slice(1))}</div>`).join('');
+function checkVerb(){let n=0;verbs.forEach((v,i)=>{if($('v'+i).value===v[1])n++});$('verb-feedback').textContent=`Your score: ${n}/10`; $('verb-feedback').className='feedback '+(n>=8?'good':'bad')}
+function resetVerb(){verbs.forEach((_,i)=>$('v'+i).value='');$('verb-feedback').textContent=''}
+const builds=[['Maths / we / solve equations','We solve equations in Maths.'],['Biology / use / we / a microscope','We use a microscope in Biology.'],['experiments / Chemistry / do / in / they','They do experiments in Chemistry.'],['basketball / PE / play / in / we','We play basketball in PE.'],['code / IT / write / students / in','Students write code in IT.']];
+$('build-list').innerHTML=builds.map((b,i)=>`<div class="item"><label>${i+1}. ${b[0]}</label><input id="b${i}" type="text" placeholder="Write the sentence"><div id="ba${i}" class="answer">${b[1]}</div></div>`).join('');
+function norm(s){return s.toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim()}
+function checkBuild(){let n=0;builds.forEach((b,i)=>{let ok=norm($('b'+i).value)===norm(b[1]);if(ok)n++;$('ba'+i).style.display='block'});$('build-feedback').textContent=`${n}/${builds.length} sentences correct. Compare word order with the model answers.`;$('build-feedback').className='feedback '+(n===builds.length?'good':'bad')}
+function showBuild(){builds.forEach((b,i)=>{$('ba'+i).style.display='block'});}
+const translations=[['На химии мы проводим эксперименты.','We do experiments in Chemistry.'],['На биологии мы используем микроскоп.','We use a microscope in Biology.'],['На математике я решаю уравнения.','I solve equations in Maths.'],['На географии мы изучаем карты.','We study maps in Geography.'],['На физкультуре они играют в баскетбол.','They play basketball in PE.'],['На информатике она пишет код.','She writes code in IT.']];
+$('translate-list').innerHTML=translations.map((t,i)=>`<div class="item"><label>${i+1}. ${t[0]}</label><input id="t${i}" type="text" placeholder="Translate into English"><div id="ta${i}" class="answer">Model: ${t[1]}</div></div>`).join('');
+function checkTranslate(){translations.forEach((t,i)=>$('ta'+i).style.display='block');$('translate-feedback').textContent='Compare your sentences with the model answers. Check the subject + verb + activity word order.'}
+const listenQs=[['How many lessons does Ben have?',['4','5','6'],'5'],['What does Ben do in Biology?',['He uses a microscope.','He paints pictures.','He writes code.'],'He uses a microscope.'],['What does he do in History?',['He learns dates.','He plays basketball.','He mixes chemicals.'],'He learns dates.'],['Which lesson is after lunch?',['Maths','History','IT'],'History'],['What does Ben create in IT?',['A poster','A presentation','A map'],'A presentation']];
+$('listen-questions').innerHTML=listenQs.map((q,i)=>`<div class="item"><label>${i+1}. ${q[0]}</label>${makeSelect('l'+i,q[1])}</div>`).join('');
+function checkListen(){let n=0;listenQs.forEach((q,i)=>{if($('l'+i).value===q[2])n++});$('listen-feedback').textContent=`Listening score: ${n}/${listenQs.length}`;$('listen-feedback').className='feedback '+(n>=4?'good':'bad')}
+const tf=[['Alex’s favourite day is Wednesday.','True'],['They study countries in Chemistry.','False'],['They practise speaking in English.','True'],['Alex loves painting landscapes.','True'],['Physics is Alex’s favourite subject.','False']];
+$('reading-tf').innerHTML=tf.map((q,i)=>`<div class="item"><label>${i+1}. ${q[0]}</label>${makeSelect('r'+i,['True','False'])}</div>`).join('');
+function checkReading(){let n=0;tf.forEach((q,i)=>{if($('r'+i).value===q[1])n++});$('reading-feedback').textContent=`${n}/${tf.length} correct`;$('reading-feedback').className='feedback '+(n===tf.length?'good':'bad')}
+const details=[['What do they study in Geography?','maps'],['What do they do in Chemistry?','experiments'],['What do they practise in English?','speaking'],['What does Alex paint?','landscapes']];
+$('reading-detail').innerHTML=details.map((q,i)=>`<div class="item"><label>${i+1}. ${q[0]}</label><input id="d${i}" type="text" placeholder="One or two words"></div>`).join('');
+function checkDetail(){let n=0;details.forEach((q,i)=>{if(norm($('d'+i).value).includes(q[1]))n++});$('detail-feedback').textContent=`${n}/${details.length} correct. Answers: maps; experiments; speaking; landscapes.`;$('detail-feedback').className='feedback '+(n===4?'good':'bad')}
+const finalQs=[
+['We _____ experiments in Chemistry.',['do','make','play'],'do'],
+['You use a _____ in Biology.',['microscope','map','equation'],'microscope'],
+['In Maths, we _____ equations.',['solve','paint','mix'],'solve'],
+['In PE, students _____ sports.',['play','write','study'],'play'],
+['In Geography, we study _____.',['maps','dates','code'],'maps'],
+['In History, we learn _____.',['dates','temperature','chemicals'],'dates'],
+['Artists _____ pictures.',['paint','solve','measure'],'paint'],
+['In IT, we can _____ code.',['write','do','play'],'write'],
+['In Physics, we can _____ temperature.',['measure','make','learn'],'measure'],
+['In English, we _____ new words.',['learn','mix','create'],'learn']
+];
+$('final-quiz').innerHTML=finalQs.map((q,i)=>`<div class="item"><label>${i+1}. ${q[0]}</label>${makeSelect('f'+i,q[1])}</div>`).join('');
+function checkFinal(){let n=0;finalQs.forEach((q,i)=>{if($('f'+i).value===q[2])n++});$('final-feedback').textContent=`Your result: ${n}/10 — ${n>=9?'Brilliant work!':n>=7?'Good job! Review the mistakes.':'Keep practising. Read the vocabulary list and try again.'}`;$('final-feedback').className='feedback score '+(n>=7?'good':'bad')}
+function resetFinal(){finalQs.forEach((_,i)=>$('f'+i).value='');$('final-feedback').textContent=''}
+const listenText="On Monday, Ben has five lessons. First, he has Maths. He solves equations and does calculations. Then he has Biology. He looks at a leaf with a microscope and studies plants. After lunch, Ben has History. He learns about famous people and important dates. His fourth lesson is PE. He does exercises and plays basketball with his friends. His last lesson is IT. He uses a computer and creates a presentation about animals. Ben likes Biology and IT, but he thinks Maths is difficult.";
+function speak(text){if(!('speechSynthesis'in window)){alert('Speech playback is not supported in this browser.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=parseFloat($('speed')?.value||1);speechSynthesis.speak(u)}
+function speakListening(){speak(listenText)}function speakPrompt(){speak("What are your favourite school subjects? What do you do in these lessons? Which subject is difficult for you and why? Which subject is useful in real life? What new subject would you like to have at school?")}function stopAudio(){if('speechSynthesis'in window)speechSynthesis.cancel()}
+function toggleTranscript(){let e=$('transcript');e.style.display=e.style.display==='block'?'none':'block'}
+function countWords(){let n=$('writing').value.trim().split(/\s+/).filter(Boolean).length;$('writing-count').textContent=n+' words';$('write-feedback').textContent=n>=45?'Great! You have written a good-length text. Check the self-check list.':`You have ${n} words. Aim for about 45–70 words (6–8 sentences).`}
+function saveText(){let v=$('writing').value;if(!v.trim()){$('write-feedback').textContent='Write your text first.';return}try{localStorage.setItem('schoolSubjectsWriting',v);$('write-feedback').textContent='Your text has been saved in this browser.'}catch(e){$('write-feedback').textContent='Your browser does not allow saving here. Copy your text to keep it.'}}
+</script>
+</body></html>
