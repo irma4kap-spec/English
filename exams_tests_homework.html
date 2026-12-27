@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homework — Exams & Tests</title>
+<style>
+:root{--ink:#24313b;--muted:#66727c;--paper:#fbfaf7;--mint:#bfe8dc;--coral:#f3c1bd;--yellow:#f7e9a7;--line:#e6e2da;--blue:#dce9f5;--green:#26745e}
+*{box-sizing:border-box}body{margin:0;background:#f0eee9;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+.wrap{max-width:980px;margin:28px auto;padding:0 16px}.sheet{background:var(--paper);border-radius:18px;padding:34px;box-shadow:0 10px 35px #27313b12}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--green);font-size:12px;font-weight:700}
+h1{font-size:34px;line-height:1.15;margin:8px 0}h2{font-size:22px;margin:0 0 14px}
+.subtitle{color:var(--muted);margin:0}.tag{display:inline-block;background:var(--mint);padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;margin-top:12px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}section:last-child{border:0}
+.section-head{display:flex;gap:12px;align-items:flex-start}.num{flex:none;background:var(--yellow);border-radius:10px;padding:5px 10px;font-weight:bold}
+.instruction{color:var(--muted);margin:-4px 0 16px}
+.wordbank{background:#f4eee5;border-radius:12px;padding:14px 18px;margin:12px 0 18px}
+.wordbank strong{display:block;margin-bottom:6px}.wordbank span{display:inline-block;background:white;border-radius:6px;padding:4px 8px;margin:3px;font-size:14px}
+.q{margin:13px 0}.q label{display:block;margin-bottom:6px}.answer{width:100%;max-width:520px;border:1px solid #cfcac1;border-radius:8px;padding:10px 12px;font:inherit;background:white}
+textarea.answer{min-height:64px;resize:vertical}.options{display:flex;flex-wrap:wrap;gap:8px}.options label{background:white;border:1px solid var(--line);padding:7px 10px;border-radius:8px;cursor:pointer}
+button{border:0;border-radius:9px;padding:10px 15px;background:var(--ink);color:white;font-weight:700;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:var(--blue);color:var(--ink)}button:focus,input:focus,textarea:focus{outline:3px solid #a9d8ca;outline-offset:2px}
+.feedback{font-size:14px;margin-top:8px;color:var(--green);font-weight:bold}.muted{color:var(--muted);font-size:14px}
+.listening{background:#f2f6f7;border-radius:14px;padding:18px;margin:14px 0}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.transcript{display:none;background:white;border-left:4px solid var(--mint);padding:12px 15px;margin-top:12px;border-radius:7px}
+.transcript.show{display:block}.pill{font-size:12px;background:var(--coral);padding:3px 8px;border-radius:20px;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:12px 0}td,th{border:1px solid var(--line);padding:9px;text-align:left}th{background:#f3f0e9}
+.score{font-weight:bold;margin-top:10px}.small{font-size:13px;color:var(--muted)}
+footer{padding-top:22px;color:var(--muted);font-size:13px}
+@media(max-width:600px){.sheet{padding:20px}.wrap{margin:10px auto}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap"><main class="sheet">
+<header>
+ <div class="eyebrow">English • Homework</div>
+ <h1>Exams & Tests</h1>
+ <p class="subtitle">Vocabulary practice · Listening · Reading · Speaking</p>
+ <span class="tag">Take your time. You’ve got this!</span>
+</header>
+
+<section>
+ <div class="section-head"><span class="num">5</span><div><h2>Complete the sentences</h2><p class="instruction">Используй выражения из рамки. Впиши подходящее выражение в каждое предложение.</p></div></div>
+ <div class="wordbank"><strong>Word bank</strong>
+ <span>get a good mark</span><span>pass an exam</span><span>make mistakes</span><span>revise for a test</span><span>check my answers</span><span>take a test</span><span>study for an exam</span><span>get a high score</span></div>
+ <div id="fill1"></div><button onclick="checkFill()">Check answers</button><button class="secondary" onclick="showAnswers('fill1answers')">Show answers</button><div id="fill1feedback" class="feedback"></div>
+ <div id="fill1answers" class="transcript">1. study for an exam · 2. get a high score · 3. check my answers · 4. revise for a test · 5. take a test · 6. get a good mark · 7. make mistakes · 8. pass an exam</div>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">6</span><div><h2>Find and correct the mistakes</h2><p class="instruction">В каждом предложении одна ошибка в словосочетании. Перепиши предложение правильно.</p></div></div>
+ <div id="corrections"></div><button onclick="checkCorrections()">Check answers</button><div id="correctionFeedback" class="feedback"></div>
+ <div id="correctionAnswers" class="transcript"><ol>
+ <li>I <b>take</b> an exam every June.</li><li>She <b>gets</b> good marks.</li><li>He <b>makes</b> mistakes in tests.</li><li>We <b>study</b> for our History exam.</li><li>I want to <b>get</b> a high score.</li><li>Don't forget to <b>check</b> your answers.</li><li>I hope I <b>pass</b> the exam.</li><li>They <b>take</b> a test every Monday.</li></ol></div>
+ <button class="secondary" onclick="showAnswers('correctionAnswers')">Show answers</button>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">7</span><div><h2>Translate into English</h2><p class="instruction">Переведи, используя новую лексику. Старайся не пользоваться словарём.</p></div></div>
+ <div id="translations"></div><p class="muted">Когда закончишь, нажми «Show sample answers» и сравни свои варианты.</p>
+ <button class="secondary" onclick="showAnswers('translationAnswers')">Show sample answers</button>
+ <div id="translationAnswers" class="transcript"><ol>
+ <li>I have an English exam tomorrow.</li><li>I revise for a test every evening. / I study for a test every evening.</li><li>She always gets good marks.</li><li>I need to revise the new words.</li><li>Don't make mistakes!</li><li>Check your answers before you finish the test.</li><li>He wants to pass the exam.</li><li>My friend failed an exam last year.</li><li>We got the results yesterday.</li><li>I want to get a high score.</li><li>Are you studying for the exam?</li><li>How many points did you get?</li></ol></div>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">8</span><div><h2>Vocabulary in context — Exam situations</h2><p class="instruction">Прочитай ситуацию и выбери подходящее выражение.</p></div></div>
+ <div id="situations"></div><button onclick="checkSituations()">Check answers</button><div id="situationsFeedback" class="feedback"></div>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">9</span><div><h2>Speaking — Talk about exams</h2><p class="instruction">Ответь полными предложениями. Используй минимум два новых выражения в каждом ответе. Можно записать ключевые идеи.</p></div></div>
+ <div id="speaking"></div>
+ <p class="small">Speaking challenge: выбери два ответа и произнеси их вслух без чтения.</p>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">10</span><div><h2>Mini vocabulary test</h2><p class="instruction">Выбери правильный вариант. За каждый правильный ответ — 1 балл.</p></div></div>
+ <div id="quiz"></div><button onclick="checkQuiz()">Check my score</button><button class="secondary" onclick="resetQuiz()">Try again</button><div id="quizFeedback" class="score"></div>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">11</span><div><h2>Listening — The day before an exam</h2><p class="instruction">Аудирование: прослушай текст два раза. Сначала не смотри на вопросы и попробуй понять общий смысл. Затем выполни задания.</p></div></div>
+ <div class="listening">
+  <span class="pill">LISTENING 1</span>
+  <h3>A busy evening</h3>
+  <p>Нажми Play. Если голос звучит слишком быстро, выбери скорость 0.85×.</p>
+  <div class="player">
+   <button onclick="playListening(1)">▶ Play</button><button class="secondary" onclick="pauseSpeech()">Pause</button><button class="secondary" onclick="stopSpeech()">Stop</button>
+   <label class="small">Speed <select id="speed1"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option></select></label>
+  </div>
+  <p class="small">Совет: аудио озвучивается английским голосом, доступным в браузере или на устройстве.</p>
+ </div>
+ <h3>A. Choose the correct answer</h3><div id="listenMC"></div>
+ <h3>B. True or False?</h3><div id="listenTF"></div>
+ <button onclick="checkListening()">Check listening</button><div id="listeningFeedback" class="feedback"></div>
+ <button class="secondary" onclick="showAnswers('listeningTranscript')">Show transcript</button>
+ <div id="listeningTranscript" class="transcript"><b>Transcript</b><p>Tom has an English exam on Friday, so he is studying tonight. First, he reads his notes and revises new words. He usually studies alone, but today his friend Ben is helping him. Ben asks questions, and Tom tries to answer without looking at his notebook. Tom sometimes makes mistakes, but he doesn't get upset. He writes down difficult words and practises them again. Before he goes to bed, he checks his answers in a practice test. He hopes to get a good mark, but he knows that understanding English is more important than getting a perfect score. On Friday, he wants to stay calm, read every question carefully and check his answers before he finishes the exam.</p></div>
+</section>
+
+<section>
+ <div class="section-head"><span class="num">12</span><div><h2>Listening — During the exam</h2><p class="instruction">Прослушай короткий диалог. Определи, что советует учитель.</p></div></div>
+ <div class="listening">
+  <span class="pill">LISTENING 2</span><h3>One last piece of advice</h3>
+  <div class="player"><button onclick="playListening(2)">▶ Play</button><button class="secondary" onclick="pauseSpeech()">Pause</button><button class="secondary" onclick="stopSpeech()">Stop</button>
+   <label class="small">Speed <select id="speed2"><option value="0.85">0.85×</option><option value="1" selected>1×</option><option value="1.1">1.1×</option></select></label></div>
+ </div>
+ <div id="listen2"></div><button onclick="checkListening2()">Check answers</button><div id="listening2Feedback" class="feedback"></div>
+ <button class="secondary" onclick="showAnswers('listening2Transcript')">Show transcript</button>
+ <div id="listening2Transcript" class="transcript"><b>Transcript</b><p>Teacher: Remember, everyone, you have sixty minutes for the test. Read all the questions first. Student: What should I do if I don't know an answer? Teacher: Don't panic. Skip it and come back later. Student: Should I write long answers? Teacher: Only if the question asks you to. Be clear and don't rush. Leave five minutes at the end to check your answers. Student: And what if I make a mistake? Teacher: Just correct it neatly. Good luck!</p></div>
+</section>
+
+<footer>Учебная работа: Exams & Tests. Сначала выполни задания самостоятельно, затем проверь ответы. You can do it!</footer>
+</main></div>
+<script>
+const fillItems=[
+"I have an English exam tomorrow. I need to _____.",
+"She wants to _____ because she studies hard.",
+"Before I finish the test, I always _____.",
+"My brother has a test tomorrow, so he has to _____.",
+"We _____ in Maths every Friday.",
+"I hope I can _____ in English.",
+"He doesn't want to _____ in the exam.",
+"I hope to _____ at the end of the school year."
+];
+const fillAnswers=["study for an exam","get a high score","check my answers","revise for a test","take a test","get a good mark","make mistakes","pass an exam"];
+document.getElementById('fill1').innerHTML=fillItems.map((q,i)=>`<div class="q"><label>${i+1}. ${q}</label><input class="answer" id="f${i}" placeholder="Type the expression"></div>`).join('');
+function norm(s){return s.toLowerCase().trim().replace(/[.!?]/g,'').replace(/\s+/g,' ')}
+function checkFill(){let n=0;fillAnswers.forEach((a,i)=>{if(norm(document.getElementById('f'+i).value)===norm(a))n++});document.getElementById('fill1feedback').textContent=`Your result: ${n}/8. ${n===8?'Excellent!':'Check the answers and try again.'}`}
+const correctionPrompts=["I do an exam every June.","She makes good marks.","He takes mistakes in tests.","We learn for our History exam.","I want to make a high score.","Don't forget to revise your answers.","I hope I get the exam.","They do a test every Monday."];
+document.getElementById('corrections').innerHTML=correctionPrompts.map((q,i)=>`<div class="q"><label>${i+1}. ${q}</label><input class="answer" id="c${i}" placeholder="Write the corrected sentence"></div>`).join('');
+const correctionKeys=["i take an exam every june","she gets good marks","he makes mistakes in tests","we study for our history exam","i want to get a high score","don't forget to check your answers","i hope i pass the exam","they take a test every monday"];
+function checkCorrections(){let n=0;correctionKeys.forEach((a,i)=>{if(norm(document.getElementById('c'+i).value)===a)n++});document.getElementById('correctionFeedback').textContent=`Exact matches: ${n}/8. Compare with the sample corrections if your wording is different.`}
+const ru=["Завтра у меня экзамен по английскому.","Я готовлюсь к контрольной каждый вечер.","Она всегда получает хорошие оценки.","Мне нужно повторить новые слова.","Не делай ошибок!","Проверяй свои ответы перед окончанием теста.","Он хочет успешно сдать экзамен.","Мой друг провалил экзамен в прошлом году.","Мы получили результаты вчера.","Я хочу набрать высокий балл.","Ты готовишься к экзамену?","Сколько баллов ты набрал?"];
+document.getElementById('translations').innerHTML=ru.map((q,i)=>`<div class="q"><label>${i+1}. ${q}</label><textarea class="answer" placeholder="Your translation"></textarea></div>`).join('');
+const situations=[["You have an exam tomorrow. You read your notes and do exercises.","revise for an exam","make mistakes","get the results"],["You finish your test and read all your answers again.","check your answers","take a test","fail an exam"],["You get 95 points out of 100.","get a high score","make a mistake","study for an exam"],["You don't get enough points to succeed in the exam.","pass an exam","fail an exam","get a good mark"],["You study hard and get a very good result.","get a good mark","make mistakes","take notes"],["You write the wrong answer in a test.","make a mistake","get a high score","pass an exam"]];
+const sitCorrect=["revise for an exam","check your answers","get a high score","fail an exam","get a good mark","make a mistake"];
+document.getElementById('situations').innerHTML=situations.map((s,i)=>`<div class="q"><label><b>${String.fromCharCode(65+i)}.</b> ${s[0]}</label><div class="options">${s.slice(1).map(v=>`<label><input type="radio" name="s${i}" value="${v}"> ${v}</label>`).join('')}</div></div>`).join('');
+function checkSituations(){let n=0;sitCorrect.forEach((a,i)=>{if(document.querySelector(`input[name=s${i}]:checked`)?.value===a)n++});document.getElementById('situationsFeedback').textContent=`Your result: ${n}/6.`}
+const speakQs=["Are you good at taking tests?","How do you prepare for an exam?","Do you usually make mistakes?","Do you check your answers?","What mark do you usually get in English?","What do you do if you fail a test?","Do you prefer oral or written exams?","What is more important: to pass an exam or to get a high score?"];
+document.getElementById('speaking').innerHTML=speakQs.map((q,i)=>`<div class="q"><label>${i+1}. ${q}</label><textarea class="answer" placeholder="Write your ideas or keywords..."></textarea></div>`).join('');
+const quizData=[
+["Сдать экзамен успешно",["take an exam","pass an exam","fail an exam","make an exam"],1],
+["Делать ошибки",["do mistakes","take mistakes","make mistakes","get mistakes"],2],
+["Готовиться к контрольной (повторять материал)",["revise for a test","pass a test","get a test","make a test"],0],
+["Получить хорошую оценку",["make a good mark","take a good mark","get a good mark","do a good mark"],2],
+["Проверять ответы",["make your answers","check your answers","pass your answers","study your answers"],1],
+["Набрать высокий балл",["get a high score","make a high score","do a high score","pass a high score"],0],
+["Провалить экзамен",["miss an exam","make an exam","fail an exam","lose an exam"],2],
+["Писать контрольную",["make a test","take a test","get a test","pass a test"],1],
+["Получить результаты",["do the results","make the results","get the results","take the results"],2],
+["Учить новые слова",["learn new words","make new words","pass new words","check new words"],0]
+];
+document.getElementById('quiz').innerHTML=quizData.map((q,i)=>`<div class="q"><label><b>${i+1}. ${q[0]}</b></label><div class="options">${q[1].map((v,j)=>`<label><input type="radio" name="quiz${i}" value="${j}"> ${v}</label>`).join('')}</div></div>`).join('');
+function checkQuiz(){let n=0;quizData.forEach((q,i)=>{if(Number(document.querySelector(`input[name=quiz${i}]:checked`)?.value)===q[2])n++});document.getElementById('quizFeedback').textContent=`Your score: ${n}/10 ${n>=9?'— Excellent!':n>=7?'— Good job!':'— Revise the vocabulary and try again.'}`}
+function resetQuiz(){document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);document.getElementById('quizFeedback').textContent=''}
+const listenQs=[
+["Why is Tom studying tonight?",["He has an English exam on Friday.","He has a Maths test tomorrow.","He wants to help Ben."],0],
+["Who is helping Tom today?",["His teacher","His friend Ben","His sister"],1],
+["What does Tom do when he makes mistakes?",["He gets upset.","He stops studying.","He writes down difficult words and practises them."],2],
+["What does Tom do before bed?",["He checks his answers in a practice test.","He watches a film.","He learns a new grammar rule."],0]
+];
+document.getElementById('listenMC').innerHTML=listenQs.map((q,i)=>`<div class="q"><label>${i+1}. ${q[0]}</label><div class="options">${q[1].map((v,j)=>`<label><input type="radio" name="lm${i}" value="${j}"> ${v}</label>`).join('')}</div></div>`).join('');
+const tf=[["Tom usually studies with a friend.",false],["Ben asks Tom questions.",true],["Tom thinks a perfect score is the most important thing.",false],["Tom plans to check his answers during the exam.",true]];
+document.getElementById('listenTF').innerHTML=tf.map((q,i)=>`<div class="q"><label>${i+5}. ${q[0]}</label><div class="options"><label><input type="radio" name="ltf${i}" value="true"> True</label><label><input type="radio" name="ltf${i}" value="false"> False</label></div></div>`).join('');
+function checkListening(){let n=0;listenQs.forEach((q,i)=>{if(Number(document.querySelector(`input[name=lm${i}]:checked`)?.value)===q[2])n++});tf.forEach((q,i)=>{if(document.querySelector(`input[name=ltf${i}]:checked`)?.value===String(q[1]))n++});document.getElementById('listeningFeedback').textContent=`Your result: ${n}/8.`}
+const l2=[["How long do students have for the test?",["30 minutes","60 minutes","90 minutes"],1],["What should a student do if they don't know an answer?",["Panic","Leave the exam","Skip it and come back later"],2],["How much time should students leave to check answers?",["Five minutes","Ten minutes","Fifteen minutes"],0],["What should students do if they make a mistake?",["Use an eraser and start again","Correct it neatly","Ignore it"],1]];
+document.getElementById('listen2').innerHTML=l2.map((q,i)=>`<div class="q"><label>${i+1}. ${q[0]}</label><div class="options">${q[1].map((v,j)=>`<label><input type="radio" name="l2${i}" value="${j}"> ${v}</label>`).join('')}</div></div>`).join('');
+function checkListening2(){let n=0;l2.forEach((q,i)=>{if(Number(document.querySelector(`input[name=l2${i}]:checked`)?.value)===q[2])n++});document.getElementById('listening2Feedback').textContent=`Your result: ${n}/4.`}
+function showAnswers(id){document.getElementById(id).classList.toggle('show')}
+const scripts={
+1:"Tom has an English exam on Friday, so he is studying tonight. First, he reads his notes and revises new words. He usually studies alone, but today his friend Ben is helping him. Ben asks questions, and Tom tries to answer without looking at his notebook. Tom sometimes makes mistakes, but he doesn't get upset. He writes down difficult words and practises them again. Before he goes to bed, he checks his answers in a practice test. He hopes to get a good mark, but he knows that understanding English is more important than getting a perfect score. On Friday, he wants to stay calm, read every question carefully and check his answers before he finishes the exam.",
+2:"Teacher: Remember, everyone, you have sixty minutes for the test. Read all the questions first. Student: What should I do if I don't know an answer? Teacher: Don't panic. Skip it and come back later. Student: Should I write long answers? Teacher: Only if the question asks you to. Be clear and don't rush. Leave five minutes at the end to check your answers. Student: And what if I make a mistake? Teacher: Just correct it neatly. Good luck!"
+};
+function playListening(id){if(!('speechSynthesis' in window)){alert('Speech playback is not supported in this browser.');return}stopSpeech();let u=new SpeechSynthesisUtterance(scripts[id]);u.lang='en-GB';u.rate=Number(document.getElementById('speed'+id).value);let voices=speechSynthesis.getVoices();let v=voices.find(x=>x.lang==='en-GB')||voices.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function pauseSpeech(){if(window.speechSynthesis)speechSynthesis.pause()}
+function stopSpeech(){if(window.speechSynthesis)speechSynthesis.cancel()}
+</script>
+</body></html>
