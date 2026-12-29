@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>China Trip — Vocabulary & Skills Homework</title>
+<style>
+:root{--ink:#27313a;--muted:#66727d;--paper:#fbf8f2;--card:#fffefa;--blue:#dceaf3;--terra:#f1dfd5;--sage:#e5eadc;--lilac:#eee5f2;--line:#e6e0d7;--accent:#a85e45;--green:#47745b}
+*{box-sizing:border-box} body{margin:0;background:#f1eee8;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:24px 16px 70px}
+.hero{background:linear-gradient(135deg,#dceaf3,#f1dfd5);border-radius:24px;padding:34px 30px;margin-bottom:22px}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800;color:#655b57}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:12px 0}
+h2{font-size:25px;margin:0 0 12px} h3{font-size:19px;margin:0 0 10px}
+p{margin:8px 0} .sub{color:#4f5c66;max-width:700px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:#ffffffa8;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px #3a342a08}
+.sectionhead{display:flex;gap:12px;align-items:center;margin-bottom:14px}.num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:900;background:var(--blue);flex:none}
+.note{background:#f7f2e9;border-left:4px solid var(--accent);padding:12px 15px;border-radius:8px;margin:12px 0}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.word{background:#edf1f3;border:1px solid #dce2e5;border-radius:9px;padding:6px 10px;font-weight:650;font-size:14px}
+.q{padding:12px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}
+label{display:block;font-weight:600;margin-bottom:5px}.muted{color:var(--muted);font-size:14px}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1px solid #d5d9db;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+textarea{min-height:100px;resize:vertical}
+.options{display:grid;gap:7px;margin-top:7px}.options label{font-weight:450;display:flex;gap:8px;align-items:flex-start}
+button{border:0;border-radius:11px;padding:10px 16px;background:#344b5a;color:white;font:700 14px system-ui;cursor:pointer;margin:5px 6px 5px 0}
+button.secondary{background:#e8edf0;color:#344b5a}button.terra{background:#a85e45}
+.feedback{font-size:14px;font-weight:700;margin-top:7px;min-height:20px}.correct{color:var(--green)}.wrong{color:#a34838}
+details{margin-top:12px;background:#f6f4ef;border-radius:10px;padding:10px 13px}summary{cursor:pointer;font-weight:750}
+.audioBox{background:var(--blue);padding:16px;border-radius:14px;margin:12px 0}
+.progress{height:8px;background:#e5e1da;border-radius:9px;overflow:hidden;margin:12px 0}.bar{height:100%;background:#7894a4;width:0;transition:.3s}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:600px){.hero{padding:25px 20px}.card{padding:17px}.wrap{padding:14px 10px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Travel English · A2 · Homework 01</div>
+  <h1>CHINA<br>COUNTRY OF SURPRISES</h1>
+  <h2 style="font-size:22px;font-weight:650">＋ CHONGQING — WELCOME TO THE 8D CITY!</h2>
+  <p class="sub">Your English mission: get ready to explore China, find your way around Chongqing, order food, ask questions and talk about what you see.</p>
+  <div class="meta"><span class="pill">Vocabulary workout</span><span class="pill">Reading × 2</span><span class="pill">Listening × 2</span><span class="pill">Speaking & writing</span><span class="pill">A2</span></div>
+</header>
+
+<div class="card">
+<h2>Your mission</h2>
+<p>Complete the tasks in order. Try to answer in English and use the new words in your own sentences. Don't translate every sentence word for word — think like a traveller!</p>
+<div class="note"><b>Useful strategy:</b> First do the task without a dictionary. Then check the words you don't know and try again. The goal is not only to recognise vocabulary but also to use it.</div>
+<div class="progress"><div class="bar" id="progress"></div></div><p class="muted" id="progressText">Выполнено заданий: 0 из 12</p>
+</div>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">01</div><div><h2>Vocabulary check — Match the meanings</h2><div class="muted">Соедини английские слова с русскими значениями.</div></div></div>
+<div class="wordbank"><span class="word">steep</span><span class="word">crowded</span><span class="word">breathtaking</span><span class="word">riverside area</span><span class="word">monorail</span><span class="word">sightseeing</span><span class="word">souvenir</span><span class="word">entrance</span><span class="word">platform</span><span class="word">recommend</span><span class="word">landmark</span><span class="word">local</span></div>
+<div id="matchQs"></div><button onclick="checkMatch()">Check answers</button><div class="feedback" id="matchFb"></div>
+<details><summary>Показать ответы</summary><p>steep — крутой; crowded — многолюдный; breathtaking — захватывающий дух; riverside area — район у реки; monorail — монорельс; sightseeing — осмотр достопримечательностей; souvenir — сувенир; entrance — вход; platform — платформа; recommend — рекомендовать; landmark — известная достопримечательность/ориентир; local — местный.</p></details>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">02</div><div><h2>Build the collocations</h2><div class="muted">Выбери правильное продолжение. Обрати внимание на сочетания, которые нужно запомнить целиком.</div></div></div>
+<div id="collocationQs"></div><button onclick="checkCollocations()">Check answers</button><div class="feedback" id="collocationFb"></div>
+<details><summary>Ответы</summary><p>take photos; enjoy the view; buy a souvenir; ride the monorail; go sightseeing; ask for directions; try local food; get off the train; book a hotel; ask for a recommendation.</p></details>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">03</div><div><h2>Choose the right word</h2><div class="muted">Вставь подходящее слово из банка. Каждое слово используй один раз.</div></div></div>
+<div class="wordbank"><span class="word">crowded</span><span class="word">steep</span><span class="word">breathtaking</span><span class="word">platform</span><span class="word">entrance</span><span class="word">spicy</span><span class="word">mild</span><span class="word">broth</span><span class="word">souvenir</span><span class="word">recommend</span></div>
+<div id="gapQs"></div><button onclick="checkGaps()">Check answers</button><div class="feedback" id="gapFb"></div>
+<details><summary>Ответы</summary><p>1 steep; 2 crowded; 3 breathtaking; 4 entrance; 5 platform; 6 spicy; 7 mild; 8 broth; 9 souvenir; 10 recommend.</p></details>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">04</div><div><h2>Vocabulary in action — Fix the mistakes</h2><div class="muted">В каждом предложении есть одна ошибка в словосочетании или выборе слова. Перепиши правильно.</div></div></div>
+<div id="fixQs"></div>
+<details><summary>Возможные ответы</summary><ol><li>I'd like to take some photos.</li><li>The streets are very steep.</li><li>Let's go sightseeing tomorrow.</li><li>Could you tell me the way to Hongyadong?</li><li>I'd like to buy a souvenir.</li><li>Where do I get off the train?</li><li>The view is breathtaking.</li><li>Could you recommend a local restaurant?</li><li>I'd like to try local food.</li><li>Which platform does the train leave from?</li></ol></details>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">05</div><div><h2>Reading 1 — A city on many levels</h2><div class="muted">Прочитай текст о Чунцине. Затем выполни задания.</div></div></div>
+<h3>Welcome to Chongqing!</h3>
+<p>Chongqing is one of the most unusual cities in China. People sometimes call it the <b>8D City</b> because it has many levels. The city is built on hills, so some streets are very <b>steep</b>. You can walk up and down stairs, cross bridges and find roads above other roads. It is easy to get surprised here!</p>
+<p>One famous <b>landmark</b> is Liziba Station. A monorail train passes through a hole in a residential building. It looks incredible, and many tourists come here to take photos. Another popular <b>tourist attraction</b> is Hongyadong. It is especially beautiful at night, when the lights make the buildings look like something from a film.</p>
+<p>Chongqing is also famous for its rivers. The Yangtze River and the Jialing River meet here. You can walk around the <b>riverside area</b> and enjoy a <b>breathtaking view</b> of the city. However, popular places can be very <b>crowded</b>, especially in the evening.</p>
+<p>And what about food? Chongqing is famous for hot pot. It usually has a hot, spicy <b>broth</b>. You can add meat, mushrooms and vegetables. If you don't like spicy food, ask for a <b>mild</b> version. Don't forget to buy a small <b>souvenir</b> before you leave!</p>
+<div class="note"><b>Vocabulary focus:</b> built on hills · residential building · pass through · meet (rivers) · especially · broth · mild version.</div>
+<div id="reading1Qs"></div><button onclick="checkReading1()">Check answers</button><div class="feedback" id="reading1Fb"></div>
+<h3 style="margin-top:20px">Find words in the text</h3>
+<p>Найди в тексте английские выражения:</p>
+<ol><li>построен на холмах</li><li>проезжает сквозь здание</li><li>жилое здание</li><li>встречаются (о реках)</li><li>особенно красивый</li><li>неострая версия</li></ol>
+<textarea placeholder="Write the expressions here..."></textarea>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">06</div><div><h2>Reading 2 — My first evening in Chongqing</h2><div class="muted">Прочитай сообщение путешественницы и выполни задания.</div></div></div>
+<h3>Travel diary</h3>
+<p><i>Day 1 — 7:30 p.m.</i></p>
+<p>What a day! I arrived in Chongqing this afternoon. My hotel is in a busy area, not far from the river. First, I went sightseeing near Hongyadong. The streets were crowded, but the atmosphere was amazing. I took lots of photos and enjoyed the view from the bridge.</p>
+<p>Then I wanted to visit Liziba Station. I asked a local woman for directions. She told me to take Line 2 and get off at Liziba. It was easy! I watched the monorail pass through the building. It was even more interesting in real life than in the photos.</p>
+<p>After that, I was hungry, so I went to a small restaurant. The waiter recommended hot pot. I asked, “Is it very spicy?” He said the traditional broth was quite hot, but they could make a mild one for me. I tried beef, mushrooms and vegetables. Delicious!</p>
+<p>Before going back to the hotel, I bought a little souvenir. Tomorrow I want to explore more of the city. I hope the weather is good!</p>
+<div id="reading2Qs"></div><button onclick="checkReading2()">Check answers</button><div class="feedback" id="reading2Fb"></div>
+<div class="q"><label>Retell the diary in 5–7 sentences. Use at least 6 words from the vocabulary list.</label><textarea placeholder="First, she arrived in Chongqing..."></textarea></div>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">07</div><div><h2>Listening 1 — Finding Liziba Station</h2><div class="muted">Прослушай диалог. Первый раз — без текста. Второй раз — чтобы проверить детали.</div></div></div>
+<div class="audioBox">
+<b>Audio player</b><p class="muted">Нажми Play. Если голос не звучит, попробуй открыть домашку в Chrome или Edge и нажать ещё раз.</p>
+<button onclick="speak('Hello. Excuse me, how can I get to Liziba Station?\\nYou can take the metro. Go to the nearest station and take Line 2.\\nLine 2. Thank you. Where should I get off?\\nGet off at Liziba Station. It is a famous tourist attraction. The monorail passes through a building there.\\nThat sounds amazing! Is it far from here?\\nNo, it is about fifteen minutes by metro.\\nGreat. Thank you for your help!\\nYou are welcome.')">▶ Play listening</button>
+<button class="secondary" onclick="speechSynthesis.cancel()">■ Stop</button>
+<button class="secondary" onclick="toggleScript('script1')">Show / hide transcript</button>
+<div id="script1" style="display:none;background:#fffefa;padding:12px;border-radius:10px;margin-top:10px"><p><b>Tourist:</b> Hello. Excuse me, how can I get to Liziba Station?</p><p><b>Local:</b> You can take the metro. Go to the nearest station and take Line 2.</p><p><b>Tourist:</b> Line 2. Thank you. Where should I get off?</p><p><b>Local:</b> Get off at Liziba Station. It is a famous tourist attraction. The monorail passes through a building there.</p><p><b>Tourist:</b> That sounds amazing! Is it far from here?</p><p><b>Local:</b> No, it is about fifteen minutes by metro.</p><p><b>Tourist:</b> Great. Thank you for your help!</p><p><b>Local:</b> You are welcome.</p></div>
+</div>
+<div id="listening1Qs"></div><button onclick="checkListening1()">Check answers</button><div class="feedback" id="listening1Fb"></div>
+<div class="q"><label>Listen again and complete the phrases:</label>
+<ol><li>How can I get to __________?</li><li>Take __________ 2.</li><li>Where should I __________?</li><li>Thank you for your __________.</li></ol>
+<textarea placeholder="Write the missing words..."></textarea></div>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">08</div><div><h2>Listening 2 — At a hot pot restaurant</h2><div class="muted">Прослушай разговор туриста и официанта. Ответь на вопросы.</div></div></div>
+<div class="audioBox">
+<b>Audio player</b><p class="muted">Совет: сначала прослушай весь диалог, не останавливая. Затем прослушай ещё раз и запиши детали.</p>
+<button onclick="speak('Good evening. A table for one, please.\\nOf course. Would you like to try our Chongqing hot pot?\\nYes, please. Is it very spicy?\\nThe traditional broth is very spicy. But we can make a mild version.\\nThat would be great. What do you recommend?\\nI recommend beef, mushrooms and vegetables.\\nPerfect. Can I have some water too, please?\\nOf course. Enjoy your meal!')">▶ Play listening</button>
+<button class="secondary" onclick="speechSynthesis.cancel()">■ Stop</button>
+<button class="secondary" onclick="toggleScript('script2')">Show / hide transcript</button>
+<div id="script2" style="display:none;background:#fffefa;padding:12px;border-radius:10px;margin-top:10px"><p><b>Tourist:</b> Good evening. A table for one, please.</p><p><b>Waiter:</b> Of course. Would you like to try our Chongqing hot pot?</p><p><b>Tourist:</b> Yes, please. Is it very spicy?</p><p><b>Waiter:</b> The traditional broth is very spicy. But we can make a mild version.</p><p><b>Tourist:</b> That would be great. What do you recommend?</p><p><b>Waiter:</b> I recommend beef, mushrooms and vegetables.</p><p><b>Tourist:</b> Perfect. Can I have some water too, please?</p><p><b>Waiter:</b> Of course. Enjoy your meal!</p></div>
+</div>
+<div id="listening2Qs"></div><button onclick="checkListening2()">Check answers</button><div class="feedback" id="listening2Fb"></div>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">09</div><div><h2>Translation — Think like a traveller</h2><div class="muted">Переведи на английский. Старайся использовать изученные выражения, а не дословный перевод.</div></div></div>
+<div id="translationQs"></div>
+<details><summary>Возможные ответы</summary><ol><li>I'd like to go sightseeing today.</li><li>Could you tell me how to get to Hongyadong?</li><li>Where is the entrance to the metro station?</li><li>Which platform does the train leave from?</li><li>I'd like to take some photos of the city.</li><li>Could you recommend a local restaurant?</li><li>Is there a mild version?</li><li>I'd like to try the local food.</li><li>The streets are very steep here.</li><li>The view is absolutely breathtaking.</li></ol></details>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">10</div><div><h2>Choose your response — Real travel situations</h2><div class="muted">Выбери наиболее естественный ответ в каждой ситуации.</div></div></div>
+<div id="situationsQs"></div><button onclick="checkSituations()">Check answers</button><div class="feedback" id="situationsFb"></div>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">11</div><div><h2>Make it personal — About your China trip</h2><div class="muted">Ответь полными предложениями. Используй минимум 8 слов из изученной лексики.</div></div></div>
+<div id="personalQs"></div>
+<div class="note"><b>Vocabulary checklist:</b> steep · crowded · breathtaking · riverside area · monorail · sightseeing · souvenir · entrance · platform · recommend · landmark · local · spicy · mild · broth</div>
+</section>
+
+<section class="card" data-task>
+<div class="sectionhead"><div class="num">12</div><div><h2>Final writing task — My first day in Chongqing</h2><div class="muted">Напиши небольшой travel diary (100–130 слов). Представь, что ты уже провела первый день в Чунцине.</div></div></div>
+<p>Включи в текст:</p>
+<ul><li>Where you went and what you saw.</li><li>How you travelled around the city.</li><li>What the streets and views were like.</li><li>What you ate and whether it was spicy.</li><li>What you enjoyed most.</li></ul>
+<textarea style="min-height:190px" placeholder="My first day in Chongqing was..."></textarea>
+<p class="muted">Перед отправкой проверь: 100–130 слов, Past Simple для событий, минимум 10 слов/выражений из лексики уроков.</p>
+</section>
+
+<div class="card">
+<h2>Mission complete?</h2>
+<p>Отметь, что получилось. Если какой-то пункт пока сложный — вернись к соответствующему упражнению.</p>
+<div class="options">
+<label><input type="checkbox"> I can describe Chongqing and its attractions.</label>
+<label><input type="checkbox"> I can ask for directions and understand simple instructions.</label>
+<label><input type="checkbox"> I can talk about transport and stations.</label>
+<label><input type="checkbox"> I can order food and ask for a mild version.</label>
+<label><input type="checkbox"> I can use the new vocabulary in my own sentences.</label>
+</div>
+</div>
+<footer>China Trip English · A2 · Keep exploring, keep speaking!</footer>
+</div>
+<script>
+const matchData=[
+["steep","крутой"],["crowded","многолюдный"],["breathtaking","захватывающий дух"],["riverside area","район у реки"],["monorail","монорельс"],["sightseeing","осмотр достопримечательностей"],["souvenir","сувенир"],["entrance","вход"],["platform","платформа"],["recommend","рекомендовать"],["landmark","известная достопримечательность"],["local","местный"]
+];
+const collData=[
+["take","photos"],["enjoy","the view"],["buy","a souvenir"],["ride","the monorail"],["go","sightseeing"],["ask for","directions"],["try","local food"],["get off","the train"],["book","a hotel"],["ask for","a recommendation"]
+];
+const gapData=[
+["The roads go up and down the hills. Some streets are very _____.","steep"],
+["There are so many people here. It's really _____.","crowded"],
+["The city looks amazing from the bridge. The view is _____.","breathtaking"],
+["Where is the _____ to the station?","entrance"],
+["Which _____ does our train leave from?","platform"],
+["I love hot food. I want to try something _____.","spicy"],
+["I don't eat hot food. Can I have a _____ version?","mild"],
+["The hot pot has a delicious _____ with vegetables.","broth"],
+["I want to buy a small _____ for my friend.","souvenir"],
+["What restaurant would you _____?","recommend"]
+];
+const fixData=[
+"I'd like to make some photos in Chongqing.",
+"The streets are very spicy.",
+"Let's do sightseeing tomorrow.",
+"Could you say me the way to Hongyadong?",
+"I'd like to taste a souvenir.",
+"Where can I take off the train?",
+"The view is very crowded.",
+"Can you recommend me a local restaurant?",
+"I want to taste local foods.",
+"Which platform does the train go out?"
+];
+const read1=[
+["Why do people call Chongqing the 8D City?",["Because it has many levels and is built on hills.","Because it has eight airports.","Because it has eight rivers."],0],
+["What happens at Liziba Station?",["A train stops inside a hotel.","A monorail passes through a residential building.","A train crosses the river."],1],
+["When is Hongyadong especially beautiful?",["In the morning","At lunchtime","At night"],2],
+["Which two rivers meet in Chongqing?",["The Yangtze and the Jialing","The Nile and the Yangtze","The Jialing and the Thames"],0],
+["What can you ask for if you don't like spicy food?",["A bigger bowl","A mild version","A cold platform"],1]
+];
+const read2=[
+["Where is the traveler's hotel?",["Near the river","Next to the airport","Inside the station"],0],
+["How did she get to Liziba?",["By taxi","By Line 2","On foot"],1],
+["What did she see at Liziba?",["A bridge opening","A monorail passing through a building","A boat on the river"],1],
+["What did the waiter recommend?",["Fish and rice","Beef, mushrooms and vegetables","Noodles and chicken"],1],
+["What did she buy before returning to the hotel?",["A souvenir","A train ticket","A new phone"],0]
+];
+const listen1=[
+["Which metro line should the tourist take?",["Line 1","Line 2","Line 3"],1],
+["Where should the tourist get off?",["Hongyadong","Liziba Station","The airport"],1],
+["What is special about Liziba?",["The monorail passes through a building.","It is under the river.","It is the biggest shopping centre."],0],
+["How long is the journey by metro?",["About five minutes","About fifteen minutes","About fifty minutes"],1]
+];
+const listen2=[
+["What does the tourist order?",["A table for one","A table for two","A takeaway meal"],0],
+["How is the traditional broth?",["Very mild","Very spicy","Sweet"],1],
+["What can the restaurant make?",["A cold version","A mild version","A vegetarian dessert"],1],
+["What does the waiter recommend?",["Beef, mushrooms and vegetables","Fish and potatoes","Rice and fruit"],0]
+];
+const transData=[
+"Я хочу сегодня осмотреть достопримечательности.",
+"Не подскажете, как добраться до Хунъядун?",
+"Где вход на станцию метро?",
+"С какой платформы отправляется поезд?",
+"Я хочу сделать несколько фотографий города.",
+"Не могли бы вы порекомендовать местный ресторан?",
+"Есть неострый вариант?",
+"Я хочу попробовать местную еду.",
+"Здесь очень крутые улицы.",
+"Отсюда открывается потрясающий вид."
+];
+const situationData=[
+["You want to know how to get to Hongyadong. What do you say?",["How do I make Hongyadong?","Could you tell me how to get to Hongyadong?","Where do I buy Hongyadong?"],1],
+["You don't eat spicy food. What do you ask?",["Can I have a mild version?","Can I have a steep version?","Can I have a crowded version?"],0],
+["You are at the station and need to find your train.",["What is the broth?","Which platform does my train leave from?","Can I ride a souvenir?"],1],
+["A local recommends a restaurant. You want to thank them.",["Thank you for your recommendation.","Thank you for your platform.","Thank you for your entrance."],0],
+["You see an amazing skyline.",["The city is very spicy.","The view is breathtaking.","The river is a souvenir."],1],
+["You want to leave the train at the next station.",["I want to get off at the next station.","I want to get on the next station.","I want to book the next station."],0]
+];
+const personalData=[
+"What are you most excited to see in Chongqing? Why?",
+"Would you like to ride the monorail? Why or why not?",
+"Do you enjoy crowded places, or do you prefer quiet places?",
+"What local food would you like to try?",
+"What would you say if the food was too spicy?",
+"What kind of souvenir would you like to buy?",
+"Would you rather explore the city on foot or by metro?"
+];
+function renderSelectQuestions(id,data,kind){
+ const el=document.getElementById(id);
+ el.innerHTML=data.map((d,i)=>`<div class="q"><label>${i+1}. ${d[0]}</label><select data-answer="${d[1]}" aria-label="Answer ${i+1}"><option value="">Choose an answer</option>${d[2].map((x,j)=>`<option value="${j}">${x}</option>`).join("")}</select></div>`).join("");
+}
+function renderSimpleSelect(id,data){
+ document.getElementById(id).innerHTML=data.map((d,i)=>`<div class="q"><label>${i+1}. ${d[0]}</label><select data-answer="${d[1]}"><option value="">Choose...</option>${d[2].map((x,j)=>`<option value="${j}">${x}</option>`).join("")}</select></div>`).join("");
+}
+function checkSelect(id,fb){
+ const qs=[...document.querySelectorAll(`#${id} select`)];
+ let score=0,done=0;qs.forEach(q=>{if(q.value!==""){done++;if(q.value===q.dataset.answer)score++}});
+ document.getElementById(fb).innerHTML=`${score} / ${qs.length} correct · отвечено ${done} из ${qs.length}`;
+ document.getElementById(fb).className="feedback "+(score===qs.length?"correct":"");
+ updateProgress();
+}
+document.getElementById("matchQs").innerHTML=matchData.map((d,i)=>`<div class="q"><label>${i+1}. ${d[0]}</label><select data-answer="${d[1]}"><option value="">Choose the meaning</option>${matchData.map(x=>x[1]).sort(()=>Math.random()-.5).map(x=>`<option>${x}</option>`).join("")}</select></div>`).join("");
+function checkMatch(){checkSelect("matchQs","matchFb")}
+document.getElementById("collocationQs").innerHTML=collData.map((d,i)=>`<div class="q"><label>${i+1}. ${d[0]} ...</label><select data-answer="${d[1]}"><option value="">Choose</option>${collData.map(x=>x[1]).sort(()=>Math.random()-.5).map(x=>`<option>${x}</option>`).join("")}</select></div>`).join("");
+function checkCollocations(){checkSelect("collocationQs","collocationFb")}
+document.getElementById("gapQs").innerHTML=gapData.map((d,i)=>`<div class="q"><label>${i+1}. ${d[0]}</label><input type="text" data-answer="${d[1]}" placeholder="Type one word"></div>`).join("");
+function checkGaps(){checkTextInputs("gapQs","gapFb")}
+function checkTextInputs(id,fb){let qs=[...document.querySelectorAll(`#${id} input`)],score=0,done=0;qs.forEach(q=>{if(q.value.trim()){done++;if(q.value.trim().toLowerCase().replace(/[.!?]/g,"")===q.dataset.answer.toLowerCase())score++}});document.getElementById(fb).textContent=`${score} / ${qs.length} correct · отвечено ${done} из ${qs.length}`;document.getElementById(fb).className="feedback "+(score===qs.length?"correct":"");updateProgress()}
+document.getElementById("fixQs").innerHTML=fixData.map((x,i)=>`<div class="q"><label>${i+1}. ${x}</label><input type="text" placeholder="Write the corrected sentence"></div>`).join("");
+renderSelectQuestions("reading1Qs",read1);renderSelectQuestions("reading2Qs",read2);renderSelectQuestions("listening1Qs",listen1);renderSelectQuestions("listening2Qs",listen2);
+function checkReading1(){checkSelect("reading1Qs","reading1Fb")}function checkReading2(){checkSelect("reading2Qs","reading2Fb")}function checkListening1(){checkSelect("listening1Qs","listening1Fb")}function checkListening2(){checkSelect("listening2Qs","listening2Fb")}
+document.getElementById("translationQs").innerHTML=transData.map((x,i)=>`<div class="q"><label>${i+1}. ${x}</label><textarea placeholder="Write your English translation"></textarea></div>`).join("");
+renderSimpleSelect("situationsQs",situationData);function checkSituations(){checkSelect("situationsQs","situationsFb")}
+document.getElementById("personalQs").innerHTML=personalData.map((x,i)=>`<div class="q"><label>${i+1}. ${x}</label><textarea placeholder="Write your answer in English"></textarea></div>`).join("");
+function speak(text){if(!('speechSynthesis'in window)){alert('Your browser does not support text-to-speech.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.88;u.pitch=1;speechSynthesis.speak(u)}
+function toggleScript(id){let e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none'}
+function updateProgress(){let tasks=[...document.querySelectorAll('[data-task]')];let done=0;tasks.forEach(t=>{if(t.querySelector('.feedback')&&[...t.querySelectorAll('.feedback')].some(f=>f.textContent.trim()))done++});document.getElementById('progress').style.width=(done/tasks.length*100)+'%';document.getElementById('progressText').textContent=`Проверено разделов: ${done} из ${tasks.length}`}
+</script>
+</body></html>
