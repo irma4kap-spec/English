@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Homework — Are We in Control of Our Own Decisions?</title>
+<style>
+:root{--ink:#29343d;--muted:#687783;--paper:#fbf8f2;--white:#fffefa;--blue:#dce8ed;--terra:#c77d62;--pink:#f1e2df;--line:#e6ded2;--green:#e0eee4;--red:#f5e1dd}
+*{box-sizing:border-box}body{margin:0;background:#efede7;color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--paper);padding:36px 20px;border-bottom:1px solid var(--line)}.wrap{max-width:940px;margin:auto;padding:0 16px}
+.eyebrow{color:var(--terra);font-size:.76rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font:700 clamp(2.2rem,6vw,4rem)/1.02 Georgia,serif;margin:12px 0}h2{font:700 clamp(1.55rem,4vw,2.2rem)/1.1 Georgia,serif;margin:4px 0}h3{margin:22px 0 8px}p{margin:8px 0}.muted,.small{color:var(--muted)}.small{font-size:.88rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.pill{background:var(--blue);border-radius:30px;padding:5px 11px;font-size:.82rem}
+nav{position:sticky;top:0;background:#fbf8f2ed;z-index:5;border-bottom:1px solid var(--line);overflow:auto}.nav{max-width:940px;margin:auto;padding:9px 16px;display:flex;gap:5px;white-space:nowrap}nav a{color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:20px;font-size:.84rem}nav a:hover{background:var(--blue)}
+main{max-width:940px;margin:22px auto;padding:0 16px 60px}section{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:clamp(17px,4vw,29px);margin:17px 0;scroll-margin-top:65px}
+.head{display:flex;justify-content:space-between;gap:12px}.time{color:var(--terra);font-weight:800;font-size:.78rem;white-space:nowrap}
+.card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}.blue,.callout{background:var(--blue);padding:14px;border-radius:12px;margin:12px 0}.pink{background:var(--pink)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
+a{color:#365d70} .watch{display:inline-block;background:#344957;color:white!important;text-decoration:none;padding:10px 15px;border-radius:30px;font-weight:700;margin:7px 7px 7px 0}
+table{width:100%;border-collapse:collapse;background:var(--white);margin:12px 0}td,th{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--blue)}tr:last-child td{border:0}
+.task{padding:12px 0;border-bottom:1px dashed var(--line)}.task:last-child{border:0}
+.option{display:block;background:white;border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin:6px 0;cursor:pointer}.option input{margin-right:8px}
+input[type=text],textarea,select{width:100%;padding:10px;border:1px solid #cfc8bd;border-radius:9px;font:inherit;background:white;color:var(--ink);margin-top:7px}textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:30px;background:#344957;color:white;padding:10px 16px;font-weight:700;cursor:pointer;margin:8px 6px 0 0}button.alt{background:var(--blue);color:var(--ink)}
+.feedback{min-height:1.2em;font-size:.9rem;margin-top:5px}.good{color:#267348;font-weight:700}.bad{color:#a4493d;font-weight:700}
+.answer{display:none;background:var(--green);padding:12px;border-radius:10px;margin-top:10px}.answer.show{display:block}
+details{background:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.progress{height:8px;background:#e6e0d7;border-radius:20px;margin-top:13px;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--terra);transition:width .2s}
+.tag{display:inline-block;background:var(--pink);border-radius:20px;padding:3px 9px;font-size:.8rem;margin:3px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.85rem}
+@media(max-width:600px){.head{display:block}.time{display:block;margin-top:8px}td,th{padding:7px;font-size:.88rem}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Lesson 04 · Homework</div>
+<h1>ARE WE IN CONTROL<br>OF OUR OWN DECISIONS?</h1>
+<p class="muted">An authentic TED talk by behavioural economist Dan Ariely · Listening, vocabulary & critical thinking</p>
+<div class="meta"><span class="pill">B1–B1+</span><span class="pill">Independent study</span><span class="pill">Approx. 45–60 minutes</span></div>
+<div class="progress"><span id="bar"></span></div><p class="small" id="progressText">Complete the auto-check tasks to track your progress.</p></div></header>
+<nav><div class="nav"><a href="#start">Start here</a><a href="#vocab">Vocabulary</a><a href="#listening">Listening</a><a href="#details">Details</a><a href="#language">Language</a><a href="#critical">Think deeper</a><a href="#writing">Final task</a></div></nav>
+<main>
+<section id="start"><div class="head"><div><div class="eyebrow">01 · Before you watch</div><h2>Are we really in control?</h2></div><span class="time">5 MIN</span></div>
+<div class="card"><b>Authentic source</b><p><strong>Dan Ariely — Are We in Control of Our Own Decisions?</strong></p><p class="muted">A TED talk about visual illusions, cognitive biases and the hidden forces that influence our choices. The speaker uses real research examples to question how rational our decisions are.</p>
+<a class="watch" href="https://www.ted.com/talks/dan_ariely_are_we_in_control_of_our_own_decisions?view=transcript" target="_blank" rel="noopener">Watch on TED + transcript ↗</a>
+<a href="https://www.youtube.com/watch?v=9X68dm92HVI" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+<h3>Warm-up — predict the talk</h3><p>Answer before watching. There are no right or wrong answers.</p>
+<div class="grid"><div class="card">1. Do you think people are as rational as they believe they are?<textarea placeholder="Write your thoughts..."></textarea></div><div class="card">2. Can the way a question is presented influence your answer?<textarea></textarea></div><div class="card">3. Have you ever chosen something simply because it was the default option?<textarea></textarea></div><div class="card">4. What influences your decisions more: logic, emotions or the opinions of other people?<textarea></textarea></div></div>
+</section>
+
+<section id="vocab"><div class="head"><div><div class="eyebrow">02 · Vocabulary preview</div><h2>Key language</h2></div><span class="time">8 MIN</span></div>
+<table><tr><th>Expression</th><th>Meaning</th><th>Example</th></tr>
+<tr><td><b>irrational behaviour</b></td><td>поведение, не основанное на логике</td><td>We sometimes show irrational behaviour when we're under pressure.</td></tr>
+<tr><td><b>visual illusion</b></td><td>оптическая иллюзия</td><td>The speaker uses a visual illusion to make a point.</td></tr>
+<tr><td><b>cognitive bias</b></td><td>когнитивное искажение</td><td>A cognitive bias can affect the way we judge a situation.</td></tr>
+<tr><td><b>default option</b></td><td>вариант по умолчанию</td><td>People often stick with the default option.</td></tr>
+<tr><td><b>to opt in / opt out</b></td><td>согласиться участвовать / отказаться от участия</td><td>You have to tick a box to opt in.</td></tr>
+<tr><td><b>to be influenced by</b></td><td>находиться под влиянием</td><td>Our choices can be influenced by the way options are presented.</td></tr>
+<tr><td><b>to be in the driver's seat</b></td><td>контролировать ситуацию</td><td>We like to feel we're in the driver's seat.</td></tr>
+<tr><td><b>an inferior option</b></td><td>менее выгодный / худший вариант</td><td>An inferior option can make another choice look more attractive.</td></tr>
+<tr><td><b>to be susceptible to</b></td><td>быть восприимчивым к</td><td>People are susceptible to outside influences.</td></tr>
+<tr><td><b>to take something into account</b></td><td>принимать что-либо во внимание</td><td>We should take our limitations into account.</td></tr>
+</table>
+<h3>Task 1 · Match the expressions to their meanings</h3><div id="matching"></div><button onclick="checkMatching()">Check answers</button><p class="feedback" id="matchingScore"></p>
+<h3>Task 2 · Complete the sentences</h3><p class="small">Use the expressions from the vocabulary table. Change the form if necessary.</p><div id="vocabFill"></div><button onclick="checkFill()">Check answers</button><button class="alt" onclick="toggle('vocabAnswers')">Show answers</button><div class="answer" id="vocabAnswers">1. irrational behaviour · 2. default option · 3. cognitive bias · 4. opt out · 5. in the driver's seat · 6. influenced by · 7. inferior option · 8. susceptible to</div>
+</section>
+
+<section id="listening"><div class="head"><div><div class="eyebrow">03 · Listening for gist</div><h2>Follow the main ideas</h2></div><span class="time">10–15 MIN</span></div>
+<p>Watch the talk once without stopping. Don't try to understand every word. Focus on the speaker's main message and examples.</p>
+<div class="blue"><b>Suggested listening route</b><ul><li><b>00:00–03:55</b> — visual illusions and how our intuition can mislead us</li><li><b>03:57–08:43</b> — organ donation forms and default options</li><li><b>08:44–10:30</b> — doctors and the effect of having too many alternatives</li><li><b>10:30–13:40</b> — the Rome / Paris example and the decoy effect</li><li><b>15:30–17:00</b> — the speaker's final message</li></ul></div>
+<h3>Task 3 · Choose the best answer</h3><div id="gistQuiz"></div><button onclick="checkQuiz('gistQuiz',gistData,'gistScore')">Check answers</button><p class="feedback" id="gistScore"></p>
+<h3>Task 4 · True or false?</h3><p class="small">Decide whether each statement is true or false according to the talk.</p><div id="tfQuiz"></div><button onclick="checkQuiz('tfQuiz',tfData,'tfScore')">Check answers</button><p class="feedback" id="tfScore"></p>
+</section>
+
+<section id="details"><div class="head"><div><div class="eyebrow">04 · Listening for detail</div><h2>What happened in the experiments?</h2></div><span class="time">10 MIN</span></div>
+<h3>Task 5 · Complete the notes</h3><p class="small">Watch the relevant sections again. Type the missing word or phrase. Answers are based on the examples in the talk.</p>
+<div id="notesFill"></div><button onclick="checkNotes()">Check answers</button><button class="alt" onclick="toggle('notesAnswers')">Show answers</button><div class="answer" id="notesAnswers">1. visual · 2. ruler · 3. default · 4. check · 5. organ donor · 6. ibuprofen · 7. Rome · 8. coffee · 9. decoy · 10. preferences</div>
+<h3>Task 6 · Explain the examples in your own words</h3>
+<div class="card"><b>A. The organ donation form</b><p>Why did changing one sentence on a form lead to very different results?</p><textarea placeholder="Explain the example in 2–4 sentences..."></textarea></div>
+<div class="card"><b>B. The doctors' decision</b><p>Why did the doctors become more likely to continue with the operation when they had two alternative medications to consider instead of one?</p><textarea placeholder="Explain the example in 2–4 sentences..."></textarea></div>
+<div class="card"><b>C. Rome, Paris and the coffee option</b><p>How did adding an inferior version of an option change people's preferences?</p><textarea placeholder="Explain the example in 2–4 sentences..."></textarea></div>
+</section>
+
+<section id="language"><div class="head"><div><div class="eyebrow">05 · Language in use</div><h2>Useful phrases from the talk</h2></div><span class="time">7 MIN</span></div>
+<h3>Task 7 · Choose the correct expression</h3><div id="phraseQuiz"></div><button onclick="checkQuiz('phraseQuiz',phraseData,'phraseScore')">Check answers</button><p class="feedback" id="phraseScore"></p>
+<h3>Task 8 · Paraphrase the ideas</h3><p class="small">Rewrite each sentence using the expression in brackets. Type your own version.</p>
+<div id="paraphrase"></div><button onclick="checkParaphrase()">Check completion</button><p class="feedback" id="paraScore"></p>
+<details><summary>Possible answers</summary><ol><li>People are not always as logical as they think. (irrational)</li><li>The form's original setting influenced what people chose. (default option)</li><li>People found it difficult to choose between the alternatives. (complex)</li><li>The extra option made the other offer look better. (inferior option)</li><li>Our choices can be affected by the way information is presented. (influenced by)</li></ol></details>
+</section>
+
+<section id="critical"><div class="head"><div><div class="eyebrow">06 · Critical thinking</div><h2>Are our choices really ours?</h2></div><span class="time">10 MIN</span></div>
+<h3>Think deeper</h3>
+<div class="grid"><div class="card"><b>1. Defaults</b><p>Should companies and governments be allowed to influence people's choices by setting default options?</p></div><div class="card"><b>2. Responsibility</b><p>If a decision is influenced by the way options are presented, are we still fully responsible for it?</p></div><div class="card"><b>3. Experts</b><p>Why might even highly trained professionals make irrational decisions?</p></div><div class="card"><b>4. Everyday life</b><p>Where do you notice the decoy effect or default options in shopping, subscriptions or apps?</p></div><div class="card"><b>5. Personal experience</b><p>Have you ever bought something because another option made it look like a bargain?</p></div><div class="card"><b>6. Free will</b><p>If our choices are influenced by things we don't notice, how much control do we really have?</p></div></div>
+<h3>Mini debate</h3><div class="callout"><b>Statement:</b><p class="lead">“We are much less independent in our decision-making than we think.”</p><p>Prepare two arguments supporting the statement and one argument against it. Then decide which side you find more convincing.</p></div>
+</section>
+
+<section id="writing"><div class="head"><div><div class="eyebrow">07 · Final task</div><h2>My decision-making profile</h2></div><span class="time">5–10 MIN</span></div>
+<p>Write 120–150 words. Use at least five expressions from the vocabulary section.</p>
+<div class="blue"><b>Choose one question:</b><ol><li>Are you in control of your own decisions? Explain your answer using an example from your life.</li><li>Describe a decision you made that was influenced by the way the options were presented.</li><li>What can people do to make more thoughtful decisions?</li></ol></div>
+<textarea id="writingBox" style="min-height:190px" placeholder="Write your response here..."></textarea><p class="small" id="wordCount">Words: 0</p>
+<h3>Self-check</h3><div id="selfcheck"></div>
+</section>
+
+<section><div class="eyebrow">Answer key</div><h2>Check your work</h2>
+<details><summary>Task 1 · Matching</summary><p>1 irrational behaviour — not based on logic; 2 visual illusion — something that makes us see things differently from reality; 3 default option — the option selected automatically unless changed; 4 opt out — choose not to participate; 5 cognitive bias — a systematic error in thinking; 6 inferior option — a less attractive choice; 7 be in the driver's seat — be in control; 8 be susceptible to — be easily influenced by.</p></details>
+<details><summary>Task 2 · Vocabulary fill</summary><p>1 irrational behaviour · 2 default option · 3 cognitive bias · 4 opt out · 5 in the driver's seat · 6 influenced by · 7 inferior option · 8 susceptible to.</p></details>
+<details><summary>Task 3 · Listening gist</summary><p>1 B · 2 A · 3 B · 4 C · 5 A · 6 B · 7 C.</p></details>
+<details><summary>Task 4 · True or false</summary><p>1 False · 2 True · 3 False · 4 True · 5 False · 6 True · 7 True.</p></details>
+<details><summary>Task 5 · Notes</summary><p>1 visual · 2 ruler · 3 default · 4 check · 5 organ donor · 6 ibuprofen · 7 Rome · 8 coffee · 9 decoy · 10 preferences.</p></details>
+<details><summary>Task 7 · Useful phrases</summary><p>1 irrational · 2 default · 3 opt out · 4 driver's seat · 5 inferior · 6 susceptible · 7 take into account.</p></details>
+<div class="callout pink"><b>Remember</b><p>The goal is not to memorise every detail of the talk. Be able to explain the main idea, describe at least two experiments and give your own opinion.</p></div>
+</section>
+</main><footer>LESSON 04 · HOMEWORK · DECISION-MAKING</footer>
+<script>
+const matchingItems=[["irrational behaviour","not based on logic"],["visual illusion","something that makes us see things differently from reality"],["default option","the option selected automatically unless changed"],["opt out","choose not to participate"],["cognitive bias","a systematic error in thinking"],["inferior option","a less attractive choice"],["be in the driver's seat","be in control"],["be susceptible to","be easily influenced by"]];
+const fillItems=[["We don't always act logically. Sometimes we show ________.","irrational behaviour"],["If you don't change the settings, the ________ will stay selected.","default option"],["A ________ can affect the way we judge a situation.","cognitive bias"],["If you don't want to participate, you can ________.","opt out"],["We like to feel that we're ________.","in the driver's seat"],["Our choices can be ________ the way information is presented.","influenced by"],["An ________ can make another option look more attractive.","inferior option"],["People can be ________ outside influences without realising it.","susceptible to"]];
+const gistData=[
+["What is the main idea of the talk?",["People always make logical decisions.","Our decisions can be influenced by predictable factors.","Visual illusions are the main problem in modern life."],1],
+["Why does Ariely begin with visual illusions?",["To show that our intuition can mislead us in predictable ways.","To teach the audience how to draw.","To prove that eyesight is unreliable in every situation."],0],
+["What does the organ donation example demonstrate?",["People carefully read every form.","Default settings can strongly influence behaviour.","People don't care about organ donation."],1],
+["What happened when doctors had two possible medications to consider?",["They all chose the operation immediately.","They found the decision easier.","More doctors chose to continue with the operation."],2],
+["What is the purpose of the Rome-without-coffee option?",["To make the holiday cheaper.","To make the Rome-with-coffee option look more attractive.","To encourage people to visit Paris."],1],
+["What does Ariely say about our preferences?",["We always know exactly what we want.","Our preferences can be influenced by how choices are presented.","Other people cannot influence our decisions."],1],
+["What is the speaker's final message?",["We should design systems with human limitations in mind.","People should avoid making important decisions.","We should trust our intuition in every situation."],0]
+];
+const tfData=[
+["The visual illusion stops affecting people once they know the truth.",["True","False"],1],
+["Ariely compares mistakes in vision with mistakes in decision-making.",["True","False"],0],
+["In the organ donation example, the wording of the form influenced participation.",["True","False"],0],
+["The speaker suggests that people may follow a default because the decision feels complex.",["True","False"],0],
+["When doctors had two medication alternatives, most chose to try one of them.",["True","False"],1],
+["An inferior option can make a different option look more attractive.",["True","False"],0],
+["Ariely argues that we should take human cognitive limitations into account when designing systems.",["True","False"],0]
+];
+const notesItems=[["Ariely begins with a ________ illusion.","visual"],["He says we can use a ________ to check the length of the lines.","ruler"],["The organ donation example shows the power of the ________ option.","default"],["In one version of the form, people had to ________ a box if they wanted to donate.","check"],["The form wording affected whether people became an ________ donor.","organ"],["One of the medications mentioned in the doctors' example was ________.","ibuprofen"],["One holiday destination in the choice experiment was ________.","Rome"],["The less attractive Rome option did not include morning ________.","coffee"],["An extra, less attractive choice can act as a ________.","decoy"],["Ariely argues that we don't always know our own ________ very well.","preferences"]];
+const phraseData=[
+["The speaker says our intuition can fool us in a predictable way. This means it can...",["mislead us repeatedly","make us physically stronger","help us avoid every mistake"],0],
+["A default option is...",["a choice you must pay extra for","a setting that applies unless you change it","the most expensive option"],1],
+["To opt out means to...",["agree to join","choose not to participate","make the final decision"],1],
+["If you are in the driver's seat, you...",["are in control","are waiting for advice","have made a mistake"],0],
+["An inferior option is...",["less attractive than another option","always the cheapest option","the most popular choice"],0],
+["If you are susceptible to influence, you...",["cannot change your mind","are easily affected by it","always make rational decisions"],1],
+["To take something into account means to...",["ignore it","consider it","disagree with it"],1]
+];
+const paraphraseItems=["People don't always make logical choices. (irrational)","The option selected automatically affected people's behaviour. (default option)","People found it difficult to choose between the alternatives. (complex)","The extra option made the other offer look better. (inferior option)","Our choices can be affected by how information is presented. (influenced by)"];
+function norm(s){return s.toLowerCase().replace(/[.,!?'"“”]/g,"").replace(/\s+/g," ").trim()}
+function renderQuiz(id,data){document.getElementById(id).innerHTML=data.map((q,i)=>`<div class="task"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="${id}_${i}" value="${j}">${o}</label>`).join("")}<div class="feedback"></div></div>`).join("")}
+renderQuiz("gistQuiz",gistData);renderQuiz("tfQuiz",tfData);renderQuiz("phraseQuiz",phraseData);
+function checkQuiz(id,data,out){let score=0;document.querySelectorAll("#"+id+" .task").forEach((t,i)=>{let s=t.querySelector("input:checked"),ok=s&&+s.value===data[i][2],f=t.querySelector(".feedback");f.textContent=ok?"Correct ✓":"Correct answer: "+data[i][1][data[i][2]];f.className="feedback "+(ok?"good":"bad");if(ok)score++});document.getElementById(out).textContent=`Your score: ${score} / ${data.length}`;updateProgress()}
+document.getElementById("matching").innerHTML=matchingItems.map((q,i)=>`<div class="task"><b>${i+1}. ${q[0]}</b><select data-correct="${i}"><option value="">Choose a meaning</option>${matchingItems.map((x,j)=>`<option value="${j}">${x[1]}</option>`).join("")}</select><div class="feedback"></div></div>`).join("");
+function checkMatching(){let n=0;document.querySelectorAll("#matching .task").forEach((t,i)=>{let s=t.querySelector("select"),ok=+s.value===i,f=t.querySelector(".feedback");f.textContent=ok?"Correct ✓":"Try again";f.className="feedback "+(ok?"good":"bad");if(ok)n++});document.getElementById("matchingScore").textContent=`Your score: ${n} / ${matchingItems.length}`;updateProgress()}
+document.getElementById("vocabFill").innerHTML=fillItems.map((q,i)=>`<div class="task"><label>${i+1}. ${q[0]}</label><input type="text" placeholder="Type the missing expression"><div class="feedback"></div></div>`).join("");
+function checkFill(){let n=0;document.querySelectorAll("#vocabFill .task").forEach((t,i)=>{let ok=norm(t.querySelector("input").value)===norm(fillItems[i][1]),f=t.querySelector(".feedback");f.textContent=ok?"Correct ✓":"Not quite — try again or show the answers.";f.className="feedback "+(ok?"good":"bad");if(ok)n++});updateProgress()}
+document.getElementById("notesFill").innerHTML=notesItems.map((q,i)=>`<div class="task"><label>${i+1}. ${q[0]}</label><input type="text" placeholder="Missing word"><div class="feedback"></div></div>`).join("");
+function checkNotes(){let n=0;document.querySelectorAll("#notesFill .task").forEach((t,i)=>{let ok=norm(t.querySelector("input").value)===norm(notesItems[i][1]),f=t.querySelector(".feedback");f.textContent=ok?"Correct ✓":"Not quite — listen again or reveal the notes.";f.className="feedback "+(ok?"good":"bad");if(ok)n++});updateProgress()}
+document.getElementById("paraphrase").innerHTML=paraphraseItems.map((q,i)=>`<div class="task"><label>${i+1}. ${q}</label><textarea placeholder="Rewrite the sentence..."></textarea></div>`).join("");
+function checkParaphrase(){let n=[...document.querySelectorAll("#paraphrase textarea")].filter(x=>x.value.trim()).length;document.getElementById("paraScore").textContent=`Completed: ${n} / ${paraphraseItems.length}. Open the suggested answers and compare your wording.`}
+function toggle(id){document.getElementById(id).classList.toggle("show")}
+document.getElementById("writingBox").addEventListener("input",e=>{let words=e.target.value.trim()?e.target.value.trim().split(/\s+/).length:0;document.getElementById("wordCount").textContent="Words: "+words});
+const checks=["I can explain the speaker's main argument.","I can describe the organ donation example.","I can explain the decoy effect using the Rome example.","I can use at least five new expressions.","I can give my own opinion and support it with reasons."];
+document.getElementById("selfcheck").innerHTML=checks.map((x,i)=>`<label class="option"><input type="checkbox">${x}</label>`).join("");
+function updateProgress(){let correct=document.querySelectorAll(".feedback.good").length;let total=matchingItems.length+fillItems.length+gistData.length+tfData.length+notesItems.length+phraseData.length;let p=Math.round(correct/total*100);document.getElementById("bar").style.width=p+"%";document.getElementById("progressText").textContent=`Auto-check progress: ${p}% · ${correct} correct answers.`}
+</script></body></html>
